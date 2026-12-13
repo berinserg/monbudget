@@ -561,7 +561,7 @@ body .tour:not(.remc) .add button#tn{flex:1 1 100%!important;min-height:52px;bor
 @media (prefers-reduced-motion:reduce){.celc,.celr,.cel{animation:none}}
 /* Fond en dégradé qui couvre aussi la bordure transparente : plus de liseré décalé en haut et en bas */
 .qc.on,.ckr.done .ckc,.chk input:checked,.tabs button.on,.add button,.fab,.seg button.on{background-origin:border-box!important;background-clip:border-box!important}
-.ckr.done .ckc{border:0;width:24px;height:24px}
+.ckr.done .ckc{border:0;width:24px;height:24px;background:#6a70c4!important;background-image:none!important}
 </style>
 </head>
 <body>
@@ -882,7 +882,7 @@ function startCard(){if(SET().noStart||S.cur!==mk(new Date()))return"";
  var ST=[[S.start>0||fromOn(S.cur),"Indique l’argent sur ton compte","goSolde()","Accueil · Solde actuel"],[S.items.some(function(i){return i.type==="income"&&ik(i)!=="remb"&&i.amount>0}),"Ajoute ton salaire","goB(\'income\')","Budget · Revenus"],[S.items.some(function(i){return (i.type==="fixed"||i.type==="sub")&&i.amount>0}),"Ajoute une charge fixe (loyer…)","goB(\'fixed\')","Budget · Charges fixes"],[S.items.some(function(i){return i.type==="var"&&i.amount>0})||S.buys.length>0,"Note ta première dépense","goDep()","Accueil · Ajouter une dépense"]];
  var n=ST.filter(function(x){return x[0]}).length;if(n===ST.length)return"";
  var CK='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
- return '<div class="card"><div class="ckh"><h2 style="margin:0">Pour bien démarrer</h2><span class="pill">'+n+' / '+ST.length+'</span></div><div class="mut" style="margin:4px 0 6px">Quelques gestes pour que tes chiffres soient justes</div>'+(n<3?'<button class="fromb" style="margin:2px 0 8px" onclick="wzOpen()">Me guider en 3 questions</button>':'')+ST.map(function(x){return '<button class="ckr'+(x[0]?' done':'')+'" onclick="'+x[2]+'"><span class="ckc">'+(x[0]?CK:'')+'</span><span class="t">'+x[1]+'<span class="tn">'+x[3]+'</span></span><span class="go">'+ic("right",18)+'</span></button>'}).join("")+'<button class="ckm" onclick="hideStart()">Masquer cette liste</button></div>'}
+ return '<div class="card"><div class="ckh"><h2 style="margin:0">Pour bien démarrer</h2><span class="pill">'+n+' / '+ST.length+'</span></div><div class="mut" style="margin:4px 0 6px">Quelques gestes pour que tes chiffres soient justes</div>'+(n<3?'<button class="fromb" style="margin:2px 0 8px" onclick="wzOpen()">Me guider en 3 questions</button>':'')+ST.map(function(x){return '<button class="ckr'+(x[0]?' done':'')+'" onclick="'+x[2]+'"><span class="ckc"></span><span class="t">'+x[1]+'<span class="tn">'+x[3]+'</span></span><span class="go">'+ic("right",18)+'</span></button>'}).join("")+'<button class="ckm" onclick="hideStart()">Masquer cette liste</button></div>'}
 function home(t){
  var fu=S.cur>mk(new Date()),pct=t.inc>0?Math.min(100,Math.round(t.dep/t.inc*100)):0,fx=sum("fixed")+sum("sub"),kp=sum("klarna"),b=bal();
  var bd=balDate(),sl=bd.cu?"Solde actuel":fu?"Solde estimé":"Solde fin de mois";
