@@ -493,6 +493,15 @@ body .tour:not(.remc) .add button#tn{flex:0 1 270px!important;min-height:50px;bo
 /* Fenêtres avec saisie : ancrées en haut, fond franc, sans flou */
 .sheet.mid:has(.tour.remc input) h2{text-wrap:balance}
 .sheet.mid:has(.tour.remc input){align-items:flex-start;padding-top:calc(env(safe-area-inset-top,0px) + 56px);background:rgba(0,0,0,.5);-webkit-backdrop-filter:none;backdrop-filter:none}
+/* v1.1 : nouveautés + clavier iPhone */
+.sheet{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px) + var(--kb,0px));transition:padding-bottom .22s ease}
+.kbo .sheet{padding-bottom:calc(8px + var(--kb,0px))}
+.kbo .sheet .card{max-height:calc(100dvh - var(--kb,0px) - 24px - env(safe-area-inset-top,0px));overflow-y:auto;overscroll-behavior:contain}
+.kbo .fab{display:none}
+.nwv{text-align:left;padding:12px 0;border-top:1px solid var(--line)}.nwv:first-of-type{border-top:0;padding-top:4px}
+.nwh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.nwh .mut{font-size:13px;margin-left:auto}
+.nwb{font-size:12px;font-weight:700;line-height:1;padding:5px 8px;border-radius:99px;background:var(--tx);color:var(--bg)}
+.nwv ul{margin:8px 0 0;padding-left:18px}.nwv li{font-size:14.5px;line-height:1.45;margin:4px 0}
 </style>
 </head>
 <body>
@@ -855,7 +864,7 @@ function rgOld(rg){
  if(rg==="alert")return rgPage("Alertes",'<div class="card"><div class="row"><span class="n"><b>Alerte « Proche »</b><br><span class="mut">(À partir de quel pourcentage d’un plafond l’alerte apparaît)</span></span><select onchange="setThr(this.value)">'+tp+'</select></div><div class="row"><span class="n"><b>Alerte solde bas</b><br><span class="mut">(Te prévient sous ce montant, 0 pour désactiver)</span></span><input class="d" type="number" inputmode="decimal" placeholder="0" value="'+((S.set&&S.set.low)||"")+'" onchange="setLow(this.value)" style="width:90px"></div></div>');
  if(rg==="mois")return rgPage("Nouveau mois",'<div class="card">'+swr(!(S.set&&S.set.carry===false),"tgCarry()","Reporter le solde","Le solde de fin de mois devient le solde de départ du suivant. Désactive pour repartir de zéro (valable pour les prochains mois).")+'</div>');
  if(rg==="nom")return rgPage("Profil",'<div class="card"><div class="n"><b>Prénom</b></div><div class="mut" style="margin:2px 0 8px">(Affiché dans le message d’accueil. Laisse vide pour ne rien afficher.)</div><input type="text" maxlength="24" placeholder="Ton prénom" autocomplete="given-name" autocapitalize="words" value="'+esc(SET().name||"")+'" onchange="setName(this.value)" style="width:100%;box-sizing:border-box"></div>');
- if(rg==="notif")return rgPage("Notifications",'<div class="card"><div class="mut" style="margin-bottom:4px">(Les alertes apparaissent dans la cloche en haut de l’écran, quand tu ouvres l’app.)</div>'+swr(nfSet("nfSoir",true),"tgNf('nfSoir')","Rappel quotidien des dépenses","Te rappelle chaque jour de noter ce que tu dépenses")+'<div class="row"><span class="n">Heure du rappel<br><span class="mut">(Choisis l’heure qui te convient. À partir de là, la cloche te le rappelle.)</span></span><input type="time" value="'+nfTime()+'" onchange="setNfTime(this.value)"></div>'+swr(nfSet("nfSal",true),"tgNf('nfSal')","Jours de revenus","Te demande de vérifier le montant exact reçu, car il peut changer")+'</div><div class="card"><div class="row"><span class="n"><b>Notification Calendrier</b><br><span class="mut">(Pour être prévenu même quand l’app est fermée. Le rappel est créé à 20 h, tu peux changer l’heure ou le supprimer dans l’app Calendrier.)</span></span><button class="x" style="color:var(--pri)" onclick="remAsk=true;render()">Ajouter</button></div></div>');
+ if(rg==="notif")return rgPage("Notifications",'<div class="card"><div class="mut" style="margin-bottom:4px">(Les alertes apparaissent dans la cloche en haut de l’écran, quand tu ouvres l’app.)</div>'+swr(nfSet("nfSoir",true),"tgNf('nfSoir')","Rappel quotidien des dépenses","Te rappelle chaque jour de noter ce que tu dépenses")+'<div class="row"><span class="n">Heure du rappel<br><span class="mut">(Choisis l’heure qui te convient. À partir de là, la cloche te le rappelle.)</span></span><input type="time" value="'+nfTime()+'" onchange="setNfTime(this.value)"></div>'+swr(nfSet("nfSal",true),"tgNf('nfSal')","Jours de revenus","Te demande de vérifier le montant exact reçu, car il peut changer")+'</div><div class="card"><div class="row"><span class="n"><b>Notification Calendrier</b><br><span class="mut">(Pour être prévenu même quand l’app est fermée. Le rappel est créé à 20 h, tu peux changer l’heure ou le supprimer dans l’app Calendrier.)</span></span><button class="x" style="color:var(--pri)" onclick="remAsk=true;render()">Ajouter</button></div></div><div class="card"><button class="nfs" style="margin:0" onclick="newsOn=true;render()">Voir les nouveautés de MonBudget</button></div>');
  if(rg==="cat")return rgPage("Catégories",catCard());
  if(rg==="data")return rgPage("Données",'<div class="card"><b>Synchronisation</b><div class="mut" id="cst" style="margin-top:6px">'+csText()+'</div></div><div class="card"><div class="row"><span class="n"><b>Exporter pour Excel</b><br><span class="mut">(Un fichier avec tous tes mois)</span></span><button class="x" style="color:var(--pri)" onclick="exportCsv()">Exporter</button></div></div>'+backup());
  if(rg==="aide")return rgPage("Aide",'<div class="card"><div class="row"><span class="n"><b>Guide de démarrage</b><br><span class="mut">(Revoir la présentation de l’app)</span></span><button class="x" style="color:var(--pri)" onclick="tour=0;render()">Revoir</button></div></div>'+lexH()+'<div class="mut" style="margin:10px 4px 4px"><b>Les fonctions de l’app</b> (touche pour y aller)</div>'+helpFns()+''+about());
@@ -897,12 +906,13 @@ function realItems(){var nk=mk(new Date());if(S.cur===nk)return S.items;var m=S.
 function nfList(){var L=[],n=new Date(),R=SET().read||{},ms=n.getHours()*60+n.getMinutes();
  if(nfSet("nfSal",true)&&realItems()){realItems().forEach(function(i){if(i.type==="income"&&ik(i)==="reg"&&(i.freq||"m")==="m"&&i.day>0&&n.getDate()>=i.day){var k="sal:"+i.id+":"+mk(n);L.push({k:k,t:"sal",id:i.id,r:R[k]===1,d:R[k]===2,title:n.getDate()===i.day?"Revenu attendu aujourd’hui : "+i.name:i.name+" attendu le "+i.day,text:"Vérifie que le montant de ce mois est exact. Il peut changer (heures, primes, retenues…).",amount:i.amount})}})}
  if(nfSet("nfSoir",true)){var t=nfTime().split(":");if(ms>=+t[0]*60+ +t[1]){var k2="soir:"+nfDay();L.push({k:k2,t:"soir",r:R[k2]===1,d:R[k2]===2,title:"Rappel quotidien des dépenses",text:"Prends une minute pour noter ce que tu as dépensé aujourd’hui."})}}
+ if(SET().seenV!==MB_V){var nw=MB_NEWS[0],k3="news:"+nw.v;L.push({k:k3,t:"news",r:R[k3]===1,d:R[k3]===2,title:"Nouveau dans MonBudget "+nw.v,text:nw.t+" : "+nw.items.length+" changements."})}
  return L.filter(function(x){return !x.d}).sort(function(a,b){return (a.r?1:0)-(b.r?1:0)})}
 function nfUnread(){return nfList().filter(function(x){return !x.r}).length}
 function nfRead(k,v){var s=SET();s.read=s.read||{};s.read[k]=v||1;var ks=Object.keys(s.read);while(ks.length>80){delete s.read[ks.shift()]}}
 function nfToggle(){nfOpen=!nfOpen;render()}
 function nfClose(){nfOpen=false;render()}
-function nfDel(k){nfRead(k,2);save();render()}
+function nfDel(k){if(k.indexOf("news:")===0)SET().seenV=MB_V;nfRead(k,2);save();render()}
 function nfAll(){nfList().forEach(function(x){nfRead(x.k,2)});save();render();bellUpd()}
 function nfOne(k){nfRead(k);save();render()}
 function nfSal(id,k){var e=document.getElementById("nf-"+id),v=e?e.value:"";if(v!=="")(realItems()||[]).forEach(function(i){if(i.id===id)i.amount=num(v)});nfRead(k);save();render();toast("Montant confirmé")}
@@ -911,12 +921,23 @@ function tgNf(k){SET()[k]=!nfSet(k,true);save();render()}
 function setNfTime(v){if(/^\d\d:\d\d$/.test(v||""))SET().nfTime=v;save();render();toast("Heure enregistrée")}
 function bellUpd(){var el=document.getElementById("bell");if(!el||!el.getAttribute)return;var n=nfUnread();if(el.getAttribute("data-n")===String(n))return;el.setAttribute("data-n",String(n));el.className="bell"+(n?" on":"");el.innerHTML=(n?BELLF:BELLI)+(n?'<i class="bd">'+n+'</i>':"");el.setAttribute("aria-label",n?n+" notification"+(n>1?"s":""):"Notifications")}
 function nfH(){if(!nfOpen||tour>=0)return"";var L=nfList(),un=L.filter(function(x){return !x.r}).length,b;
- if(!L.length)b='<p class="mut tp" style="text-align:center">Rien pour l’instant. Le rappel quotidien et tes jours de revenus apparaissent ici.</p>';
+ if(!L.length)b='<p class="mut tp" style="text-align:center">Rien pour l’instant. Le rappel quotidien, tes jours de revenus et les nouveautés de MonBudget apparaissent ici.</p>';
  else b=L.map(function(x){var a;
-  if(x.t==="sal")a=x.r?'<div class="mut" style="margin-top:6px">Montant confirmé.</div>':'<div class="nfa"><input id="nf-'+x.id+'" type="number" step="0.01" inputmode="decimal" value="'+x.amount+'"><button onclick="nfSal(\''+x.id+'\',\''+x.k+'\')">Confirmer</button></div>';
+  if(x.t==="news")a='<div class="nfa"><button onclick="newsGo(\''+x.k+'\')">Découvrir</button></div>';
+  else if(x.t==="sal")a=x.r?'<div class="mut" style="margin-top:6px">Montant confirmé.</div>':'<div class="nfa"><input id="nf-'+x.id+'" type="number" step="0.01" inputmode="decimal" value="'+x.amount+'"><button onclick="nfSal(\''+x.id+'\',\''+x.k+'\')">Confirmer</button></div>';
   else a=x.r?'':'<div class="nfa"><button onclick="nfAdd(\''+x.k+'\')">Ajouter une dépense</button></div>';
-  return '<div class="nfi'+(x.r?' rd':'')+'" data-k="'+x.k+'"><button class="nfd" onclick="nfDel(\''+x.k+'\')" aria-label="Effacer">'+ic("x",14)+'</button><div class="nfr"><span class="nfg">'+(x.t==="sal"?ic("wallet",18):BELLI)+'</span><div class="nfb"><b>'+esc(x.title)+'</b><div class="mut">'+x.text+'</div></div></div>'+a+'</div>'}).join("");
+  return '<div class="nfi'+(x.r?' rd':'')+'" data-k="'+x.k+'"><button class="nfd" onclick="nfDel(\''+x.k+'\')" aria-label="Effacer">'+ic("x",14)+'</button><div class="nfr"><span class="nfg">'+(x.t==="sal"?ic("wallet",18):x.t==="news"?STARI:BELLI)+'</span><div class="nfb"><b>'+esc(x.title)+'</b><div class="mut">'+x.text+'</div></div></div>'+a+'</div>'}).join("");
  return '<div class="sheet mid" onclick="if(event.target===this)nfClose()"><div class="card tour remc nfc"><div class="nfh"><h2 style="margin:0">Notifications</h2><button class="x" onclick="nfClose()" aria-label="Fermer">'+ic("x",18)+'</button></div>'+b+'<button class="nfs" onclick="nfClose();tab(4);rgo(\'notif\')">Réglages des notifications</button></div></div>'}
+/* Nouveautés : à chaque mise à jour publiée, ajouter une entrée en tête de MB_NEWS et changer MB_V */
+var MB_V="1.1",MB_NEWS=[{v:"1.1",d:"13 déc. 2026",t:"Nouveautés et clavier",items:["La cloche te prévient maintenant des nouveautés à chaque mise à jour de MonBudget.","Sur iPhone, le clavier ne cache plus le champ que tu remplis ni les boutons des fenêtres.","Le numéro de version est affiché dans Réglages."]}],newsOn=false;
+var STARI='<svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>';
+function newsGo(k){SET().seenV=MB_V;nfRead(k,2);save();nfOpen=false;newsOn=true;render()}
+function newsH(){if(!newsOn||tour>=0)return"";return '<div class="sheet mid" onclick="if(event.target===this){newsOn=false;render()}"><div class="card tour remc nfc"><div class="nfh"><h2 style="margin:0">Nouveautés</h2><button class="x" onclick="newsOn=false;render()" aria-label="Fermer">'+ic("x",18)+'</button></div>'+MB_NEWS.map(function(n){return '<div class="nwv"><div class="nwh"><span class="nwb">'+n.v+'</span><b>'+esc(n.t)+'</b><span class="mut">'+esc(n.d)+'</span></div><ul>'+n.items.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul></div>'}).join("")+'<button class="nfs" onclick="newsOn=false;render()">Super !</button></div></div>'}
+/* Clavier iPhone : on mesure la place prise par le clavier pour remonter les fenêtres et garder le champ visible */
+(function(){var vv=window.visualViewport;if(!vv||!vv.addEventListener)return;var de=document.documentElement;
+ function u(){var k=Math.max(0,Math.round(window.innerHeight-vv.height-vv.offsetTop));de.style.setProperty("--kb",k+"px");if(de.classList)de.classList.toggle("kbo",k>80)}
+ vv.addEventListener("resize",u);vv.addEventListener("scroll",u);u()})();
+document.addEventListener("focusin",function(e){var t=e.target;if(!t||!/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.type==="checkbox")return;setTimeout(function(){try{t.scrollIntoView({block:"center",behavior:"smooth"})}catch(x){}},320)});
 var nfS=null;
 document.addEventListener("pointerdown",function(e){var it=e.target.closest&&e.target.closest(".nfi");if(!it||e.target.closest("input,button,select"))return;nfS={it:it,x:e.clientX,y:e.clientY,dx:0,id:e.pointerId,lock:0}},{passive:true});
 document.addEventListener("pointermove",function(e){if(!nfS||e.pointerId!==nfS.id)return;var dx=e.clientX-nfS.x,dy=e.clientY-nfS.y;if(!nfS.lock){if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)*1.5)nfS.lock=1;else if(Math.abs(dy)>8){nfS=null;return}}if(nfS.lock){nfS.dx=Math.min(0,dx);nfS.it.style.transition="none";nfS.it.style.transform="translateX("+nfS.dx+"px)";nfS.it.style.opacity=Math.max(.25,1+nfS.dx/260)}},{passive:true});
@@ -924,7 +945,7 @@ function nfEnd(){if(!nfS)return;var s=nfS;nfS=null;if(!s.lock)return;s.it.style.
 document.addEventListener("pointerup",nfEnd);document.addEventListener("pointercancel",nfEnd);
 try{setInterval(bellUpd,30000);document.addEventListener("visibilitychange",function(){if(!document.hidden)bellUpd()})}catch(e){}
 var remAsk=false;
-function tourEnd(){var e=document.getElementById("nm-t");if(e){var v=nmClean(e.value);if(v||SET().name===undefined)SET().name=v}tour=-1;if(SET().name===undefined)nameAsk=true;else if(!SET().rem)remAsk=true;save();render();if(nameAsk)nameFocus()}
+function tourEnd(){SET().seenV=MB_V;var e=document.getElementById("nm-t");if(e){var v=nmClean(e.value);if(v||SET().name===undefined)SET().name=v}tour=-1;if(SET().name===undefined)nameAsk=true;else if(!SET().rem)remAsk=true;save();render();if(nameAsk)nameFocus()}
 var nameAsk=false;
 function nmClean(v){return String(v).replace(/\s+/g," ").trim().slice(0,24).replace(/(^|[\s-])(\S)/g,function(m,a,b){return a+b.toUpperCase()})}
 function nameFocus(){setTimeout(function(){var e=document.getElementById("nm-in");if(e)try{e.focus({preventScroll:true})}catch(x){try{e.focus()}catch(y){}}},350)}
@@ -1010,7 +1031,7 @@ function render(){
  var ey=document.getElementById("eye");if(ey)ey.innerHTML=hideOn()?EYE1:EYE0;
  if(cur===0)h+=hello();if(cur<2)h+=frise();
  h+=cur===0?home(t):cur===1?budget(t):cur===2?projets(t):cur===3?bilan(t):reglages();
- var ap=document.getElementById("app");ap.innerHTML=h+tourH()+nameH()+remH()+wzH()+edH()+nfH();bellUpd();
+ var ap=document.getElementById("app");ap.innerHTML=h+tourH()+nameH()+remH()+wzH()+edH()+nfH()+newsH();bellUpd();
  if(anim){ap.className="";void ap.offsetWidth;ap.className=dir>0?"enter r":dir<0?"enter l":"enter";dir=0;anim=false}
  var f=document.getElementById("fr"),a=document.querySelector(".chip.on");if(f&&a)f.scrollLeft=a.offsetLeft-f.clientWidth/2+a.clientWidth/2;
  var sl=document.getElementById("sl");if(sl)sl.scrollLeft=tour*sl.clientWidth;
@@ -1019,7 +1040,7 @@ var TABS=["Accueil","Budget","Objectifs","Bilan","Réglages"],TI=["home","wallet
 var IC={home:'<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/>',wallet:'<rect x="3" y="6" width="18" height="12" rx="3"/><circle cx="12" cy="12" r="2.6"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.1"/>',chart:'<path d="M5 20v-8M12 20V4M19 20v-5"/>',sliders:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',plus:'<path d="M12 5v14M5 12h14"/>',down:'<path d="M6 9l6 6 6-6"/>',up:'<path d="M18 15l-6-6-6 6"/>',left:'<path d="M15 5l-7 7 7 7"/>',right:'<path d="M9 5l7 7-7 7"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>'};
 function ic(n,s){return '<svg class="ic" width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[n]+'</svg>'}
 function mono(s){return '<svg class="mono" width="'+s+'" height="'+s+'" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><g fill="var(--card)" transform="translate(7.2 7.4) scale(.09)"><path d="M0 190V110A20 20 0 0 1 40 110V190Z"/><path d="M52 190V60A20 20 0 0 1 92 60V190Z"/><path d="M104 190V90A20 20 0 0 1 144 90V190Z"/><path d="M156 190V20A20 20 0 0 1 196 20V190Z"/></g></svg>'}
-function about(){return '<div class="card about"><span style="color:var(--tx)">'+mono(40)+'</span><div><b>MonBudget</b><div class="mut" style="letter-spacing:.14em;font-weight:600;font-size:10px;margin-top:2px">A BERINSERG PRODUCT</div></div></div>'}
+function about(){return '<div class="card about"><span style="color:var(--tx)">'+mono(40)+'</span><div><b>MonBudget</b><div class="mut" style="letter-spacing:.14em;font-weight:600;font-size:10px;margin-top:2px">A BERINSERG PRODUCT</div><div class="mut" style="margin-top:2px">Version '+MB_V+'</div></div></div>'}
 function ik(i){return i.kind||((i.freq==="u"||i.cat==="Revenus exceptionnels")?"pon":"reg")}
 function split(items){var r={reg:0,pon:0,rem:0,pend:0};items.forEach(function(i){if(i.type!=="income")return;var k=ik(i);if(k==="remb"){if(i.st==="r")r.rem+=i.amount;else r.pend+=i.amount}else if(k==="pon")r.pon+=est(i);else r.reg+=est(i)});return r}
 function incRows(t){var h='<div class="row"><span class="n">Revenus réguliers</span><b>'+eur(t.reg)+'</b></div>';if(t.pon>0)h+='<div class="row"><span class="n">Revenus ponctuels</span><b>'+eur(t.pon)+'</b></div>';if(t.rem>0)h+='<div class="row"><span class="n">Remboursements reçus</span><b>'+eur(t.rem)+'</b></div>';if(t.pon>0||t.rem>0)h+='<div class="row"><span class="n"><b>Entrées d’argent</b></span><b>'+eur(t.inc)+'</b></div>';if(t.pend>0)h+='<div class="row"><span class="n mut">Remboursements en attente (non comptés)</span><span class="mut">'+eur(t.pend)+'</span></div>';return h}
