@@ -422,17 +422,15 @@ input,select,textarea{background:rgba(255,255,255,.75)}
 @keyframes chkpop{0%{transform:scale(.8)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.chk input[type=checkbox]:checked{animation:none}}
 
-/* Ouverture légère : le B apparaît sur un voile, le voile s'efface, l'app est déjà là dessous */
-#splash{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;color:var(--tx);pointer-events:none;animation:spOut .01s linear .95s forwards}
-#splash::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 38% at 50% 46%,rgba(190,195,240,.55),transparent 72%),var(--bg);opacity:.94;animation:spVeil .4s ease-in .5s forwards}
-.sp-logo{position:relative;animation:spLogo .45s cubic-bezier(.2,.8,.2,1) both,spLogoOut .4s ease-in .55s forwards}
-@keyframes spLogo{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
-@keyframes spLogoOut{to{opacity:0;transform:scale(1.18)}}
-@keyframes spVeil{to{opacity:0}}
-@keyframes spOut{to{opacity:0;visibility:hidden}}
-:root[data-theme="dark"] #splash::before{background:radial-gradient(70% 38% at 50% 46%,rgba(112,102,224,.28),transparent 72%),var(--bg)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #splash::before{background:radial-gradient(70% 38% at 50% 46%,rgba(112,102,224,.28),transparent 72%),var(--bg)}}
-@media (prefers-reduced-motion:reduce){#splash{display:none}}
+/* Ouverture Berinserg : le B fait sa mise au point sur des halos, un reflet glisse sur ses arches, puis il s'envole dans le logo de l'en-tête (environ 2,2 s, à chaque ouverture) */
+#splash{position:fixed;inset:0;z-index:100;pointer-events:none;overflow:hidden}
+#splash .sp-bg{position:absolute;inset:0;background:#141233}
+#splash .sp-h{position:absolute;border-radius:50%;filter:blur(60px);opacity:0;will-change:transform,opacity}
+#splash .sp-h1{width:62vmax;height:62vmax;left:-24vmax;top:-20vmax;background:#6d5dfc}
+#splash .sp-h2{width:56vmax;height:56vmax;right:-26vmax;bottom:-18vmax;background:#8b5cf6}
+#splash .sp-h3{width:40vmax;height:40vmax;left:calc(50% - 20vmax);top:46%;background:#5eead4}
+#splash .sp-logo{position:fixed;left:50%;top:50%;width:64px;height:93px;margin:-46px 0 0 -32px;color:#fff;opacity:0;will-change:transform,opacity,filter}
+#splash .sp-sh{transform-box:view-box;transform-origin:102px 110px}
 /* Cases bien visibles en mode jour + guidage vers la case suivante */
 input,select,textarea{background:#F0F0F4;border:1.5px solid #BFBFCA}
 input:focus,select:focus,textarea:focus{border-color:var(--tx);background:#fff}
@@ -570,7 +568,7 @@ body .tour:not(.remc) .add button#tn{flex:1 1 100%!important;min-height:52px;bor
 </style>
 </head>
 <body>
-<div id="splash" aria-hidden="true"><svg class="sp-logo" viewBox="44 26 116 168" width="40" height="58"><path fill="currentColor" d="M50 30H100A30 30 0 0 1 100 90H50Z"/><path fill="currentColor" d="M50 100H108A45 45 0 0 1 108 190H50Z"/></svg></div></div>
+<div id="splash" aria-hidden="true"><div class="sp-bg"></div><i class="sp-h sp-h1"></i><i class="sp-h sp-h2"></i><i class="sp-h sp-h3"></i><svg class="sp-logo" viewBox="44 26 116 168"><defs><clipPath id="spc"><path d="M50 30H100A30 30 0 0 1 100 90H50Z"/><path d="M50 100H108A45 45 0 0 1 108 190H50Z"/></clipPath><linearGradient id="sps" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#c4b5fd" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path fill="currentColor" d="M50 30H100A30 30 0 0 1 100 90H50Z"/><path fill="currentColor" d="M50 100H108A45 45 0 0 1 108 190H50Z"/><g clip-path="url(#spc)"><rect class="sp-sh" x="-10" y="0" width="50" height="220" fill="url(#sps)" transform="rotate(18 102 110)"/></g></svg></div></div>
 <header class="brand"><div class="bl" aria-hidden="true"><svg class="mono" width="16" height="23" viewBox="44 26 116 168" aria-hidden="true"><path fill="currentColor" d="M50 30H100A30 30 0 0 1 100 90H50Z"/><path fill="currentColor" d="M50 100H108A45 45 0 0 1 108 190H50Z"/></svg></div><div class="bc"><div class="bn">MonBudget</div></div><button class="bell" id="bell" onclick="nfToggle()" aria-label="Notifications"></button></header>
 <nav class="tabs" id="tb"></nav>
 <div id="app"></div>
@@ -1006,7 +1004,7 @@ function nfH(){if(!nfOpen||tour>=0)return"";var L=nfList(),un=L.filter(function(
 /* Nouveautés : changer MB_V à chaque mise à jour ; n’ajouter une entrée en tête de MB_NEWS (donc une notification dans la cloche) que pour une mise à jour importante */
 function vlt(a,b){var x=String(a||"0").split("."),y=String(b).split(".");for(var i=0;i<3;i++){var p=+x[i]||0,q=+y[i]||0;if(p!==q)return p<q}return false}
 
-var MB_V="1.4.4",MB_NEWS=[{v:"1.4.0",d:"13 déc. 2026",t:"Ton bilan et tes paliers",items:["Au début de chaque mois, la cloche t’apporte le bilan du mois écoulé.","L’onglet Bilan s’ouvre sur quatre chiffres clés en un coup d’œil.","Tes objectifs fêtent chaque palier : 25, 50, 75 et 100 %."]},{v:"1.3.0",d:"13 déc. 2026",t:"Plus clair, plus sûr",items:["Les écrans sont organisés en petits groupes titrés (Au quotidien, Entrées, Sorties…) et les textes d’aide sont plus légers.","Un écran vide te propose maintenant quoi faire, par exemple ajouter ton salaire.","La cloche te rappelle de copier ta sauvegarde si tu ne l’as pas fait depuis 30 jours. La date de ta dernière copie s’affiche dans Réglages, Mes données et aide."]},{v:"1.2.0",d:"13 déc. 2026",t:"Nouvel en-tête",items:["L’en-tête est plus épuré : le nom MonBudget seul, avec la lumière lavande de ton icône. La signature Berinserg reste en bas des Réglages."]},{v:"1.1.3",d:"13 déc. 2026",t:"Nouvelle icône",items:["MonBudget a une nouvelle icône aux couleurs de Berinserg, assortie à celle de Curio. Pour la voir sur ton écran d’accueil, supprime l’ancienne icône puis rajoute MonBudget depuis Safari (Partager, puis « Sur l’écran d’accueil »)."]},{v:"1.1.0",d:"13 déc. 2026",t:"Nouveautés et clavier",items:["La cloche te prévient maintenant des nouveautés à chaque mise à jour de MonBudget.","Sur iPhone, le clavier ne cache plus le champ que tu remplis ni les boutons des fenêtres.","Le numéro de version est affiché dans Réglages, au format de l’App Store (1.1.0)."]}],newsOn=false;
+var MB_V="1.4.5",MB_NEWS=[{v:"1.4.0",d:"13 déc. 2026",t:"Ton bilan et tes paliers",items:["Au début de chaque mois, la cloche t’apporte le bilan du mois écoulé.","L’onglet Bilan s’ouvre sur quatre chiffres clés en un coup d’œil.","Tes objectifs fêtent chaque palier : 25, 50, 75 et 100 %."]},{v:"1.3.0",d:"13 déc. 2026",t:"Plus clair, plus sûr",items:["Les écrans sont organisés en petits groupes titrés (Au quotidien, Entrées, Sorties…) et les textes d’aide sont plus légers.","Un écran vide te propose maintenant quoi faire, par exemple ajouter ton salaire.","La cloche te rappelle de copier ta sauvegarde si tu ne l’as pas fait depuis 30 jours. La date de ta dernière copie s’affiche dans Réglages, Mes données et aide."]},{v:"1.2.0",d:"13 déc. 2026",t:"Nouvel en-tête",items:["L’en-tête est plus épuré : le nom MonBudget seul, avec la lumière lavande de ton icône. La signature Berinserg reste en bas des Réglages."]},{v:"1.1.3",d:"13 déc. 2026",t:"Nouvelle icône",items:["MonBudget a une nouvelle icône aux couleurs de Berinserg, assortie à celle de Curio. Pour la voir sur ton écran d’accueil, supprime l’ancienne icône puis rajoute MonBudget depuis Safari (Partager, puis « Sur l’écran d’accueil »)."]},{v:"1.1.0",d:"13 déc. 2026",t:"Nouveautés et clavier",items:["La cloche te prévient maintenant des nouveautés à chaque mise à jour de MonBudget.","Sur iPhone, le clavier ne cache plus le champ que tu remplis ni les boutons des fenêtres.","Le numéro de version est affiché dans Réglages, au format de l’App Store (1.1.0)."]}],newsOn=false;
 var STARI='<svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>';
 function newsGo(k){SET().seenV=MB_NEWS[0].v;nfRead(k,2);save();nfOpen=false;newsOn=true;render()}
 function newsH(){if(!newsOn||tour>=0)return"";return '<div class="sheet mid" onclick="if(event.target===this){newsOn=false;render()}"><div class="card tour remc nfc"><div class="nfh"><h2 style="margin:0">Nouveautés</h2><button class="x" onclick="newsOn=false;render()" aria-label="Fermer">'+ic("x",18)+'</button></div>'+MB_NEWS.map(function(n){return '<div class="nwv"><div class="nwh"><span class="nwb">'+n.v+'</span><b>'+esc(n.t)+'</b><span class="mut">'+esc(n.d)+'</span></div><ul>'+n.items.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul></div>'}).join("")+'<button class="nfs" onclick="newsOn=false;render()">Super !</button></div></div>'}
@@ -1263,6 +1261,27 @@ go(mk(new Date()));seeding=false;try{if(!S.mig1){S.mig1=1;S.adv=S.adv||{};var _d
 try{if(!S.mig2){S.mig2=1;var _o="Téléphone & internet",_n="Téléphone et internet",_fx=function(a){(a||[]).forEach(function(i){if(i&&i.cat===_o)i.cat=_n})};_fx(S.items);Object.keys(S.m||{}).forEach(function(k){_fx((S.m[k]||{}).items)});if(S.cats)S.cats=S.cats.map(function(c){return c===_o?_n:c});if(S.adv&&S.adv[_o]!==undefined){S.adv[_n]=S.adv[_o];delete S.adv[_o]}save()}}catch(e){}
 if(noTourOn())S.noTour=true;if(!S.noTour){tour=0;tourPref(true);render();var _ts=document.getElementById("ts");if(_ts&&_ts.classList)_ts.classList.remove("on")}else if(SET().name===undefined){nameAsk=true;render();nameFocus()}else if(!SET().rem){remAsk=true;render()}
 </script>
-<script>(function(){var e=document.getElementById("splash");if(!e)return;function r(){if(e&&e.parentNode&&e.parentNode.removeChild)e.parentNode.removeChild(e);e=null}try{e.addEventListener("click",r)}catch(x){}setTimeout(r,1050)})();</script>
+<script>(function(){var e=document.getElementById("splash");if(!e)return;var done=false;
+function end(){if(done)return;done=true;var m=document.querySelector(".brand .bl:not(.bell) svg");if(m)m.style.opacity="";if(e&&e.parentNode)e.parentNode.removeChild(e);e=null}
+setTimeout(end,3200);
+try{var q=function(s){return e.querySelector(s)},bg=q(".sp-bg"),lg=q(".sp-logo"),sh=q(".sp-sh"),hs=e.querySelectorAll(".sp-h");
+if(!lg.animate){setTimeout(end,900);return}
+var F="forwards",T=2200,io="cubic-bezier(.65,0,.35,1)";
+if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){lg.style.opacity=1;hs[0].style.opacity=.8;
+ e.animate([{opacity:1},{opacity:1,offset:.5},{opacity:0}],{duration:900,fill:F}).onfinish=end;return}
+hs[0].animate([{opacity:0,transform:"scale(.7)"},{opacity:.8,transform:"translate(8vmax,6vmax) scale(1)",offset:.4},{opacity:.8,transform:"translate(13vmax,10vmax) scale(1.25)",offset:.6},{opacity:0,transform:"translate(18vmax,12vmax) scale(1.6)"}],{duration:T,fill:F,easing:"ease-in-out"});
+hs[1].animate([{opacity:0,transform:"scale(.7)"},{opacity:.65,transform:"translate(-8vmax,-6vmax) scale(1)",offset:.4},{opacity:.65,transform:"translate(-12vmax,-12vmax) scale(1.2)",offset:.6},{opacity:0,transform:"translate(-16vmax,-16vmax) scale(1.5)"}],{duration:T,fill:F,easing:"ease-in-out"});
+hs[2].animate([{opacity:0,transform:"scale(.5)"},{opacity:.4,transform:"scale(1)",offset:.45},{opacity:.4,offset:.6},{opacity:0,transform:"scale(1.8)"}],{duration:T,fill:F,easing:"ease-in-out"});
+bg.animate([{opacity:1},{opacity:1,offset:.6},{opacity:0}],{duration:T,fill:F,easing:"cubic-bezier(.4,0,.2,1)"});
+lg.animate([{opacity:0,filter:"blur(10px)",transform:"scale(.9)"},{opacity:1,filter:"blur(0)",transform:"scale(1)"}],{duration:530,fill:F,easing:"cubic-bezier(.2,.8,.2,1)"});
+sh.animate([{transform:"rotate(18deg) translateX(-60px)"},{transform:"rotate(18deg) translateX(180px)"}],{duration:530,delay:530,fill:F,easing:"ease-in-out"});
+setTimeout(function(){if(!e)return;var m=document.querySelector(".brand .bl:not(.bell) svg"),r=m&&m.getBoundingClientRect();
+ var vis=!!(r&&r.width);for(var z=m;vis&&z&&z.nodeType===1;z=z.parentElement){var cs=getComputedStyle(z);if(+cs.opacity<.1||cs.visibility==="hidden"||cs.display==="none")vis=false}
+ if(!vis){lg.animate([{opacity:1,transform:"scale(1)"},{opacity:0,transform:"scale(1.15)"}],{duration:500,fill:F,easing:"ease-in"});setTimeout(end,1100);return}
+ var L=lg.getBoundingClientRect(),dx=r.left+r.width/2-(L.left+L.width/2),dy=r.top+r.height/2-(L.top+L.height/2),s=r.height/L.height,c=getComputedStyle(m).color;
+ m.style.opacity="0";
+ lg.animate([{transform:"scale(1)",color:"#fff",offset:0},{transform:"translate("+dx*.55+"px,"+dy*.45+"px) scale("+(1+s)/2+")",color:c,offset:.6,easing:"cubic-bezier(.3,0,.2,1)"},{transform:"translate("+dx+"px,"+dy+"px) scale("+s+")",color:c,offset:1}],{duration:1000,fill:F,easing:io}).onfinish=function(){if(m){m.style.opacity=""}lg.animate([{opacity:1},{opacity:0}],{duration:120,fill:F}).onfinish=end};
+},1100);
+}catch(x){end()}})();</script>
 </body>
 </html>
