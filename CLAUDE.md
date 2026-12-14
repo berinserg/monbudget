@@ -1,0 +1,59 @@
+# MonBudget — plan du dépôt
+
+App de budget mensuel Berinserg, publiée sur GitHub Pages : https://berinserg.github.io/monbudget/
+
+## Fichiers
+
+- `index.html` : structure de la page (écran d'ouverture, en-tête, onglets) et ordre de chargement des scripts.
+- `style.css` : tout le style.
+- `assets/apple-touch-icon.png` : icône de l'app (identique au logo dans l'app).
+- `rappel-monbudget.ics` : rappel calendrier téléchargeable.
+
+## Code (`js/`), un fichier par fonctionnalité
+
+| Fichier | Rôle |
+|---|---|
+| donnees.js | État de l'app (`S`), chargement et enregistrement (localStorage `budget-v1`), utilitaires de dates |
+| mois.js | Passage d'un mois à l'autre, report, nouveau mois |
+| calculs.js | Totaux, reste libre, achats, paiements en plusieurs fois |
+| echeances.js | Fréquences, calendrier des opérations, solde prévu |
+| revenus.js | Revenus réguliers, ponctuels, remboursements |
+| abonnements.js | Abonnements et charges |
+| budget.js | Sections et cartes de l'onglet Budget, budget à deux |
+| conseil.js | Conseil budgétaire, plafonds par catégorie |
+| objectifs.js | Projets d'épargne, plan, versements, paliers fêtés |
+| bilan.js | Onglet Bilan, bilan du mois écoulé, habitudes, tuiles |
+| categories.js | Listes de catégories, catégories perso |
+| saisie.js | Ajout rapide, formulaires d'ajout, dépenses récentes |
+| edition.js | Modifier ou supprimer une dépense |
+| solde.js | Carte du solde, mouvements, projection de fin de mois |
+| accueil.js | Cartes de l'onglet Accueil, raccourcis, alertes |
+| serie.js | Série de saisie (avec joker) |
+| prenom.js | Demande du prénom, salutation |
+| interface.js | Toasts, annulation, palette, petits éléments communs |
+| guidage.js | Met en avant la case suivante à remplir |
+| clavier.js | Clavier iPhone : garde le champ visible |
+| socle.js | Socle Berinserg : fond figé sous les feuilles, glisser à gauche pour effacer une notif |
+| navigation.js | Onglets et balayage entre onglets |
+| rendu.js | Dessin de l'écran (`render`), onglets, icônes, carte « À propos » |
+| cloche.js | Centre de notifications (cloche) |
+| nouveautes.js | Numéro de version (`MB_V`) et notes de mise à jour (`MB_NEWS`) |
+| rappel.js | Rappel du soir |
+| assistant.js | Assistant de démarrage (3 questions) |
+| guide.js | Visite guidée et démos |
+| sauvegarde.js | Copie et restauration des données, rappel de sauvegarde |
+| telechargements.js | Téléchargements de fichiers (.ics, export) |
+| cloud.js | Synchronisation cloud (seulement dans Claude) |
+| reglages.js | Pages des Réglages, options, thème, export CSV |
+| migrations.js | Mises à niveau des données enregistrées, exécutées au chargement |
+| demarrage.js | Démarrage de l'app |
+| ouverture.js | Animation d'ouverture (logo B qui rejoint l'en-tête) |
+
+## Règles
+
+- Scripts classiques partagés en global (pas de modules) : toute fonction est visible partout.
+- Ordre de chargement dans `index.html` : `migrations.js`, puis `demarrage.js`, puis `ouverture.js` restent toujours les derniers.
+- Un fichier de fonctionnalité ne doit rien exécuter au chargement à part déclarer des fonctions, des variables à valeur fixe et des écouteurs d'événements.
+- Ne jamais changer la clé `budget-v1` ni la forme des données sans migration dans `migrations.js` : les données des utilisateurs doivent rester intactes.
+- Nouvelle fonction : la mettre dans le fichier de sa fonctionnalité, ou créer un nouveau fichier et l'ajouter dans `index.html` avant `migrations.js`.
+- Version : numéro X.Y.Z dans `nouveautes.js`, notification seulement pour les vraies mises à jour.
