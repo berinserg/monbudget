@@ -1,0 +1,10 @@
+/* MonBudget — Interface : toasts, annulation, palette, petits éléments communs */
+var qa=false,COLS=["#007aff"];
+function PAL(){var d=document.documentElement,t=d&&d.getAttribute?d.getAttribute("data-theme"):null,dk=t==="dark"||(t!=="light"&&window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches);return dk?["#8C92F0","#7CC0F0","#6FD0BB","#EBCB7E","#F0A090","#CDBBF7","#E593BD","#E6E6EA","#A3ABBD"]:["#5B63D3","#4AA3E0","#3FB59D","#E0B04F","#E58A7B","#A98BEA","#D6709F","#2B2B31","#9CA3B5"]}
+var tt=0,UD=null;
+function toastU(m,fn){UD=fn;var e=document.getElementById("ts");if(!e||!e.classList)return;e.innerHTML=esc(m)+' <button class="tu" onclick="undo()">Annuler</button>';e.classList.add("on","act");clearTimeout(tt);tt=setTimeout(function(){e.classList.remove("on","act");UD=null},5000)}
+function undo(){var f=UD;UD=null;var e=document.getElementById("ts");if(e&&e.classList)e.classList.remove("on","act");if(f)f()}
+function toast(m){var e=document.getElementById("ts");if(!e||!e.classList)return;e.textContent=m||"Enregistré";e.classList.remove("act");e.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){e.classList.remove("on")},1700)}
+["gesturestart","gesturechange","gestureend"].forEach(function(e){document.addEventListener(e,function(ev){ev.preventDefault()},{passive:false})});
+document.addEventListener("touchmove",function(ev){if(ev.touches&&ev.touches.length>1)ev.preventDefault()},{passive:false});
+function sect(x){return '<div class="sect">'+x+'</div>'}

@@ -1,0 +1,23 @@
+/* MonBudget — Animation d’ouverture (logo B qui rejoint l’en-tête) */
+(function(){var e=document.getElementById("splash");if(!e)return;var done=false;
+function end(){if(done)return;done=true;var m=document.querySelector(".brand .bl:not(.bell) svg");if(m)m.style.opacity="";if(e&&e.parentNode)e.parentNode.removeChild(e);e=null}
+setTimeout(end,3200);
+try{var q=function(s){return e.querySelector(s)},bg=q(".sp-bg"),lg=q(".sp-logo"),sh=q(".sp-sh"),hs=e.querySelectorAll(".sp-h");
+if(!lg.animate){setTimeout(end,900);return}
+var F="forwards",T=2200,io="cubic-bezier(.65,0,.35,1)";
+if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){lg.style.opacity=1;hs[0].style.opacity=.8;
+ e.animate([{opacity:1},{opacity:1,offset:.5},{opacity:0}],{duration:900,fill:F}).onfinish=end;return}
+hs[0].animate([{opacity:0,transform:"scale(.7)"},{opacity:.8,transform:"translate(8vmax,6vmax) scale(1)",offset:.4},{opacity:.8,transform:"translate(13vmax,10vmax) scale(1.25)",offset:.6},{opacity:0,transform:"translate(18vmax,12vmax) scale(1.6)"}],{duration:T,fill:F,easing:"ease-in-out"});
+hs[1].animate([{opacity:0,transform:"scale(.7)"},{opacity:.65,transform:"translate(-8vmax,-6vmax) scale(1)",offset:.4},{opacity:.65,transform:"translate(-12vmax,-12vmax) scale(1.2)",offset:.6},{opacity:0,transform:"translate(-16vmax,-16vmax) scale(1.5)"}],{duration:T,fill:F,easing:"ease-in-out"});
+hs[2].animate([{opacity:0,transform:"scale(.5)"},{opacity:.4,transform:"scale(1)",offset:.45},{opacity:.4,offset:.6},{opacity:0,transform:"scale(1.8)"}],{duration:T,fill:F,easing:"ease-in-out"});
+bg.animate([{opacity:1},{opacity:1,offset:.6},{opacity:0}],{duration:T,fill:F,easing:"cubic-bezier(.4,0,.2,1)"});
+lg.animate([{opacity:0,filter:"blur(10px)",transform:"scale(.9)"},{opacity:1,filter:"blur(0)",transform:"scale(1)"}],{duration:530,fill:F,easing:"cubic-bezier(.2,.8,.2,1)"});
+sh.animate([{transform:"rotate(18deg) translateX(-60px)"},{transform:"rotate(18deg) translateX(180px)"}],{duration:530,delay:530,fill:F,easing:"ease-in-out"});
+setTimeout(function(){if(!e)return;var m=document.querySelector(".brand .bl:not(.bell) svg"),r=m&&m.getBoundingClientRect();
+ var vis=!!(r&&r.width);for(var z=m;vis&&z&&z.nodeType===1;z=z.parentElement){var cs=getComputedStyle(z);if(+cs.opacity<.1||cs.visibility==="hidden"||cs.display==="none")vis=false}
+ if(!vis){lg.animate([{opacity:1,transform:"scale(1)"},{opacity:0,transform:"scale(1.15)"}],{duration:500,fill:F,easing:"ease-in"});setTimeout(end,1100);return}
+ var L=lg.getBoundingClientRect(),dx=r.left+r.width/2-(L.left+L.width/2),dy=r.top+r.height/2-(L.top+L.height/2),s=r.height/L.height,c=getComputedStyle(m).color;
+ m.style.opacity="0";
+ lg.animate([{transform:"scale(1)",color:"#fff",offset:0},{transform:"translate("+dx*.55+"px,"+dy*.45+"px) scale("+(1+s)/2+")",color:c,offset:.6,easing:"cubic-bezier(.3,0,.2,1)"},{transform:"translate("+dx+"px,"+dy+"px) scale("+s+")",color:c,offset:1}],{duration:1000,fill:F,easing:io}).onfinish=function(){if(m){m.style.opacity=""}lg.animate([{opacity:1},{opacity:0}],{duration:120,fill:F}).onfinish=end};
+},1100);
+}catch(x){end()}})();

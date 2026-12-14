@@ -1,0 +1,9 @@
+/* MonBudget — Sauvegarde : copie et restauration des données, rappel */
+function backup(){return '<details class="card sd"><summary><span class="sl">Sauvegarde de mes données<br><span class="mut bkd" id="bkd">'+bkLine()+'</span></span><span class="sr"><span class="vm"></span></span></summary><div class="mut" style="margin:8px 0">Copie ce texte et garde-le dans Notes. Pour restaurer, colle-le ici puis appuie sur Restaurer.</div><textarea id="bk" rows="4" style="width:100%;font-size:12px">'+esc(JSON.stringify(S))+'</textarea><div class="add"><button onclick="copyB()">Copier</button><button onclick="restoreB()">Restaurer</button></div></details>'}
+function copyB(){var t=document.getElementById("bk");t.select();var ok=function(){SET().bkAt=bkToday();var sd=seeding;seeding=true;save();seeding=sd;var e=document.getElementById("bkd");if(e)e.textContent=bkLine();bellUpd();toast("Sauvegarde copiée")};try{navigator.clipboard.writeText(t.value).then(ok,function(){ok()})}catch(e){ok()}}
+/* Rappel de sauvegarde (commun aux apps Berinserg) : notif si aucune copie depuis 30 jours */
+function bkToday(){var n=new Date();return n.getFullYear()+"-"+("0"+(n.getMonth()+1)).slice(-2)+"-"+("0"+n.getDate()).slice(-2)}
+function bkDays(){var s=SET();if(!s.since)s.since=bkToday();var a=(s.bkAt||s.since).split("-");return Math.floor((new Date()-new Date(+a[0],+a[1]-1,+a[2]))/864e5)}
+function bkLine(){var b=SET().bkAt;if(!b)return "Jamais copiée sur cet appareil";var a=b.split("-");return "Dernière copie le "+new Date(+a[0],+a[1]-1,+a[2]).toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"})}
+function bkGo(k){nfRead(k);save();nfOpen=false;tab(4);rgo("data")}
+function restoreB(){try{var d=JSON.parse(document.getElementById("bk").value);if(d&&d.items){S=d;S.buys=S.buys||[];if(!S.m){S.m={};S.cur=mk(new Date())}save();go(S.cur)}}catch(e){}}
