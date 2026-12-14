@@ -1,5 +1,6 @@
 /* MonBudget — Navigation : onglets et balayage */
 var dir=0;
+function goHome(){rg=null;qa=false;nfOpen=false;if(cur===0){render();goTop()}else tab(0)}
 function tab(n){qa=false;if(n>=2&&n<4&&S.cur>mk(new Date()))go(mk(new Date()),1);if(n===4&&cur===4)rg=null;dir=n>cur?1:n<cur?-1:0;cur=n;anim=true;render()}
 function swipeTab(d){var n=cur+d;if(n<0||n>4)return;if(n>=2&&n<4&&S.cur>mk(new Date()))go(mk(new Date()),1);dir=d;cur=n;anim=true;render()}
 var tx=0,ty=0;
