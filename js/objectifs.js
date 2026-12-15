@@ -38,7 +38,7 @@ function projets(t){
    chip={ok:["in","Réaliste"],adj:["rem","À ajuster"],no:["bad","Hors de portée"],nodate:["auto","Date à choisir"],done:["in","Atteint"],"new":["auto","À définir"]}[stt],ap=g&&Math.abs(g.alloc-(p.monthly||0))<=.5,msg="";
   if(stt==="new")msg='Indique le montant de l’objectif et une date visée.';
   else if(stt==="done")msg='Objectif atteint.';
-  else if(stt==="ok")msg='Mets <b>'+eur(g.alloc)+'</b> par mois'+(g.months?' pendant '+g.months+' mois, jusqu’en '+mdate(g.months):'')+'.';
+  else if(stt==="ok")msg='Mets <b>'+eur(g.alloc)+'</b> par mois'+(g.months?' pendant '+g.months+' mois, jusqu’en '+mdate(g.months):'');
   else if(stt==="adj")msg='Tu peux mettre <b>'+eur(g.alloc)+'</b> par mois : objectif atteint en '+mdate(g.mm)+(g.months?' au lieu de '+mdate(g.months):'')+'.';
   else if(stt==="no")msg='Plus de marge ce mois-ci pour cet objectif. Allège tes dépenses ou repousse la date.';
   else msg='Choisis une date visée pour que je calcule le montant.'+(p.monthly>0&&p.target>p.saved?' À '+eur(p.monthly)+' par mois : '+Math.ceil((p.target-p.saved)/p.monthly)+' mois.':'');

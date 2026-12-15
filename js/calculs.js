@@ -1,6 +1,6 @@
 /* MonBudget — Calculs : totaux, reste libre, achats, paiements en plusieurs fois */
 function sum(t){return S.items.filter(function(i){return i.type===t}).reduce(function(a,i){return a+est(i)},0)}
-function eur(n){if(hideOn())return"••••";return n.toLocaleString("fr-FR",{style:"currency",currency:"EUR",maximumFractionDigits:2})}
+function eur(n){if(hideOn())return"••••";var s=Math.abs(n).toLocaleString("fr-FR",{style:"currency",currency:"EUR",maximumFractionDigits:2}).replace(/\u202f/g,"\u00a0");return n<0?"−\u00a0"+s:s}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function totals(){var inc=sum("income"),dep=sum("fixed")+sum("sub")+sum("klarna")+sum("var")-shopV(S.items),proj=S.projects.reduce(function(a,p){return a+p.monthly},0);var sp=split(S.items);return{inc:inc,reg:sp.reg,pon:sp.pon,rem:sp.rem,pend:sp.pend,earn:sp.reg+sp.pon,dep:dep,proj:proj,free:inc-dep,shop:S.shop||0,spent:spent(),left:fromOn(S.cur)?Math.round((endBal({start:S.start,items:S.items,buys:S.buys},S.cur)-proj)*100)/100:inc-dep-proj-spent()}}
 function num(v){var n=parseFloat(v);return isNaN(n)?0:n}

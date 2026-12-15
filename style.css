@@ -557,3 +557,28 @@ body .tour:not(.remc) .add button#tn{flex:1 1 100%!important;min-height:52px;bor
 
 /* Bandeaux de protection des données */
 .card.warnc{border:1px solid var(--bad);background:color-mix(in srgb,var(--bad) 8%,var(--card))}.card.warnc b{color:var(--bad);display:block;margin-bottom:4px}
+
+/* Unslop (déc. 2026) : titres de section en casse normale, tuiles sobres, encadrés calmes, hiérarchie par la taille */
+.sect,.rgh{font-size:15px;font-weight:600;letter-spacing:0;text-transform:none}
+.stp{font-size:12px;font-weight:600;letter-spacing:0;text-transform:none}
+.tag,.pv{font-size:12px;font-weight:600;letter-spacing:0;text-transform:none}
+.tiles .tile::after{display:none}
+.tiles .tic{background:var(--fill);color:var(--mut)}
+.tiles .tv{font-weight:700}
+.tiles .tv0{color:var(--mut)}
+.advice{background:var(--fill)}
+.sl>b,.qd .n>b,.mrow .n>b,.row .n>b,.advice b{font-weight:600}
+/* Direction (déc. 2026) : le Reste libre est le seul moment coloré ; esprit ticket de caisse (ligne pointillée) */
+.hero .two{align-items:flex-end}
+.hero .big.ok{font-size:52px;letter-spacing:-.04em;line-height:1}
+.hero .solde-s .big{font-size:22px;font-weight:600;letter-spacing:-.01em}
+.hero .solde-s .big,.hero .solde-s .mut{color:var(--mut)}
+.hero .bar{height:10px;margin-top:16px}
+.hero .bar i{background:linear-gradient(90deg,#2fa866,#1c8a4a)}
+.bar i{background:var(--tx);opacity:.78}
+.hero .bar i{opacity:1}
+.hero .bar+.mut{margin-top:16px;padding-top:14px;border-top:1.5px dashed color-mix(in srgb,var(--tx) 22%,transparent);font-variant-numeric:tabular-nums}
+.hero .advice:not(.neg){background:none;padding:10px 0 0;margin-top:4px;font-size:15px;color:var(--mut)}
+.hero .advice:not(.neg) b{color:var(--tx)}
+.big:not(.ok),.tv{font-variant-numeric:tabular-nums}
+.hero .two{flex-wrap:wrap;row-gap:12px}.hero .two>div{min-width:max-content}
