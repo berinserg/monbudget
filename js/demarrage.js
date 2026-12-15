@@ -1,4 +1,6 @@
 /* MonBudget — Démarrage de l’app (toujours chargé en dernier) */
+/* Avant le lancement public (voir index.html), rien ne démarre et rien n’est enregistré. */
+if(!window.MB_GATE){
 (async function(){try{if(!window.claude)return cst("local");cst("load");var u=await claude.use("user"),d=await claude.use("db");if(!u||!d)return cst("local");var id=await u.id();if(!id)return cst("local");CREF=d.doc("data/users/"+id+"/budget");var s=await CREF.get();if(s.exists){var c=JSON.parse(s.data().d);if(c.noTour||noTourOn()){c.noTour=S.noTour=true;if(tour>=0){tour=-1;render()}}if((c.ts||0)>(S.ts||0)&&(!BAD||BADK)){BAD=null;S=c;if(S.noTour)tour=-1;S.buys=S.buys||[];try{localStorage.setItem("budget-v1",JSON.stringify(S))}catch(e){}seeding=true;go(mk(new Date()));seeding=false;return cst("ok")}}if(!BAD)await CREF.set({d:JSON.stringify(S),ts:S.ts||Date.now()});cst("ok")}catch(e){cst("err")}})();
 go(mk(new Date()));
 seeding=false;
@@ -8,3 +10,4 @@ if(noTourOn())S.noTour=true;
 if(BAD){tour=-1;render()}else if(!S.noTour){tour=0;tourPref(true);render();var _ts=document.getElementById("ts");if(_ts&&_ts.classList)_ts.classList.remove("on")}else if(SET().name===undefined){nameAsk=true;render();nameFocus()}else if(!SET().rem){remAsk=true;render()}
 /* Hors ligne (service worker) et stockage protégé : seulement sur le site publié, pas dans Claude */
 try{if(!window.claude&&location.protocol==="https:"){if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){})}}catch(e){}
+}
