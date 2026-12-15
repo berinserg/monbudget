@@ -56,4 +56,5 @@ App de budget mensuel Berinserg, publiée sur GitHub Pages : https://berinserg.g
 - Un fichier de fonctionnalité ne doit rien exécuter au chargement à part déclarer des fonctions, des variables à valeur fixe et des écouteurs d'événements.
 - Ne jamais changer la clé `budget-v1` ni la forme des données sans migration dans `migrations.js` : les données des utilisateurs doivent rester intactes.
 - Nouvelle fonction : la mettre dans le fichier de sa fonctionnalité, ou créer un nouveau fichier et l'ajouter dans `index.html` avant `migrations.js`.
+- Protection des données : si `BAD` est rempli (sauvegarde illisible, copie mise de côté sous `budget-v1-secours`), rien ne doit écrire `budget-v1` ni le cloud. `SVF` signale un enregistrement échoué (bandeau sur l’Accueil).
 - Version : numéro X.Y.Z dans `nouveautes.js`, notification seulement pour les vraies mises à jour.

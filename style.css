@@ -554,3 +554,6 @@ body .tour:not(.remc) .add button#tn{flex:1 1 100%!important;min-height:52px;bor
 .abn svg{color:var(--mut)}
 
 .brand .bl:not(.bell),.brand .bn{cursor:pointer;-webkit-tap-highlight-color:transparent}
+
+/* Bandeaux de protection des données */
+.card.warnc{border:1px solid var(--bad);background:color-mix(in srgb,var(--bad) 8%,var(--card))}.card.warnc b{color:var(--bad);display:block;margin-bottom:4px}
