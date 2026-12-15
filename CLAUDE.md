@@ -7,6 +7,8 @@ App de budget mensuel Berinserg, publiée sur GitHub Pages : https://berinserg.g
 - `index.html` : structure de la page (écran d'ouverture, en-tête, onglets) et ordre de chargement des scripts.
 - `style.css` : tout le style.
 - `assets/apple-touch-icon.png` : icône de l'app (identique au logo dans l'app).
+- `manifest.webmanifest` + `assets/icon-192.png`, `assets/icon-512.png` : installation sur l'écran d'accueil.
+- `sw.js` : hors ligne (réseau d'abord, copie locale si pas de réseau).
 - `rappel-monbudget.ics` : rappel calendrier téléchargeable.
 
 ## Code (`js/`), un fichier par fonctionnalité
@@ -57,4 +59,5 @@ App de budget mensuel Berinserg, publiée sur GitHub Pages : https://berinserg.g
 - Ne jamais changer la clé `budget-v1` ni la forme des données sans migration dans `migrations.js` : les données des utilisateurs doivent rester intactes.
 - Nouvelle fonction : la mettre dans le fichier de sa fonctionnalité, ou créer un nouveau fichier et l'ajouter dans `index.html` avant `migrations.js`.
 - Protection des données : si `BAD` est rempli (sauvegarde illisible, copie mise de côté sous `budget-v1-secours`), rien ne doit écrire `budget-v1` ni le cloud. `SVF` signale un enregistrement échoué (bandeau sur l’Accueil).
+- Service worker : à chaque version, mettre le même numéro dans `CV` de `sw.js` ; tout nouveau fichier js doit aussi être ajouté à la liste `F` de `sw.js`.
 - Version : numéro X.Y.Z dans `nouveautes.js`, notification seulement pour les vraies mises à jour.

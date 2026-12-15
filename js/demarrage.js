@@ -6,3 +6,5 @@ try{if(!S.mig1){S.mig1=1;S.adv=S.adv||{};var _d=consData(totals()),_rows={};_d.r
 try{if(!S.mig2){S.mig2=1;var _o="Téléphone & internet",_n="Téléphone et internet",_fx=function(a){(a||[]).forEach(function(i){if(i&&i.cat===_o)i.cat=_n})};_fx(S.items);Object.keys(S.m||{}).forEach(function(k){_fx((S.m[k]||{}).items)});if(S.cats)S.cats=S.cats.map(function(c){return c===_o?_n:c});if(S.adv&&S.adv[_o]!==undefined){S.adv[_n]=S.adv[_o];delete S.adv[_o]}save()}}catch(e){}
 if(noTourOn())S.noTour=true;
 if(BAD){tour=-1;render()}else if(!S.noTour){tour=0;tourPref(true);render();var _ts=document.getElementById("ts");if(_ts&&_ts.classList)_ts.classList.remove("on")}else if(SET().name===undefined){nameAsk=true;render();nameFocus()}else if(!SET().rem){remAsk=true;render()}
+/* Hors ligne (service worker) et stockage protégé : seulement sur le site publié, pas dans Claude */
+try{if(!window.claude&&location.protocol==="https:"){if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){})}}catch(e){}
