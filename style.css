@@ -625,3 +625,10 @@ details.fx-cl>:not(summary){animation:fxHide .17s ease forwards}
 @media (prefers-reduced-motion:reduce){html body .sheet,html body .cel,html body .sheet>.card,.enter,details.fx-op[open]>:not(summary){animation:none!important}html body .fx-out{animation:fxFadeOut .12s linear forwards!important}}
 /* Barre d'onglets pleine : le texte ne se voit plus à travers quand on fait défiler */
 html body .tabs{background:linear-gradient(135deg,rgba(255,255,255,.22),transparent 55%),color-mix(in srgb,var(--card) 95%,transparent)}
+/* Voile du haut : ce qui défile se floute et s'efface derrière l'heure et la barre d'onglets.
+   Même dégradé que le fond de page (invisible au repos) ; le logo et le nom passent au-dessus. */
+.veil{position:fixed;top:0;left:0;right:0;height:calc(env(safe-area-inset-top,0px) + 80px);z-index:6;pointer-events:none}
+.veil::before,.veil::after{content:"";position:absolute;inset:0}
+html body .veil::before{-webkit-backdrop-filter:blur(10px)!important;backdrop-filter:blur(10px)!important;-webkit-mask-image:linear-gradient(#000 calc(100% - 26px),transparent);mask-image:linear-gradient(#000 calc(100% - 26px),transparent)}
+.veil::after{background:radial-gradient(55% 30% at 0% 0%,var(--g1),transparent 70%),radial-gradient(60% 38% at 100% 22%,var(--g2),transparent 72%),radial-gradient(72% 45% at 0% 66%,var(--g3),transparent 72%),radial-gradient(55% 34% at 100% 100%,var(--g4),transparent 70%),var(--bg);background-size:100vw 100vh;background-size:100vw 100lvh;background-repeat:no-repeat;-webkit-mask-image:linear-gradient(#000 calc(100% - 62px),transparent calc(100% - 14px));mask-image:linear-gradient(#000 calc(100% - 62px),transparent calc(100% - 14px))}
+.brand{z-index:8}
