@@ -35,7 +35,7 @@ App de budget mensuel Berinserg, publiée sur GitHub Pages : https://berinserg.g
 | interface.js | Toasts, annulation, palette, petits éléments communs |
 | guidage.js | Met en avant la case suivante à remplir |
 | clavier.js | Clavier iPhone : garde le champ visible |
-| socle.js | Socle Berinserg : fond figé sous les feuilles, glisser à gauche pour effacer une notif |
+| socle.js | Socle Berinserg : fond figé sous les feuilles, rebond élastique dans les fenêtres, fenêtres et sections qui entrent et sortent en fondu (focus), glisser à gauche pour effacer une notif. Les fenêtres qui se ferment restent 0,25 s avec la classe `fx-out` : tester `.sheet:not(.fx-out)` pour savoir si une fenêtre est ouverte |
 | navigation.js | Onglets et balayage entre onglets |
 | rendu.js | Dessin de l'écran (`render`), onglets, icônes, carte « À propos » |
 | cloche.js | Centre de notifications (cloche) |

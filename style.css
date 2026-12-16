@@ -586,3 +586,42 @@ body .tour:not(.remc) .add button#tn{flex:1 1 100%!important;min-height:52px;bor
 /* Cohérence Berinserg (déc. 2026) : toasts comme Curio, les messages longs passent à la ligne sans être coupés */
 .toast{border-radius:20px;width:max-content;max-width:min(420px,calc(100vw - 32px));box-sizing:border-box;white-space:normal;overflow-wrap:anywhere;text-align:center;text-wrap:balance;line-height:1.35}
 .toast.act{white-space:normal;border-radius:20px}
+
+/* Focus Berinserg (déc. 2026) : fond flou derrière les fenêtres, entrées et sorties en douceur, rebond, appuis */
+:root{--fx-e:cubic-bezier(.22,.8,.24,1);--fx-ov:rgba(22,18,52,.16);--fx-bl:blur(14px) saturate(150%)}
+[data-theme="dark"]{--fx-ov:rgba(4,3,12,.42)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fx-ov:rgba(4,3,12,.42)}}
+html body .sheet:not(.cardview),html body .glsh,html body .cel,html body .sheet.mid:has(.tour.remc input){background-color:var(--fx-ov);-webkit-backdrop-filter:var(--fx-bl)!important;backdrop-filter:var(--fx-bl)!important}
+@keyframes fxFade{from{opacity:0}to{opacity:1}}
+@keyframes fxFadeOut{to{opacity:0}}
+@keyframes fxUp{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes fxDown{to{opacity:0;transform:translateY(12px) scale(.985)}}
+@keyframes fxDrop{to{opacity:0;transform:translateY(24px)}}
+@keyframes fxTr{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+@keyframes fxTl{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+@keyframes fxRev{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@keyframes fxHide{to{opacity:0;transform:translateY(-4px)}}
+html body .sheet,html body .cel{animation:fxFade .26s var(--fx-e) both}
+html body .sheet:not(.cardview)>.card{animation:fxUp .34s var(--fx-e) both}
+html body .fx-keep,html body .fx-keep>.card{animation:none}
+/* Sortie : la fenêtre fermée reste un instant à l'écran le temps de disparaître */
+html body .fx-out{pointer-events:none!important;animation:fxFadeOut .22s var(--fx-e) forwards!important}
+html body .fx-out *{animation-delay:-99s!important;animation-iteration-count:1!important;transition:none!important}
+html body .fx-out.sheet:not(.cardview)>*{animation:fxDown .22s var(--fx-e) forwards!important}
+html body .fx-out.lsn{animation:fxDrop .26s var(--fx-e) forwards!important}
+/* Onglets : fondu glissé dans le sens de l'onglet */
+.enter{animation-duration:.34s}
+.enter.r{animation-name:fxTr}
+.enter.l{animation-name:fxTl}
+/* Sections qui s'ouvrent et se ferment */
+details.fx-op[open]>:not(summary){animation:fxRev .28s var(--fx-e) both}
+details.fx-cl>:not(summary){animation:fxHide .17s ease forwards}
+/* Rebond élastique : dans les pages (iPhone) et sans débordement des fenêtres plein écran */
+@supports (-webkit-touch-callout:none){html,body{overscroll-behavior-y:auto}}
+.lsn,.sheet.cardview{overscroll-behavior-y:contain}
+/* Appuis : les boutons s'enfoncent un peu puis reviennent en douceur */
+:where(button,summary){transition:scale .22s var(--fx-e),background-color .2s,color .2s,border-color .2s,opacity .2s}
+:where(button:not(:disabled),summary):not(.fab,.add button,.chip,.tabs button,.nav button,.x,.qc,.seg button,.pbtn,.fromb,.opt,.optc,.ccard,.cslot,.tbtn,.pt,.merow,.avb,.tile,.dirc,.qc2,.accb):active{scale:.97;transition-duration:.08s}
+@media (prefers-reduced-motion:reduce){html body .sheet,html body .cel,html body .sheet>.card,.enter,details.fx-op[open]>:not(summary){animation:none!important}html body .fx-out{animation:fxFadeOut .12s linear forwards!important}}
+/* Barre d'onglets pleine : le texte ne se voit plus à travers quand on fait défiler */
+html body .tabs{background:linear-gradient(135deg,rgba(255,255,255,.22),transparent 55%),color-mix(in srgb,var(--card) 95%,transparent)}
