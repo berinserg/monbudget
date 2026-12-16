@@ -636,3 +636,10 @@ html body .veil::before{-webkit-backdrop-filter:blur(12px)!important;backdrop-fi
 .brand{z-index:8}
 /* Le logo et le nom s'effacent en montant, au lieu d'être coupés net sous l'heure */
 @supports (animation-timeline:scroll()){@keyframes brandOut{to{opacity:0}}.brand{animation:brandOut linear both;animation-timeline:scroll(root);animation-range:0 34px}}
+/* iPhone : iOS peint la zone de l'heure d'après l'élément fixe trouvé tout en haut, au centre.
+   Ce doit être .veil : il reste donc touchable, et le message (.toast) est vraiment caché quand il ne sert pas. */
+.veil{pointer-events:auto}
+.veil::before,.veil::after{pointer-events:none}
+.toast{visibility:hidden;transition:opacity .25s,transform .25s,visibility 0s .25s}
+.toast.on{visibility:visible;transition:opacity .25s,transform .25s,visibility 0s}
+.ebtn{border:0;background:var(--btn);color:var(--onpri);font:inherit;font-size:15px;font-weight:600}
