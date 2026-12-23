@@ -60,12 +60,9 @@ function traiter(q) {
   if (o.error && /EMAIL_NOT_FOUND/.test(o.error.message)) return { ok: true };
   if (!o.oobLink) { console.error(JSON.stringify(o.error || "sans lien")); return { ok: false }; }
 
-  var lien = o.oobLink;
-  if (q.t === "verify") {
-    var c = /[?&]oobCode=([^&]+)/.exec(lien);
-    if (!c) return { ok: false };
-    lien = SITE + "confirme/?c=" + c[1];
-  } else lien = lien.replace(/([?&])lang=[^&]*/, "$1lang=fr");
+  var c = /[?&]oobCode=([^&]+)/.exec(o.oobLink);
+  if (!c) return { ok: false };
+  var lien = SITE + (q.t === "verify" ? "confirme" : "motdepasse") + "/?c=" + c[1];
   envoyer(q.t, mail, lien);
   return { ok: true };
 }
