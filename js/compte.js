@@ -90,7 +90,7 @@ function accDots(e){var n=e.value.length,d=document.querySelectorAll(".acd i"),t
 var ACB0='<svg viewBox="50 30 103 160" fill="currentColor" aria-hidden="true"><path d="M50 30H100A30 30 0 0 1 100 90H50Z"/><path d="M50 100H108A45 45 0 0 1 108 190H50Z"/></svg>';
 /* Les apps reliées par le compte. o : 0 invitation, 1 budget enregistré, 2 enregistrement en attente. Quand Curio aura le compte : retirer « Bientôt » et la classe so */
 function accApps(o){var a=function(src,n,c){return '<div class="apx '+c+'"><img src="assets/'+src+'.png" alt="" width="112" height="112"><span>'+n+'</span></div>'};
- return '<div class="aps'+(o===1?" ok":"")+'" aria-hidden="true">'+a("apple-touch-icon","MonBudget",o===2?"so":"mb")+'<i'+(o?' class="so"':"")+'></i>'+a("curio",o?"Bientôt":"Curio",o?"so":"")+'</div>'}
+ return '<div class="aps'+(o===1?" ok":"")+'" aria-hidden="true">'+a("monbudget","MonBudget",o===2?"so":"mb")+'<i'+(o?' class="so"':"")+'></i>'+a("curio",o?"Bientôt":"Curio",o?"so":"")+'</div>'}
 /* Contenu de chaque écran */
 function accV(){var n=SET().name,er='<p class="ace2" id="ac-e" role="alert" hidden></p>',fo='<form onsubmit="return accSend(event),false" novalidate>',L='<div class="acfl">'+ACB0+'</div>',any=cSum(S),r=any.ch||any.dep||any.obj,
  b1=function(t){return '<button class="b1" id="ac-b">'+t+'</button>'},b3=function(t,c){return '<button type="button" class="b3" onclick="'+c+'">'+t+'</button>'},go=function(v){return "accGo('"+v+"')"};
