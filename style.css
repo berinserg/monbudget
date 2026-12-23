@@ -213,27 +213,28 @@ html.hide input:focus{filter:none}
 @keyframes dhA{0%,48%{opacity:1}54%,92%{opacity:0}100%{opacity:1}}
 @keyframes dhB{0%,48%{opacity:0}54%,92%{opacity:1}100%{opacity:0}}
 .d-wal .dm-f{animation:dwF 4s var(--ios) infinite}
-.d-wal .dm-r{left:197px;top:12px;width:30px;height:30px;animation:dRip 4s infinite}
-.d-wal .pn{position:absolute;left:12px;right:12px;top:48px;height:0;overflow:hidden;border-radius:10px;background:var(--card);animation:dwP 4s infinite}
+.d-wal .dm-r{left:190px;top:17px;width:30px;height:30px;animation:dRip 4s infinite}
+.d-wal .pn{position:absolute;left:12px;right:12px;top:62px;height:44px;overflow:hidden;border-radius:12px;background:var(--card);opacity:0;animation:dwP 4s infinite}
 .d-wal .ch{display:inline-block;transition:none;animation:dwC 4s infinite}
-@keyframes dwF{0%{left:150px;top:100px;opacity:0}12%{opacity:1;left:150px;top:86px}38%{left:200px;top:14px}46%{transform:scale(.78)}54%{transform:scale(1)}80%{left:200px;top:14px;opacity:1}92%,100%{opacity:0;left:200px;top:14px}}
-@keyframes dwP{0%,48%{height:0}58%,90%{height:50px}100%{height:0}}
+@keyframes dwF{0%{left:150px;top:84px;opacity:0}12%{opacity:1;left:150px;top:84px}38%{left:192px;top:19px;transform:scale(1)}46%{opacity:1;transform:scale(.78)}56%,100%{opacity:0;left:192px;top:19px;transform:scale(1.1)}}
+@keyframes dwP{0%,48%{opacity:0;transform:translateY(-6px)}58%,92%{opacity:1;transform:none}100%{opacity:0;transform:none}}
 @keyframes dwC{0%,48%{transform:rotate(0)}58%,90%{transform:rotate(180deg)}100%{transform:rotate(0)}}
 .d-tar .dm-f{animation:dtF 4s var(--ios) infinite}
-.d-tar .dm-r{left:182px;top:56px;width:34px;height:34px;animation:dRip 4s infinite}
+.d-tar .dm-r{left:184px;top:62px;width:34px;height:34px;animation:dRip 4s infinite}
 .d-tar .fl{height:100%;border-radius:99px;background:var(--btn);animation:dtL 4s infinite}
 .d-tar .nm{animation:dtN 4s infinite}
-@keyframes dtF{0%{left:140px;top:104px;opacity:0}12%{opacity:1;left:160px;top:96px}38%{left:186px;top:60px}46%{transform:scale(.78)}54%{transform:scale(1)}80%{left:186px;top:60px;opacity:1}92%,100%{opacity:0;left:186px;top:60px}}
+@keyframes dtF{0%{left:150px;top:92px;opacity:0}12%{opacity:1;left:150px;top:92px}38%{left:188px;top:66px;transform:scale(1)}46%{opacity:1;transform:scale(.78)}56%,100%{opacity:0;left:188px;top:66px;transform:scale(1.1)}}
 @keyframes dtL{0%,48%{width:30%}60%,92%{width:58%}100%{width:30%}}
 @keyframes dtN{0%,48%{opacity:0}58%,92%{opacity:1}100%{opacity:0}}
 .d-plu .dm-f{animation:dpF 4s var(--ios) infinite}
-.d-plu .dm-r{left:24px;top:84px;width:204px;height:22px;border-radius:11px;animation:dRip 4s infinite}
+.d-plu .dm-r{left:24px;top:81px;width:192px;height:20px;border-radius:10px;animation:dRip 4s infinite}
 .d-plu .am{animation:dpA 4s var(--ios) infinite}
-.d-plu .tt{position:absolute;left:24px;right:24px;bottom:-30px;height:22px;border-radius:11px;background:var(--btn);color:var(--onpri);font-weight:700;font-size:10.5px;line-height:22px;text-align:center;white-space:nowrap;animation:dpS 4s var(--ios) infinite}
+.d-plu .bt{position:absolute;left:12px;right:12px;top:74px;height:20px;border-radius:10px;background:var(--btn);color:var(--onpri);font-weight:700;font-size:10.5px;line-height:20px;text-align:center;white-space:nowrap}
+.d-plu .tt{opacity:0;animation:dpS 4s infinite}
 .d-plu .ch{position:absolute;top:52px;height:18px;border-radius:9px;padding:0 8px;font-size:10px;font-weight:600;line-height:18px;white-space:nowrap}
-@keyframes dpF{0%{left:170px;top:106px;opacity:0}14%{opacity:1;left:150px;top:100px}40%{left:113px;top:82px}48%{transform:scale(.78)}56%{transform:scale(1)}70%{opacity:1;left:113px;top:82px}84%,100%{opacity:0;left:113px;top:82px}}
-@keyframes dpA{0%,8%{opacity:0}18%,56%{opacity:1}62%,100%{opacity:0}}
-@keyframes dpS{0%,58%{bottom:-30px}68%,90%{bottom:6px}100%{bottom:-30px}}
+@keyframes dpF{0%{left:160px;top:88px;opacity:0}12%{opacity:1;left:160px;top:88px}38%{left:107px;top:78px;transform:scale(1)}46%{opacity:1;transform:scale(.78)}56%,100%{opacity:0;left:107px;top:78px;transform:scale(1.1)}}
+@keyframes dpA{0%,8%{opacity:0}18%,92%{opacity:1}100%{opacity:0}}
+@keyframes dpS{0%,52%{opacity:0}60%,92%{opacity:1}100%{opacity:0}}
 .d-set .dm-f{animation:dsF 4s var(--ios) infinite}
 .d-set .dm-r{left:182px;top:36px;width:50px;height:50px;animation:dRip 4s infinite}
 .d-set .dsw{position:absolute;right:16px;top:50%;margin-top:-15.5px;width:51px;height:31px;border-radius:99px;background:var(--bar);animation:dsT 4s infinite}
@@ -246,7 +247,7 @@ html.hide input:focus{filter:none}
 .d-swp .dm-f{animation:dxF 4s var(--ios) infinite}
 @keyframes dwS{0%,40%{transform:translateX(0)}58%,92%{transform:translateX(-50%)}100%{transform:translateX(0)}}
 @keyframes dxF{0%{left:190px;top:50px;opacity:0}12%{opacity:1;left:186px;top:50px}22%{transform:scale(.82)}58%{left:36px;top:50px;transform:scale(.82)}66%{transform:scale(1);opacity:1}80%,100%{opacity:0;left:36px;top:50px}}
-@media (prefers-reduced-motion:reduce){.demo *{animation:none!important}.d-home .b{opacity:0}.d-wal .pn{height:50px}.d-plu .tt{bottom:6px}.d-plu .am{opacity:1}.d-tar .fl{width:58%}.d-tar .nm{opacity:1}}
+@media (prefers-reduced-motion:reduce){.demo *{animation:none!important}.d-home .b{opacity:0}.d-wal .pn,.d-plu .tt{opacity:1}.d-plu .am{opacity:1}.d-tar .fl{width:58%}.d-tar .nm{opacity:1}}
 
 /* Guide : proportions et case à cocher */
 .sheet.mid .tour{padding:18px 18px 16px}
@@ -807,7 +808,7 @@ html body .acfi .acp input{padding-right:96px}
 @media (max-width:350px){.acfi h2{font-size:26px}.acfi .acb .ac2 .b3{font-size:14px;letter-spacing:-.01em}}
 @media (prefers-reduced-motion:reduce){.acfi,.play .aps *{animation:none!important}.acfp i{transition:none}}
 /* Visite de départ : halos, une couleur par étape (--c, voir TC dans guide.js), points qui s'allongent */
-.sheet.mid .tour:not(.remc){background:radial-gradient(62% 30% at 0% 20%,var(--g1),transparent 72%),radial-gradient(72% 40% at 0% 62%,var(--g3),transparent 72%),radial-gradient(60% 30% at 100% 80%,var(--g4),transparent 72%),var(--bg)!important}
+.sheet.mid .tour:not(.remc){background:radial-gradient(62% 28% at 0% 25%,var(--g1),transparent 72%),radial-gradient(60% 30% at 100% 80%,var(--g4),transparent 72%),var(--bg)!important}
 .tour:not(.remc) .tart{position:relative}
 .tour:not(.remc) .demo{zoom:1.3;background:color-mix(in srgb,var(--c) 20%,var(--bg));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 38%,transparent),0 8px 20px color-mix(in srgb,var(--c) 18%,transparent);flex:none}
 .tour:not(.remc) .dm-card,.tour:not(.remc) .demo .pn{background:color-mix(in srgb,#fff 9%,var(--bg))}
@@ -823,6 +824,13 @@ html body .acfi .acp input{padding-right:96px}
 .tour:not(.remc) .dots i{border-radius:99px;transition:width .3s var(--ios),background .3s}
 .tour:not(.remc) .dots i.on{width:22px}
 body .tour:not(.remc) .add button#tn{background:var(--btn)!important;box-shadow:0 4px 14px var(--glow),inset 0 1px 0 rgba(255,255,255,.35)!important}
-@media (max-height:700px){.tour:not(.remc) .demo{zoom:1}}
-@media (max-height:600px){.tour:not(.remc) .demo{zoom:.8;margin-bottom:8px}}
+@media (max-height:700px){.tour:not(.remc) .demo{zoom:1.15}}
+@media (max-height:570px){.tour:not(.remc) .demo{zoom:.9}}
 @media (prefers-reduced-motion:reduce){.slide.vis .tb,.slide.vis .tbv,.slide.vis .tart>.demo{animation:none}}
+/* Guide : textes alignés sur le bouton, titre à la même hauteur d'une étape à l'autre, illustration centrée */
+.dm-l{top:0;line-height:44px}
+.tops{background-color:var(--bg)}
+.tour:not(.remc) .slide{padding:0}
+.tour:not(.remc) .tart{flex:0 1 47%}
+.tour:not(.remc) .tart .demo{margin:0}
+.tour:not(.remc) .slide input#nm-t{text-align:left;padding:14px 18px}
