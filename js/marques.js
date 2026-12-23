@@ -9,7 +9,7 @@ apple music>@applemusic
 apple tv>@appletv
 icloud>@icloud
 apple arcade>@applearcade
-apple>@apple
+apple|apple ?care>@apple
 google one|google drive>@googledrive
 google play>@googleplay
 google home|nest aware>@googlehome
@@ -363,7 +363,7 @@ secours populaire>secourspopulaire.fr>o
 telethon>afm-telethon.fr>g
 ligue contre le cancer>ligue-cancer.net>.86
 unicef>unicef.fr>.86
-croix.?rouge>croix-rouge.fr>g`).split("\n").map(function(l){var p=l.split(">");return[new RegExp("(?:^|[^a-z0-9])(?:"+p[0]+")(?![a-z0-9])"),p[1],{o:1.19,r:1.07,g:.74}[p[2]]||+p[2]||1]});
+croix.?rouge>croix-rouge.fr>g`).split("\n").map(function(l){var p=l.split(">");return[new RegExp("(?:^|[^a-z0-9])(?:"+p[0]+")(?![a-z0-9])"),p[1],{o:1.19,r:1.07,g:.8}[p[2]]||+p[2]||1]});
 /* État par marque, propre au téléphone : 1 = icône trouvée, 0 = rien d'utilisable (nouvel essai après 30 jours) */
 var BRK="budget-icones",BRS={},BRQ={};
 try{BRS=JSON.parse(localStorage.getItem(BRK))||{}}catch(e){}

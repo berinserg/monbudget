@@ -338,7 +338,7 @@ body::before{height:100vh;height:100lvh;min-height:100%}
 .rfh .rn .mut{font-size:13px;line-height:1.25}
 .rfh .ra{font-weight:700;font-size:17px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .rfh .rc{color:var(--mut);display:flex}
-.rf .tag.auto{margin-left:4px;font-size:11px;vertical-align:2px}
+.rf .tag.auto{margin-left:0;font-size:11px;vertical-align:2px}
 .rf .det{padding:4px 0 14px}
 .rf .det .dg>div{min-width:0}
 .rf .det .dg input.d{width:100%;box-sizing:border-box;text-align:left}
@@ -837,7 +837,7 @@ body .tour:not(.remc) .add button#tn{background:var(--btn)!important;box-shadow:
 
 /* Logos des charges */
 .lg{display:flex;align-items:center;justify-content:center;flex:none;width:34px;height:34px;border-radius:10.500px;color:#fff;background:linear-gradient(160deg,var(--a),var(--b));box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
-.lg svg{width:62%;height:62%;display:block}
+.lg svg{width:100%;height:100%;display:block}
 .lg b{font-size:17px!important;font-weight:700!important;line-height:1}
 .lg.im{background-size:cover;background-position:center;box-shadow:inset 0 0 0 1px var(--line)}
 .lgu{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:2px 0 12px}

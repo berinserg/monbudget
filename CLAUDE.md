@@ -17,11 +17,11 @@ App de budget mensuel Berinserg, publiée sur GitHub Pages : https://berinserg.g
 | Fichier | Rôle |
 |---|---|
 | donnees.js | État de l'app (`S`), chargement et enregistrement (localStorage `budget-v1`), utilitaires de dates |
-| mois.js | Passage d'un mois à l'autre, report, nouveau mois |
+| mois.js | Passage d'un mois à l'autre, report, nouveau mois. Mois à venir (`proj`) : refaits depuis le mois d'avant par `ensure` ; s'ils ont été retouchés, `mergeM` garde seulement les retouches. `o` d'une ligne = identifiant d'origine, conservé de mois en mois |
 | calculs.js | Totaux, reste libre, achats, paiements en plusieurs fois |
 | echeances.js | Fréquences, calendrier des opérations, solde prévu |
 | revenus.js | Revenus réguliers, ponctuels, remboursements |
-| icones.js | Dessins des marques rangés dans l’app (`BRI`), tirés de simple-icons (CC0), fabriqués par `outils/icones.mjs` |
+| icones.js | Dessins des marques rangés dans l’app (`BRI`), tirés de simple-icons (CC0), fabriqués par `outils/icones.mjs`, puis cadrés par `outils/cadrage.py` (aussi les dessins maison : `LGV`) |
 | marques.js | Marques reconnues (`BRL` : mots > `@dessin` de icones.js, ou site > réglage de remplissage). Pour les sites : icône officielle via le service d’icônes de Google, posées par-dessus le logo maison ; interrupteur `set.brl` |
 | logos.js | Logos des charges : dessins (`LG`), mots reconnus (`LGW`), catégories (`LGC`), image choisie (`S.logos`, clé `lg` de la charge) |
 | calendrier.js | Vue Calendrier des charges fixes (`calBody`), envol des logos (`calV`), feuille souple (`CT`, `calDraw`) tournée seulement avec les flèches (`calTurn`) |

@@ -59,7 +59,7 @@ function lgImg(i){var d=i.lg&&S.logos&&S.logos[i.lg];return d&&/^data:image\/(jp
 function logo(i,at){var im=lgImg(i),k=lgKey(i),g=k&&LG[k],a=at?" "+at:"";
  if(im)return '<span class="lg im"'+a+' style="background-image:url('+im+')"></span>';
  var v=brLoc(i);if(v)return '<span class="lg br"'+a+' style="background:'+v[0]+'"><svg viewBox="'+v[2]+'" fill="'+v[1]+'" aria-hidden="true"><path d="'+v[3]+'"/></svg></span>';
- var b=brH(i);return '<span class="lg"'+a+(b.d?' data-br="'+b.d+'"':'')+' style="--a:'+(g?g[0]:"#9a8ff5")+';--b:'+(g?g[1]:"#3f33a0")+'">'+(g?'<svg viewBox="0 0 24 24" aria-hidden="true">'+g[2]+'</svg>':'<b>'+esc((String(i.name||"").trim()[0]||"•").toUpperCase())+'</b>')+b.h+'</span>'}
+ var b=brH(i);return '<span class="lg"'+a+(b.d?' data-br="'+b.d+'"':'')+' style="--a:'+(g?g[0]:"#9a8ff5")+';--b:'+(g?g[1]:"#3f33a0")+'">'+(g?'<svg viewBox="'+(LGV[k]||"0 0 24 24")+'" aria-hidden="true">'+g[2]+'</svg>':'<b>'+esc((String(i.name||"").trim()[0]||"•").toUpperCase())+'</b>')+b.h+'</span>'}
 /* Image choisie : réduite à 96 px, gardée une seule fois dans S.logos, quel que soit le nombre de mois */
 function lgUI(i){return '<div class="lgu">'+logo(i)+'<label class="x">Choisir une image<input type="file" accept="image/*" onchange="lgSet(\''+i.id+'\',this.files[0])"></label>'+(lgImg(i)?'<button class="x" onclick="lgDel(\''+i.id+'\')">Revenir au logo</button>':'')+'</div>'}
 function lgClean(){if(!S.logos)return;snap();var u={};Object.keys(S.m||{}).forEach(function(k){(S.m[k].items||[]).forEach(function(i){if(i.lg)u[i.lg]=1})});Object.keys(S.logos).forEach(function(k){if(!u[k])delete S.logos[k]})}
