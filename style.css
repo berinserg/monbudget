@@ -946,10 +946,12 @@ body .tour:not(.remc) .add button#tn{background:var(--btn)!important;box-shadow:
 /* Détail du solde dans la carte du mois : c'est la case à remplir qui s'allume, pas un cadre autour */
 .inf.pulse{animation:none!important;box-shadow:none!important;outline:0!important}
 
-/* Onglets : icône et nom partout, largeurs égales (même barre dans toutes les apps Berinserg) */
+/* Onglets : icônes seules, le nom apparaît sous l'icône de l'onglet ouvert, largeurs égales (même barre dans toutes les apps Berinserg) */
 .tabs{border-radius:26px}
-.tabs button,.tabs button.on{flex:1 1 0;flex-direction:column;gap:3px;min-height:54px;font-size:11px;border-radius:22px}
-.tabs button .tl,.tabs button.on .tl{max-width:none;opacity:1;overflow:visible;line-height:1.1;letter-spacing:-.01em}
+.tabs button,.tabs button.on{flex:1 1 0;flex-direction:column;gap:0;min-height:54px;font-size:11px;border-radius:22px}
+.tabs button .tl{max-width:none;max-height:0;margin-top:0;line-height:14px;letter-spacing:-.01em;transition:max-height .32s var(--ios),margin-top .32s var(--ios),opacity .2s}
+.tabs button.on .tl{max-width:none;max-height:14px;margin-top:2px;opacity:1}
+@media (prefers-reduced-motion:reduce){.tabs button .tl{transition:none}}
 .tabs button::before{border-radius:22px}
 /* Boutons côte à côte : jamais sur deux lignes ; champs de la cloche à 16 px (pas de zoom iPhone) */
 .remc .add button{white-space:nowrap;padding:0 8px}
