@@ -11,6 +11,10 @@ function calNow(k){var n=new Date(),c=mk(n);return k===c?n.getDate():k<c?99:0}
 function calLeft(k){var t=calNow(k),s=0;calFx(calItems(k)).forEach(function(i){if(planned(i))occ(i,k).forEach(function(d){if(d>t)s+=i.amount})});return Math.round(s*100)/100}
 function calDate(k,d){var a=k.split("-");return new Date(+a[0],+a[1]-1,d)}
 function calCap(k){var n=MON[+k.split("-")[1]-1];return k===mk(new Date())?"Reste à prélever en "+n:"À prélever en "+n}
+/* Trous de la reliure, alignés sur les anneaux */
+var CHL='<div class="chl" aria-hidden="true">'+Array(13).join("<i></i>")+'</div>';
+/* Anneaux : ceux du bloc, repris sur le haut de la feuille pour rester visibles tant qu'elle ne les recouvre pas */
+var CRG='<div class="crg" aria-hidden="true">'+Array(13).join("<i></i>")+'</div>';
 /* Une feuille : la hauteur ne change jamais, les lignes se partagent la place (4 à 6 semaines) */
 function calPage(k){var a=k.split("-"),n=dim(k),o=(calDate(k,1).getDay()+6)%7,rows=Math.ceil((n+o)/7),pn=new Date(+a[0],+a[1]-1,0).getDate(),t=calNow(k),now=mk(new Date()),by={},h="",d,j;
  calEv(k).forEach(function(x){(by[x.d]=by[x.d]||[]).push(x.i)});
@@ -18,7 +22,7 @@ function calPage(k){var a=k.split("-"),n=dim(k),o=(calDate(k,1).getDay()+6)%7,ro
  for(d=1;d<=n;d++){var l=by[d],c="cd"+(d<t?" past":d===t?" now":"");
   if(!l){h+='<span class="'+c+'"><i>'+d+'</i></span>';continue}
   h+='<button class="'+c+' ev'+(l[1]?' two':'')+(calSel===d&&k===S.cur?' sel':'')+'" onclick="calDay('+d+')" aria-label="'+d+' '+MON[+a[1]-1]+' : '+esc(l.map(function(i){return i.name}).join(", "))+'"><span class="cs">'+(l[1]?logo(l[1],'data-lg="'+l[1].id+'"'):'')+logo(l[0],'data-lg="'+l[0].id+'"')+'</span><b class="cb">'+d+'</b>'+(l.length>2?'<b class="cp">+'+(l.length-1)+'</b>':'')+'</button>'}
- return '<div class="ch"><b>'+MON[+a[1]-1].replace(/^./,function(c){return c.toUpperCase()})+' <span>'+a[0]+'</span></b><button onclick="calTurn(-1)" aria-label="Mois précédent"'+(k<=now?' disabled':'')+'>'+ic("left",20)+'</button><button onclick="calTurn(1)" aria-label="Mois suivant"'+(k>=limK()?' disabled':'')+'>'+ic("right",20)+'</button></div><div class="cw">'+["L","M","M","J","V","S","D"].map(function(x){return '<span>'+x+'</span>'}).join("")+'</div><div class="cg" style="grid-template-rows:repeat('+rows+',1fr)">'+h+'</div>'+(k<limK()?'<i class="cgr" aria-hidden="true"></i>':'')}
+ return CHL+'<div class="ch"><b>'+MON[+a[1]-1].replace(/^./,function(c){return c.toUpperCase()})+' <span>'+a[0]+'</span></b><button onclick="calTurn(-1)" aria-label="Mois précédent"'+(k<=now?' disabled':'')+'>'+ic("left",20)+'</button><button onclick="calTurn(1)" aria-label="Mois suivant"'+(k>=limK()?' disabled':'')+'>'+ic("right",20)+'</button></div><div class="cw">'+["L","M","M","J","V","S","D"].map(function(x){return '<span>'+x+'</span>'}).join("")+'</div><div class="cg" style="grid-template-rows:repeat('+rows+',1fr)">'+h+'</div>'+(k<limK()?'<i class="cgr" aria-hidden="true"></i>':'')}
 function calRow(x,k,sub){return '<button class="rfh" onclick="calEdit(\''+x.i.id+'\')">'+logo(x.i)+'<span class="rn"><b>'+esc(x.i.name)+'</b><span class="mut">'+sub+'</span></span><span class="ra">'+eur(x.i.amount)+'</span><span class="rc">'+ic("right",16)+'</span></button>'}
 function calList(k){var t=calNow(k),ev=calEv(k),a=k.split("-"),m=MN[+a[1]-1],h="",l;
  if(calSel){l=ev.filter(function(x){return x.d===calSel});if(l.length){var s=l.reduce(function(q,x){return q+x.i.amount},0),dt=calDate(k,calSel).toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});
@@ -28,7 +32,7 @@ function calList(k){var t=calNow(k),ev=calEv(k),a=k.split("-"),m=MN[+a[1]-1],h="
  qd.forEach(function(i){h+='<div class="rf">'+calRow({i:i},k,"Tous les jours")+'</div>'});
  if(np)h+='<button class="calw" onclick="calV(\'list\')">'+np+(np>1?' charges sans date':' charge sans date')+' : choisir le jour '+ic("right",16)+'</button>';
  return h}
-function calBody(){return '<div class="ct"><div class="big" id="calt">'+eur(calLeft(S.cur))+'</div><div class="mut" id="calc">'+calCap(S.cur)+'</div></div><div class="cals" id="cals"><div class="calp" id="calp">'+calPage(S.cur)+'</div><div class="crg" aria-hidden="true">'+Array(13).join("<i></i>")+'</div></div><div id="cale">'+calList(S.cur)+'</div>'}
+function calBody(){return '<div class="ct"><div class="big" id="calt">'+eur(calLeft(S.cur))+'</div><div class="mut" id="calc">'+calCap(S.cur)+'</div></div><div class="cals" id="cals"><div class="calp" id="calp">'+calPage(S.cur)+'</div>'+CRG+'</div><div id="cale">'+calList(S.cur)+'</div>'}
 /* Liste ↔ Calendrier : chaque logo s'envole de sa ligne vers son jour, et inversement */
 function calV(v){if((v==="cal")===calOn())return;var fr={},q=document.querySelectorAll("#sec-fixed [data-lg]"),i,H=innerHeight;
  for(i=0;i<q.length;i++){var k=q[i].getAttribute("data-lg");if(!fr[k])fr[k]=q[i].getBoundingClientRect()}
@@ -58,17 +62,17 @@ function calEdit(id){calV("list");ex=id;render();setTimeout(function(){var e=doc
    Seules des transformations et des opacités changent pendant le geste : rien n'est redessiné, le mouvement reste fluide. */
 var CT=null,calMv=0,CN=22,CM0=16;
 function calAng(s,p){var L=.85,q=p*(1+L)-(1-s)*L;q=q<0?0:q>1?1:q;return q*q*(3-2*q)*272}
-function calSh(a){var r=a*Math.PI/180;return a<90?.15*Math.pow(Math.sin(r),1.4):.015+.15*Math.pow(1-Math.abs(Math.cos(r)),1.2)}
+function calSh(a){var R=Math.PI/180;if(a<90)return .16*Math.pow(Math.sin(a*R),1.4);var d=a<148?(148-a)*90/58:(a-148)*90/122;return .01+.2*Math.pow(1-Math.cos(d*R),1.1)}
 function calBegin(d,lf0){var k0=d>0?S.cur:calShift(S.cur,-1),k1=d>0?calShift(S.cur,1):S.cur,w=document.getElementById("cals"),pg=document.getElementById("calp");if(!w||!pg)return null;
  var H=w.clientHeight,W=w.clientWidth,h=16,ht=calPage(k0),fi=lf0?-3:4;CN=Math.ceil((H+2*CM0)/h);var o=(W/2)+"px 0",lf=document.createElement("div"),ro=document.createElement("div"),par=ro,B=[];
  lf.className="calf";lf.setAttribute("aria-hidden","true");ro.className="calr";lf.appendChild(ro);
  for(var j=0;j<CN;j++){var y=j*h-CM0,b=document.createElement("div");b.className="cb-s";b.style.cssText="top:"+(j?h:-CM0)+"px;height:"+h+"px";
   var pg0='left:30px;width:'+W+'px;height:'+H+'px;',u0='height:'+(h+2)+'px;';
-  b.innerHTML='<div class="cf"><div class="calp" style="'+pg0+'top:'+(1-y)+'px;transform-origin:50% 0;transform:rotate('+fi+'deg)">'+ht+'<u style="'+u0+'top:'+(y-1)+'px;transform-origin:'+(W/2+40)+'px '+(1-y)+'px;transform:rotate('+-fi+'deg)"><i></i><i></i></u></div></div><div class="ck"><div class="ckp" style="'+pg0+'top:'+(1+h+y-H)+'px;transform-origin:50% 100%;transform:rotate('+-fi+'deg)"><u style="height:'+(h+2)+'px;top:'+(H-h-y-1)+'px;transform-origin:'+(W/2+40)+'px '+(h+y+1)+'px;transform:rotate('+fi+'deg)"><i></i><i></i></u></div></div>';
+  b.innerHTML='<div class="cf"><div class="calp" style="'+pg0+'top:'+(1-y)+'px;transform-origin:50% 0;transform:rotate('+fi+'deg)">'+ht+(j<5?CRG:'')+'<u style="'+u0+'top:'+(y-1)+'px;transform-origin:'+(W/2+40)+'px '+(1-y)+'px;transform:rotate('+-fi+'deg)"><i></i><i></i></u></div></div><div class="ck"><div class="ckp" style="'+pg0+'top:'+(1+h+y-H)+'px;transform-origin:50% 100%;transform:rotate('+-fi+'deg)"><u style="height:'+(h+2)+'px;top:'+(H-h-y-1)+'px;transform-origin:'+(W/2+40)+'px '+(h+y+1)+'px;transform:rotate('+fi+'deg)"><i></i><i></i></u></div></div>';
   par.appendChild(b);var q=b.querySelectorAll("u>i");B.push({e:b,f:b.firstChild,k:b.lastChild,s:q});par=b}
- var sh=document.createElement("div"),t=document.getElementById("calt");sh.className="calsh";sh.innerHTML="<i></i>";pg.innerHTML=calPage(k1);w.appendChild(sh);w.appendChild(lf);
+ var sh=document.createElement("div"),t=document.getElementById("calt");sh.className="calsh";sh.innerHTML="<i></i>";pg.innerHTML=calPage(k1);var ds=document.createElement("div");ds.className="calds";w.appendChild(sh);w.appendChild(ds);w.appendChild(lf);
  if(t&&t._k===undefined){t._k=S.cur;t._v=calLeft(S.cur)}
- return CT={k0:k0,k1:k1,d:d,p:d>0?0:1,v:0,H:H,W:W,h:h,fi:fi,f:lf,ro:ro,B:B,sh:sh,w:w}}
+ return CT={k0:k0,k1:k1,d:d,p:d>0?0:1,v:0,H:H,W:W,h:h,fi:fi,f:lf,ro:ro,B:B,sh:sh,ds:ds,w:w}}
 function calDraw(){var c=CT,p=c.p,pr=0,y=-CM0,low=-99,last=calAng(0,p),g=calAng(.12,p)*Math.PI/180,cg=Math.cos(g),tp=99,tl=-c.fi*((cg<0?.35*cg:cg)+(g<Math.PI?.35*Math.sin(g):0));
  for(var j=0;j<CN;j++){var a=calAng((j+.5)/CN,p),n=calAng((j+1)/CN,p),x=c.B[j],fr=a<90,s0=calSh(fr?Math.min(last,89.900):Math.max(last,90)),s1=calSh(fr?Math.min(n,89.900):Math.max(n,90)),q=fr?0:2;
   x.e.style.transform="rotateX("+(a-pr).toFixed(3)+"deg)";pr=a;last=n;y+=c.h*Math.cos(a*Math.PI/180);if(y>low)low=y;if(a>90&&y<tp)tp=y;
@@ -77,6 +81,8 @@ function calDraw(){var c=CT,p=c.p,pr=0,y=-CM0,low=-99,last=calAng(0,p),g=calAng(
  /* L'axe du pli est en biais : on redresse la feuille à mesure qu'elle passe derrière */
  c.ro.style.transform="translateY("+(CM0*(1-cg)).toFixed(2)+"px) rotate("+tl.toFixed(3)+"deg)";
  low+=CM0*(1-cg);tp+=CM0*(1-cg);var bh=low<9;c.f.classList.toggle("bh",bh);c.f.classList.toggle("ov",!bh&&tp<20);
+ /* Ombre portée de la feuille en l'air, sur ce qu'il y a derrière elle */
+ var vt=tp>90?low-20:Math.min(tp,low-4),vh=Math.max(6,Math.min(low,bh?0:low)-vt);c.ds.style.transform="translateY("+(vt+(bh?-2:9)).toFixed(1)+"px) rotate("+(tl*.6).toFixed(2)+"deg) scaleY("+(vh/100).toFixed(3)+")";c.ds.style.opacity=(Math.min(1,p*3.500)*Math.min(1,vh/50)*(low<-90?0:1)).toFixed(3);
  c.sh.style.opacity=(Math.min(1,p*7)*Math.max(0,Math.min(1,low/40))).toFixed(3);c.sh.firstChild.style.transform="translateY("+(low-c.H).toFixed(1)+"px) rotate("+(-c.fi*Math.max(0,Math.cos(g))).toFixed(2)+"deg)"}
 /* Lâcher : ressort doux qui garde l'élan du doigt ; bouton : départ et arrivée en douceur */
 function calGo(to,soft){var c=CT,l=0,t0=0,p0=c.p,D=1080*Math.max(.5,Math.sqrt(Math.abs(to-p0)));cancelAnimationFrame(c.r);c.to=to;c.hold=0;
@@ -94,8 +100,8 @@ function calHead(k){var t=document.getElementById("calt"),c=document.getElementB
 function calEnd(){var c=CT;if(!c)return;cancelAnimationFrame(c.r);var k=c.p>.5?c.k1:c.k0;CT=null;calHead(k);
  if(k!==S.cur){calSel=0;var y=window.scrollY;calGoM(k);var o=document.getElementById("calt"),rl=o&&o.querySelector(".odw");
   if(rl)setTimeout(function(){calSync(y)},900);else return calSync(y);
-  c.f.remove();c.sh.remove();calPaint2();return}
- c.f.remove();c.sh.remove();calPaint();if(calLate)calSync()}
+  c.f.remove();c.sh.remove();c.ds.remove();calPaint2();return}
+ c.f.remove();c.sh.remove();c.ds.remove();calPaint();if(calLate)calSync()}
 /* La grille est déjà bonne : on fond la liste tout de suite, le reste de la page se met à jour après le défilement du montant */
 function calPaint2(){calPaint();var l=document.getElementById("cale");if(l&&l.animate&&!calm())l.animate([{opacity:0,transform:"translateY(8px)"},{opacity:1,transform:"none"}],{duration:260,easing:"cubic-bezier(.2,.8,.2,1)"})}
 function calSync(y){if(CT||calHd){calLate=1;return}calLate=0;if(cur!==1||!calOn())return;var a=document.activeElement;if(a&&/INPUT|SELECT/.test(a.tagName))return;anim=false;render()}
