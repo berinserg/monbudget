@@ -733,3 +733,20 @@ html body .veil::before{-webkit-backdrop-filter:blur(12px)!important;backdrop-fi
 .thm.dark{background:linear-gradient(160deg,#2b2e5a,#0b0b0d 60%)}.thm.dark i{background:#2c2c33}.thm.dark i:first-child{background:#dfe1fb}
 .thm.auto{background:linear-gradient(115deg,#e6e5f6 50%,#1b1c33 50.2%)}.thm.auto i{background:#8f92b8}.thm.auto i:first-child{background:#3b3b42}
 @media (max-width:350px){.acht .csp{font-size:14px;gap:6px}.card.ach{gap:12px;padding:16px}.av:not(.xl){width:48px;height:48px;font-size:20px}}
+/* Gestes (1.4.0) : montant qui défile, dépense à glisser, cloche qui tinte */
+.odw{display:inline-flex;align-items:baseline;line-height:1;vertical-align:baseline;white-space:nowrap}
+.od{display:block;height:1em;line-height:1;overflow:hidden;-webkit-mask:linear-gradient(transparent,#000 14%,#000 88%,transparent);mask:linear-gradient(transparent,#000 14%,#000 88%,transparent)}
+.odw{align-items:flex-start}
+.odw>span:not(.od){line-height:1}
+.od>i{display:block;font-style:normal;transition:transform .6s cubic-bezier(.2,.8,.2,1);will-change:transform}
+.od b{display:block;height:1em;line-height:1;font-weight:inherit}
+.swr{position:relative;touch-action:pan-y;--sx:0px;margin:0 -18px;padding:0 18px;overflow:hidden}
+.swr+.swr::before{content:"";position:absolute;top:0;left:18px;right:18px;height:1px;background:var(--line)}
+.swr>.row{transform:translateX(var(--sx))}
+.swx{position:absolute;top:5px;bottom:4px;right:18px;width:max(0px,calc(var(--sx)*-1 - 8px));display:grid;place-items:center;overflow:hidden;border-radius:16px;background:var(--bad);color:#fff}
+.swx svg{flex:none;transform:scale(.8);transition:transform .2s var(--spring)}.swr.ok .swx svg{transform:scale(1.15)}
+.swr.go>.row{transition:transform .22s var(--spring)}.swr.go>.swx{transition:width .22s var(--spring)}
+.swr.bye{overflow:hidden;height:0!important;opacity:0;transition:height .2s ease,opacity .2s}
+.bell.rg svg{transform-origin:50% 15%;animation:ring 1.1s var(--ios) .3s 1}
+@keyframes ring{0%,100%{transform:none}15%{transform:rotate(14deg)}30%{transform:rotate(-12deg)}45%{transform:rotate(8deg)}60%{transform:rotate(-5deg)}}
+@media (prefers-reduced-motion:reduce){.bell.rg svg{animation:none}.swr>.row,.swx,.swr.bye{transition:none!important}}

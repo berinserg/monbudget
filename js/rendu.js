@@ -7,7 +7,7 @@ function render(){
  var ey=document.getElementById("eye");if(ey)ey.innerHTML=hideOn()?EYE1:EYE0;
  if(cur===0)h+=svfH()+hello();if(cur<2)h+=frise();
  h+=cur===0?home(t):cur===1?budget(t):cur===2?projets(t):cur===3?bilan(t):reglages();
- var ap=document.getElementById("app");ap.innerHTML=badH()+h+tourH()+nameH()+remH()+wzH()+edH()+nfH()+newsH()+bilH()+accH();bellUpd();
+ var ap=document.getElementById("app");ap.innerHTML=badH()+h+tourH()+nameH()+remH()+wzH()+edH()+nfH()+newsH()+bilH()+accH();bellUpd();cntAll();
  if(anim){ap.className="";void ap.offsetWidth;ap.className=dir>0?"enter r":dir<0?"enter l":"enter";dir=0;anim=false}
  var f=document.getElementById("fr"),a=document.querySelector(".chip.on");if(f&&a)f.scrollLeft=a.offsetLeft-f.clientWidth/2+a.clientWidth/2;
  var sl=document.getElementById("sl");if(sl)sl.scrollLeft=tour*sl.clientWidth;

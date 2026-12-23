@@ -25,7 +25,7 @@ function nfSal(id,k){var e=document.getElementById("nf-"+id),v=e?e.value:"";if(v
 function nfAdd(k){if(S.cur>mk(new Date()))go(mk(new Date()),1);nfRead(k);save();goDep()}
 function tgNf(k){SET()[k]=!nfSet(k,true);save();render()}
 function setNfTime(v){if(/^\d\d:\d\d$/.test(v||""))SET().nfTime=v;save();render();toast("Heure enregistrée")}
-function bellUpd(){var el=document.getElementById("bell");if(!el||!el.getAttribute)return;var n=nfUnread();if(el.getAttribute("data-n")===String(n))return;el.setAttribute("data-n",String(n));el.className="bell"+(n?" on":"");el.innerHTML=(n?BELLF:BELLI)+(n?'<i class="bd">'+n+'</i>':"");el.setAttribute("aria-label",n?n+" notification"+(n>1?"s":""):"Notifications")}
+function bellUpd(){var el=document.getElementById("bell");if(!el||!el.getAttribute)return;var n=nfUnread();var ol=el.getAttribute("data-n");if(ol===String(n))return;el.setAttribute("data-n",String(n));el.className="bell"+(n?" on":"")+(n>+(ol||0)?" rg":"");el.innerHTML=(n?BELLF:BELLI)+(n?'<i class="bd">'+n+'</i>':"");el.setAttribute("aria-label",n?n+" notification"+(n>1?"s":""):"Notifications")}
 var BKI='<svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>';
 function nfH(){if(!nfOpen||tour>=0)return"";var L=nfList(),un=L.filter(function(x){return !x.r}).length,b;
  if(!L.length)b='<p class="mut tp" style="text-align:center">Rien pour l’instant. Le rappel quotidien, tes jours de revenus et les nouveautés de MonBudget apparaissent ici.</p>';
