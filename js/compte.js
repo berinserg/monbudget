@@ -79,12 +79,22 @@ function accH(){if(!ACV)return"";var h="",er='<p class="ace2" id="ac-e" role="al
  else if(ACV==="del")h=x+'<h2>Supprimer ton compte</h2><p>Ton compte Berinserg et tout ce qu’il garde en ligne sont effacés, sans retour possible.</p><input type="email" autocomplete="username" value="'+esc(CM?CM.mail:"")+'" hidden>'+acPass("Mot de passe","current-password")+'<label class="acc"><span>Effacer aussi le budget de ce téléphone</span><input type="checkbox" id="ac-w"></label>'+er+'<div class="acb"><button class="b1 bdel" id="ac-b" onpointerdown="holdOn(this,event)" onpointerup="holdOff(this)" onpointerleave="holdOff(this)" onpointercancel="holdOff(this)" onkeydown="if((event.key===\'Enter\'||event.key===\' \')&&!event.repeat)holdOn(this,event)" onkeyup="holdOff(this)" oncontextmenu="return false"><span>Maintiens pour supprimer</span></button><button class="b2" onclick="accClose()">Garder mon compte</button></div>';
  else return"";
  return '<div class="sheet acs"><div class="card acw" role="dialog" aria-modal="true">'+h+'</div></div>'}
-/* Page des Réglages */
-function accRow(){return CREF||window.claude?"":mrow("c","Compte Berinserg",CM?(CM.out?"À reconnecter":esc(CM.mail)):"Retrouve ton budget si tu changes de téléphone")}
-function accPage(){var o=bkOld(),b=function(t,f,c){return '<button class="x"'+(c?'':' style="color:var(--pri)"')+' onclick="'+f+'">'+t+'</button>'},h;
- if(!CM)h='<div class="card acs2"><b>Pas encore de compte</b><p>Ton budget est seulement sur ce téléphone. Avec un compte, tu en gardes une copie en ligne.</p><div class="acb"><button class="b1" onclick="accOpen(\'new\')">Créer mon compte</button><button class="b2" onclick="accOpen(\'in\')">J’ai déjà un compte</button></div></div>';
- else h='<div class="card acs2"><b class="acm">'+esc(CM.mail)+'</b><p id="cst">'+csText()+'</p>'+(CM.out?'<div class="acb"><button class="b1" onclick="ACM=CM.mail;accOpen(\'in\')">Me reconnecter</button></div>':'')+(ACF===null&&CS==="err"&&!CM.out?'<div class="acb"><button class="b2" onclick="cloudSync().then(function(){render()})">Réessayer</button></div>':'')+'</div>'+
-  (CM.ver||CM.out?'':'<div class="card"><div class="row"><span class="n"><b>Confirme ton e-mail</b><br><span class="mut">Utile si tu oublies ton mot de passe</span></span>'+b("Vérifier","accVer()")+'</div></div>');
- if(o)h+='<div class="card"><div class="row"><span class="n"><b>Version mise de côté</b><br><span class="mut">'+(o.ts?"Modifiée "+cmWhen(o.ts):"Sur ce téléphone")+'</span></span>'+b("Échanger","accSwap()")+'</div></div>';
- if(CM)h+='<div class="card"><div class="row"><span class="n"><b>Se déconnecter</b><br><span class="mut">Ton budget reste sur ce téléphone</span></span>'+b("Déconnecter","accOut()")+'</div><div class="row"><span class="n"><b>Supprimer mon compte et mes données</b></span>'+b("Supprimer","accOpen(\'del\')",1)+'</div></div>';
- return rgPage("Compte Berinserg",h)}
+/* Réglages : carte du compte (en haut de la liste) et page du compte */
+function accAv(c){var n=(SET().name||(CM&&CM.mail)||"").charAt(0).toUpperCase();return '<span class="av'+(c?" "+c:"")+'" aria-hidden="true">'+(n?esc(n):'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">'+SI.user+'</svg>')+'</span>'}
+/* État court : [texte, couleur du voyant] */
+function csShort(){if(!CM)return["",""];if(CM.out)return["À reconnecter","w"];if(ACF)return["Un choix t’attend","w"];if(CS==="load")return["Sauvegarde en cours","g"];if(CS==="big")return["Sauvegarde impossible","w"];if(CS==="err"||CM.dirty)return["En attente de réseau","w"];return["Budget sauvegardé"+(CM.at?", "+cmWhen(CM.at).replace("aujourd’hui à ",""):""),"k"]}
+function csPill(){var x=csShort();return '<span class="csp '+x[1]+'"><i></i><span>'+x[0]+'</span></span>'}
+function csUpd(){var e=document.querySelectorAll("[data-csp]");for(var i=0;i<e.length;i++)e[i].innerHTML=csPill()}
+function accHero(){if(CREF||window.claude)return"";
+ if(!CM)return '<div class="card ach0"><b>Garde ton budget, même sans ce téléphone</b><p>Un compte gratuit en fait une copie en ligne.</p><div class="acb"><button class="b1" onclick="accOpen(\'new\')">Créer mon compte</button><button class="b3" onclick="accOpen(\'in\')">J’ai déjà un compte</button></div>'+(bkOld()?'<button class="abn" onclick="rgo(\'c\')"><span>Version mise de côté</span>'+ic("right",18)+'</button>':'')+'</div>';
+ return '<button class="card ach" onclick="rgo(\'c\')">'+accAv()+'<span class="acht"><b>'+esc(SET().name||"Mon compte")+'</b><span data-csp>'+csPill()+'</span></span>'+CHV+'</button>'}
+function accPage(){var o=bkOld(),h="";
+ if(!CM)h=accHero();
+ else{var x=csShort()[1],r=x==="k"?acRows(cSum(S)):"";
+  h='<div class="acp0">'+accAv("xl")+'<h2>'+esc(SET().name||"Mon compte")+'</h2><p class="acm">'+esc(CM.mail)+'</p><span data-csp>'+csPill()+'</span></div>'+
+  (x==="w"?'<div class="card acs2"><p id="cst">'+csText()+'</p><div class="acb">'+(CM.out?'<button class="b1" onclick="ACM=CM.mail;accOpen(\'in\')">Me reconnecter</button>':ACF?'<button class="b1" onclick="accOpen(\'conf\')">Choisir</button>':'<button class="b2" onclick="cloudSync().then(function(){render()})">Réessayer</button>')+'</div></div>':'')+
+  (CM.ver||CM.out?'':sgrp("",sact("Confirmer mon e-mail","accVer()"),"Utile si tu oublies ton mot de passe."))+
+  (r?sgrp("À l’abri en ligne",'<div class="acl">'+r+'</div>'):'')}
+ if(o)h+=sgrp("",sact("Reprendre la version mise de côté","accSwap()"),(o.ts?"Modifiée "+cmWhen(o.ts)+". ":"")+"La version actuelle prend sa place.");
+ if(CM)h+=sgrp("",sact("Se déconnecter","accOut()","sc"),"Ton budget reste sur ce téléphone.")+'<button class="sdl" onclick="accOpen(\'del\')">Supprimer mon compte et mes données</button>';
+ return rgPage("",h)}

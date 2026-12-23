@@ -48,7 +48,7 @@ App de budget mensuel Berinserg, publiée sur GitHub Pages : https://berinserg.g
 | cloud.js | Sauvegarde en ligne du compte Berinserg (Firebase), synchronisation dans Claude |
 | compte.js | Compte Berinserg : invitation, création, connexion, choix entre deux versions, suppression |
 | firebase.js | Module Firebase fabriqué (ne pas modifier à la main, voir `outils/LISEZMOI.md`), chargé seulement si besoin |
-| reglages.js | Pages des Réglages, options, thème, export CSV |
+| reglages.js | Réglages : liste (`srow` = ligne avec icône et valeur, `sgrp` = groupe, `stog` = interrupteur), une page par réglage (`rgo`), thème, export CSV |
 | migrations.js | Mises à niveau des données enregistrées, exécutées au chargement |
 | demarrage.js | Démarrage de l'app |
 | ouverture.js | Animation d'ouverture (logo B qui rejoint l'en-tête) |

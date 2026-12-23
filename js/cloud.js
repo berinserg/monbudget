@@ -10,7 +10,7 @@ function cmWhen(t){var d=new Date(t),n=new Date(),h=d.toLocaleTimeString("fr-FR"
 function csText(){
  if(!CREF&&CM){if(CM.out)return "Reconnecte-toi pour reprendre la sauvegarde en ligne.";if(CS==="load")return "Sauvegarde en cours…";if(ACF)return "En attente de ton choix entre deux versions.";if(CS==="big")return "Ton budget est trop volumineux pour la sauvegarde en ligne. Il reste enregistré sur ce téléphone.";if(CS==="err"||CM.dirty)return "En attente de connexion. Tes changements sont sur ce téléphone et partiront dès que possible.";return "Sauvegardé en ligne"+(CM.at?" "+cmWhen(CM.at):"")+"."}
  return CS==="ok"?"Synchronisé avec ton cloud.":CS==="load"?"Synchronisation en cours…":CS==="err"?"Cloud indisponible pour le moment. Tes données restent sur cet appareil et seront envoyées dès que possible.":"Pas de compte. Tes données sont seulement sur cet appareil."}
-function cst(s){var p=CS;CS=s;var e=document.getElementById("cst");if(e)e.textContent=csText();if(CREF&&s==="ok"&&p!=="ok")toast("Cloud connecté")}
+function cst(s){var p=CS;CS=s;var e=document.getElementById("cst");if(e)e.textContent=csText();csUpd();if(cur===4&&rg==="c"&&p!==s&&!ACV&&!document.querySelector(".sheet"))render();if(CREF&&s==="ok"&&p!=="ok")toast("Cloud connecté")}
 function cloudPush(){
  if(CREF){clearTimeout(pend);pend=setTimeout(function(){CREF.set({d:JSON.stringify(S),ts:S.ts||Date.now()}).then(function(){cst("ok")}).catch(function(){cst("err")})},800);return}
  if(!CM||seeding||cHash(S)===CM.h)return;CM.dirty=1;cmS();cloudSoon(1500)}
