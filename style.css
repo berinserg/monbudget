@@ -416,6 +416,11 @@ input,select,textarea{background:rgba(255,255,255,.75)}
 #splash .sp-h1{width:62vmax;height:62vmax;left:-24vmax;top:-20vmax;background:#6d5dfc}
 #splash .sp-h2{width:56vmax;height:56vmax;right:-26vmax;bottom:-18vmax;background:#8b5cf6}
 #splash .sp-h3{width:40vmax;height:40vmax;left:calc(50% - 20vmax);top:46%;background:#5eead4}
+/* Haut de l'ouverture : iOS peint la zone de l'heure avec la couleur de fond de .sp-top (jamais avec #splash, qui couvre tout l'écran :
+   iOS garderait sa première couleur). Uni et opaque, plus de 10 px de haut ; le dégradé dessous évite toute coupure. */
+#splash .sp-hs{position:absolute;inset:0;-webkit-mask-image:linear-gradient(transparent 12px,#000 200px);mask-image:linear-gradient(transparent 12px,#000 200px)}
+#splash .sp-top{position:fixed;top:0;left:0;right:0;height:calc(env(safe-area-inset-top,0px) + 12px);background-color:#141233;color:#141233}
+#splash .sp-top i{position:absolute;left:0;right:0;top:100%;height:150px;background:linear-gradient(currentColor,color-mix(in srgb,currentColor 74%,transparent) 28%,color-mix(in srgb,currentColor 34%,transparent) 60%,color-mix(in srgb,currentColor 9%,transparent) 84%,transparent)}
 #splash .sp-logo{position:fixed;left:50%;top:50%;width:64px;height:93px;margin:-46px 0 0 -32px;color:#fff;opacity:0;will-change:transform,opacity}
 .sp-on .brand .bl:not(.bell) svg{opacity:0!important}
 #splash .sp-sh{transform-box:view-box;transform-origin:102px 110px}

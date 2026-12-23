@@ -8,6 +8,7 @@ App de budget mensuel Berinserg, publiée sur GitHub Pages : https://berinserg.g
 - `style.css` : tout le style.
 - `assets/apple-touch-icon.png` : icône de l'app (identique au logo dans l'app).
 - `manifest.webmanifest` + `assets/icon-192.png`, `assets/icon-512.png` : installation sur l'écran d'accueil.
+- `assets/lancement/` : écrans de lancement iPhone, unis #141233 (évitent l'écran blanc avant l'ouverture).
 - `sw.js` : hors ligne (réseau d'abord, copie locale si pas de réseau).
 - `rappel-monbudget.ics` : rappel calendrier téléchargeable.
 
