@@ -8,3 +8,5 @@ function toast(m){var e=document.getElementById("ts");if(!e||!e.classList)return
 ["gesturestart","gesturechange","gestureend"].forEach(function(e){document.addEventListener(e,function(ev){ev.preventDefault()},{passive:false})});
 document.addEventListener("touchmove",function(ev){if(ev.touches&&ev.touches.length>1)ev.preventDefault()},{passive:false});
 function sect(x){return '<div class="sect">'+x+'</div>'}
+/* Choix entre 2 ou 3 valeurs (marge de sécurité dans Objectifs) */
+function seg(cu,fn,list){return '<div class="seg" role="group">'+list.map(function(x){return '<button class="'+(x[0]===cu?"on":"")+'" onclick="'+fn+'(\''+x[0]+'\')">'+x[1]+'</button>'}).join("")+'</div>'}
