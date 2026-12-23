@@ -63,6 +63,7 @@ App de budget mensuel Berinserg, publiée sur GitHub Pages : https://berinserg.g
 - `budget-cloud` (localStorage) relie ce téléphone au compte. Jamais de mot de passe enregistré par l’app.
 - Un réglage propre au téléphone, ou qui change tout seul, doit être ignoré dans `cHash`.
 
+- E-mails (confirmation, mot de passe oublié) : `accMail` dans `compte.js` appelle le script Google Apps Script (`MAILS`, source dans `outils/mails/`), et repasse par les e-mails Firebase si le script échoue. Le lien de confirmation ouvre https://berinserg.github.io/confirme/.
 - `assets/curio.png`, `assets/monbudget.png` : icônes montrées à la création du compte (réduites des `icon-512.png` de chaque dépôt).
 
 ## Règles

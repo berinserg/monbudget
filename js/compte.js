@@ -46,10 +46,10 @@ async function accSend(ev){ev.preventDefault();if(ACB)return false;var v=ACV,m=(
  var a=atGet();if(v==="in"&&a.u>Date.now()){accMsg("Trop d’essais. Réessaie dans "+Math.ceil((a.u-Date.now())/1000)+" secondes.");return false}
  accBusy(true,v==="np"?"Création…":v==="in"?"Connexion…":"Envoi…");
  try{await fbReady();
-  if(v==="reset"){await BFB.reset(m);accBusy(false);if(ACV)accOpen("sent");return false}
+  if(v==="reset"){await accMail("reset",m);accBusy(false);if(ACV)accOpen("sent");return false}
   var u=v==="np"?await BFB.create(m,p):await BFB.login(m,p);atOk();
   if(CM&&CM.uid===u.uid)delete CM.out;else CM={uid:u.uid,p:FBC.projectId,mail:u.email,rev:v==="np"?0:-1,h:"",dirty:1};if(u.emailVerified)CM.ver=1;ACF=null;cmS();
-  if(v==="np")BFB.verify().catch(function(){});
+  if(v==="np")accMail("verify").catch(function(){});
   var ok=await cloudSync();accBusy(false);
   if(ACF)return false;
   if(v==="np"){accOpen("ok");return false}
@@ -57,6 +57,13 @@ async function accSend(ev){ev.preventDefault();if(ACB)return false;var v=ACV,m=(
   accClose();toast(ok?"Ton budget est à jour":"Connecté, copie en attente")}
  catch(e){accBusy(false);if(v==="in"&&/invalid-credential|wrong-password|user-not-found/.test(String(e&&e.code)))atFail();accMsg(accErr(e))}
  return false}
+/* E-mails du compte : habillés Berinserg par le script (outils/mails), sinon ceux de Firebase en secours. MAILS vide = Firebase seul */
+var MAILS="https://script.google.com/macros/s/AKfycbzJNNJpzc7QAoW1_-9ACDZOAZGxCR7CyX-NotwcDG2adgHF-brbFT2Q_d58Fj6adrm_cA/exec";
+async function accMail(t,m){
+ if(MAILS){var r=null,c=new AbortController(),k=setTimeout(function(){c.abort()},12000);
+  try{var q=t==="reset"?{t:t,mail:m}:{t:t,id:await BFB.user().getIdToken()};r=await(await fetch(MAILS,{method:"POST",body:JSON.stringify(q),signal:c.signal})).json()}catch(e){}
+  clearTimeout(k);if(r&&r.ok)return;if(r&&r.wait)throw{code:"auth/too-many-requests"}}
+ return t==="reset"?BFB.reset(m):BFB.verify()}
 function accEye(b){var e=document.getElementById("ac-p");if(!e)return;var s=e.type==="password";e.type=s?"text":"password";b.textContent=s?"Masquer":"Voir"}
 /* Deux versions différentes : la personne choisit, l'autre est mise de côté sur ce téléphone */
 function accKeep(w){var f=ACF;if(!f||!CM)return;var o=w==="tel"?f.c:S;if(!cKeep(o)){toast("Stockage plein, rien n’a changé");return}ACF=null;
@@ -65,7 +72,7 @@ function accKeep(w){var f=ACF;if(!f||!CM)return;var o=w==="tel"?f.c:S;if(!cKeep(
 function bkOld(){try{var o=JSON.parse(localStorage.getItem(BKK)||"null");return o&&Array.isArray(o.items)?o:null}catch(e){return null}}
 function accSwap(){var o=bkOld();if(!o)return;if(!cKeep(S)){toast("Stockage plein, rien n’a changé");return}var r=CM?CM.rev:0;cAdopt(o,r);if(CM){CM.dirty=1;CM.h="";cmS();cloudSync()}toast("Versions échangées")}
 async function accOut(){if(ACB)return;ACB=true;toast("Déconnexion…");try{if(CM&&CM.dirty&&!ACF&&!CM.out)await cloudSync()}catch(e){}try{await fbReady();await BFB.logout()}catch(e){}ACB=false;CM=null;ACF=null;cmS();cst("local");try{localStorage.setItem(LATK,String(Date.now()))}catch(e){}render();toast("Déconnecté")}
-async function accVer(){try{await fbReady();var u=BFB.user();if(u){await BFB.reload();if(u.emailVerified){CM.ver=1;cmS();render();toast("E-mail confirmé");return}await BFB.verify();toast("E-mail envoyé")}else toast("Reconnecte-toi d’abord")}catch(e){toast(/too-many/.test(String(e&&e.code))?"Attends un peu avant de renvoyer":"Envoi impossible")}}
+async function accVer(){try{await fbReady();var u=BFB.user();if(u){await BFB.reload();if(u.emailVerified){CM.ver=1;cmS();render();toast("E-mail confirmé");return}await accMail("verify");toast("E-mail envoyé")}else toast("Reconnecte-toi d’abord")}catch(e){toast(/too-many/.test(String(e&&e.code))?"Attends un peu avant de renvoyer":"Envoi impossible")}}
 /* Suppression : mot de passe, puis doigt maintenu 1,2 s ; relâcher annule */
 var HT=0;
 function holdOn(b,ev){if(ACB)return;if(ev&&ev.preventDefault)ev.preventDefault();b.classList.add("hold");clearTimeout(HT);HT=setTimeout(function(){b.classList.remove("hold");accDel()},1200)}
