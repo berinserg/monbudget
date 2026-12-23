@@ -22,7 +22,7 @@ function calPage(k){var a=k.split("-"),n=dim(k),o=(calDate(k,1).getDay()+6)%7,ro
  for(d=1;d<=n;d++){var l=by[d],c="cd"+(d<t?" past":d===t?" now":"");
   if(!l){h+='<span class="'+c+'"><i>'+d+'</i></span>';continue}
   h+='<button class="'+c+' ev'+(l[1]?' two':'')+(calSel===d&&k===S.cur?' sel':'')+'" onclick="calDay('+d+')" aria-label="'+d+' '+MON[+a[1]-1]+' : '+esc(l.map(function(i){return i.name}).join(", "))+'"><span class="cs">'+(l[1]?logo(l[1],'data-lg="'+l[1].id+'"'):'')+logo(l[0],'data-lg="'+l[0].id+'"')+'</span><b class="cb">'+d+'</b>'+(l.length>2?'<b class="cp">+'+(l.length-1)+'</b>':'')+'</button>'}
- return CHL+'<div class="ch"><b>'+MON[+a[1]-1].replace(/^./,function(c){return c.toUpperCase()})+' <span>'+a[0]+'</span></b><button onclick="calTurn(-1)" aria-label="Mois précédent"'+(k<=now?' disabled':'')+'>'+ic("left",20)+'</button><button onclick="calTurn(1)" aria-label="Mois suivant"'+(k>=limK()?' disabled':'')+'>'+ic("right",20)+'</button></div><div class="cw">'+["L","M","M","J","V","S","D"].map(function(x){return '<span>'+x+'</span>'}).join("")+'</div><div class="cg" style="grid-template-rows:repeat('+rows+',1fr)">'+h+'</div>'+(k<limK()?'<i class="cgr" aria-hidden="true"></i>':'')}
+ return CHL+'<div class="ch"><b>'+MON[+a[1]-1].replace(/^./,function(c){return c.toUpperCase()})+' <span>'+a[0]+'</span></b><button onclick="calTurn(-1)" aria-label="Mois précédent"'+(k<=now?' disabled':'')+'>'+ic("left",20)+'</button><button onclick="calTurn(1)" aria-label="Mois suivant"'+(k>=limK()?' disabled':'')+'>'+ic("right",20)+'</button></div><div class="cw">'+["L","M","M","J","V","S","D"].map(function(x){return '<span>'+x+'</span>'}).join("")+'</div><div class="cg" style="grid-template-rows:repeat('+rows+',1fr)">'+h+'</div>'}
 function calRow(x,k,sub){return '<button class="rfh" onclick="calEdit(\''+x.i.id+'\')">'+logo(x.i)+'<span class="rn"><b>'+esc(x.i.name)+'</b><span class="mut">'+sub+'</span></span><span class="ra">'+eur(x.i.amount)+'</span><span class="rc">'+ic("right",16)+'</span></button>'}
 function calList(k){var t=calNow(k),ev=calEv(k),a=k.split("-"),m=MN[+a[1]-1],h="",l;
  if(calSel){l=ev.filter(function(x){return x.d===calSel});if(l.length){var s=l.reduce(function(q,x){return q+x.i.amount},0),dt=calDate(k,calSel).toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});
@@ -51,7 +51,7 @@ function calGoM(k){var s=seeding;calAll=0;seeding=true;go(k,1);seeding=s;anim=fa
 var calAll=0;
 function calMore(){calAll=1;var l=document.getElementById("cale");if(l)l.innerHTML=calList(S.cur)}
 function calPaint(){var p=document.getElementById("calp"),l=document.getElementById("cale");if(p)p.innerHTML=calPage(S.cur);if(l)l.innerHTML=calList(S.cur)}
-function calDay(d){if(CT||calMv)return;var l=document.getElementById("cale");calSel=calSel===d?0:d;
+function calDay(d){if(CT)return;var l=document.getElementById("cale");calSel=calSel===d?0:d;
  document.querySelectorAll("#calp .cd.ev").forEach(function(b){b.classList.toggle("sel",calSel>0&&b.getAttribute("onclick")==="calDay("+calSel+")")});
  if(!l)return;l.innerHTML=calList(S.cur);if(!calm()&&l.animate)l.animate([{opacity:0,transform:"translateY(8px)"},{opacity:1,transform:"none"}],{duration:240,easing:"cubic-bezier(.2,.8,.2,1)"})}
 function calEdit(id){calV("list");ex=id;render();setTimeout(function(){var e=document.querySelector('#sec-fixed [data-lg="'+id+'"]');if(e)e.scrollIntoView({block:"center",behavior:calm()?"auto":"smooth"})},60)}
@@ -59,12 +59,12 @@ function calEdit(id){calV("list");ex=id;render();setTimeout(function(){var e=doc
 /* ---- Feuille souple ----
    La feuille du dessus est découpée en bandes articulées, légèrement en biais, accrochées en haut comme un calendrier à anneaux.
    p = 0 : posée ; p = 1 : passée derrière le bloc. Elle se courbe par le bas, passe par-dessus les anneaux, puis redescend derrière.
-   Seules des transformations et des opacités changent pendant le geste : rien n'est redessiné, le mouvement reste fluide. */
-var CT=null,calMv=0,CN=22,CM0=16;
+   Seules des transformations et des opacités changent pendant le mouvement : rien n'est redessiné, le mouvement reste fluide. */
+var CT=null,CN=22,CM0=16;
 function calAng(s,p){var L=.85,q=p*(1+L)-(1-s)*L;q=q<0?0:q>1?1:q;return q*q*(3-2*q)*272}
 function calSh(a){var R=Math.PI/180;if(a<90)return .16*Math.pow(Math.sin(a*R),1.4);var d=a<148?(148-a)*90/58:(a-148)*90/122;return .01+.2*Math.pow(1-Math.cos(d*R),1.1)}
-function calBegin(d,lf0){var k0=d>0?S.cur:calShift(S.cur,-1),k1=d>0?calShift(S.cur,1):S.cur,w=document.getElementById("cals"),pg=document.getElementById("calp");if(!w||!pg)return null;
- var H=w.clientHeight,W=w.clientWidth,h=16,ht=calPage(k0),fi=lf0?-3:4;CN=Math.ceil((H+2*CM0)/h);var o=(W/2)+"px 0",lf=document.createElement("div"),ro=document.createElement("div"),par=ro,B=[];
+function calBegin(d){var k0=d>0?S.cur:calShift(S.cur,-1),k1=d>0?calShift(S.cur,1):S.cur,w=document.getElementById("cals"),pg=document.getElementById("calp");if(!w||!pg)return null;
+ var H=w.clientHeight,W=w.clientWidth,h=16,ht=calPage(k0),fi=4;CN=Math.ceil((H+2*CM0)/h);var o=(W/2)+"px 0",lf=document.createElement("div"),ro=document.createElement("div"),par=ro,B=[];
  lf.className="calf";lf.setAttribute("aria-hidden","true");ro.className="calr";lf.appendChild(ro);
  for(var j=0;j<CN;j++){var y=j*h-CM0,b=document.createElement("div");b.className="cb-s";b.style.cssText="top:"+(j?h:-CM0)+"px;height:"+h+"px";
   var pg0='left:30px;width:'+W+'px;height:'+H+'px;',u0='height:'+(h+2)+'px;';
@@ -72,7 +72,7 @@ function calBegin(d,lf0){var k0=d>0?S.cur:calShift(S.cur,-1),k1=d>0?calShift(S.c
   par.appendChild(b);var q=b.querySelectorAll("u>i");B.push({e:b,f:b.firstChild,k:b.lastChild,s:q});par=b}
  var sh=document.createElement("div"),t=document.getElementById("calt");sh.className="calsh";sh.innerHTML="<i></i>";pg.innerHTML=calPage(k1);var ds=document.createElement("div");ds.className="calds";w.appendChild(sh);w.appendChild(ds);w.appendChild(lf);
  if(t&&t._k===undefined){t._k=S.cur;t._v=calLeft(S.cur)}
- return CT={k0:k0,k1:k1,d:d,p:d>0?0:1,v:0,H:H,W:W,h:h,fi:fi,f:lf,ro:ro,B:B,sh:sh,ds:ds,w:w}}
+ return CT={k0:k0,k1:k1,d:d,p:d>0?0:1,H:H,W:W,h:h,fi:fi,f:lf,ro:ro,B:B,sh:sh,ds:ds,w:w}}
 function calDraw(){var c=CT,p=c.p,pr=0,y=-CM0,low=-99,last=calAng(0,p),g=calAng(.12,p)*Math.PI/180,cg=Math.cos(g),tp=99,tl=-c.fi*((cg<0?.35*cg:cg)+(g<Math.PI?.35*Math.sin(g):0));
  for(var j=0;j<CN;j++){var a=calAng((j+.5)/CN,p),n=calAng((j+1)/CN,p),x=c.B[j],fr=a<90,s0=calSh(fr?Math.min(last,89.900):Math.max(last,90)),s1=calSh(fr?Math.min(n,89.900):Math.max(n,90)),q=fr?0:2;
   x.e.style.transform="rotateX("+(a-pr).toFixed(3)+"deg)";pr=a;last=n;y+=c.h*Math.cos(a*Math.PI/180);if(y>low)low=y;if(a>90&&y<tp)tp=y;
@@ -84,15 +84,12 @@ function calDraw(){var c=CT,p=c.p,pr=0,y=-CM0,low=-99,last=calAng(0,p),g=calAng(
  /* Ombre portée de la feuille en l'air, sur ce qu'il y a derrière elle */
  var vt=tp>90?low-20:Math.min(tp,low-4),vh=Math.max(6,Math.min(low,bh?0:low)-vt);c.ds.style.transform="translateY("+(vt+(bh?-2:9)).toFixed(1)+"px) rotate("+(tl*.6).toFixed(2)+"deg) scaleY("+(vh/100).toFixed(3)+")";c.ds.style.opacity=(Math.min(1,p*3.500)*Math.min(1,vh/50)*(low<-90?0:1)).toFixed(3);
  c.sh.style.opacity=(Math.min(1,p*7)*Math.max(0,Math.min(1,low/40))).toFixed(3);c.sh.firstChild.style.transform="translateY("+(low-c.H).toFixed(1)+"px) rotate("+(-c.fi*Math.max(0,Math.cos(g))).toFixed(2)+"deg)"}
-/* Lâcher : ressort doux qui garde l'élan du doigt ; bouton : départ et arrivée en douceur */
-function calGo(to,soft){var c=CT,l=0,t0=0,p0=c.p,D=1080*Math.max(.5,Math.sqrt(Math.abs(to-p0)));cancelAnimationFrame(c.r);c.to=to;c.hold=0;
+/* Départ et arrivée en douceur */
+function calGo(to){var c=CT,t0=0,p0=c.p,D=1080*Math.max(.5,Math.sqrt(Math.abs(to-p0)));cancelAnimationFrame(c.r);c.to=to;
  c.r=requestAnimationFrame(function f(t){if(CT!==c)return;
-  if(soft){t0=t0||t;var x=Math.min(1,(t-t0)/D),e=x*x*(3-2*x)*.72+(x-Math.sin(2*Math.PI*x)/(2*Math.PI))*.28;c.p=p0+(to-p0)*e;c.v=0;if(x>=1)c.p=to}
-  else{var dt=l?Math.min(.032,(t-l)/1000):.016;l=t;for(var n=0;n<4;n++){c.v+=((to-c.p)*46-c.v*13.200)*dt/4;c.p+=c.v*dt/4}if(c.p>1||c.p<0||Math.abs(to-c.p)<.003&&Math.abs(c.v)<.04){c.p=c.p>.5?1:0;c.v=0}}
+  t0=t0||t;var x=Math.min(1,(t-t0)/D),e=x*x*(3-2*x)*.72+(x-Math.sin(2*Math.PI*x)/(2*Math.PI))*.28;c.p=p0+(to-p0)*e;if(x>=1)c.p=to;
   calDraw();if(Math.abs(to-c.p)<.05)calHead(to?c.k1:c.k0);
   if(c.p===to)calEnd();else c.r=requestAnimationFrame(f)})}
-/* Le doigt : la feuille le suit avec un très léger retard, comme du papier */
-function calFol(){var c=CT,l=0;if(c.fr)return;c.fr=1;c.r=requestAnimationFrame(function f(t){if(CT!==c||!c.hold){c.fr=0;return}var dt=l?Math.min(.032,(t-l)/1000):.016;l=t;c.p+=(c.tg-c.p)*(1-Math.exp(-dt*20));calDraw();c.r=requestAnimationFrame(f)})}
 /* Montant et légende : changent quand la feuille a fini de passer, pour qu'on les voie défiler */
 function calHead(k){var t=document.getElementById("calt"),c=document.getElementById("calc");if(!t||t._k===k)return;var a=t._v===undefined?calLeft(S.cur):t._v,b=calLeft(k);t._k=k;t._v=b;
  if(a!==b){if(calm())t.textContent=eur(b);else cntRoll(t,a,b)}
@@ -104,30 +101,8 @@ function calEnd(){var c=CT;if(!c)return;cancelAnimationFrame(c.r);var k=c.p>.5?c
  c.f.remove();c.sh.remove();c.ds.remove();calPaint();if(calLate)calSync()}
 /* La grille est déjà bonne : on fond la liste tout de suite, le reste de la page se met à jour après le défilement du montant */
 function calPaint2(){calPaint();var l=document.getElementById("cale");if(l&&l.animate&&!calm())l.animate([{opacity:0,transform:"translateY(8px)"},{opacity:1,transform:"none"}],{duration:260,easing:"cubic-bezier(.2,.8,.2,1)"})}
-function calSync(y){if(CT||calHd){calLate=1;return}calLate=0;if(cur!==1||!calOn())return;var a=document.activeElement;if(a&&/INPUT|SELECT/.test(a.tagName))return;anim=false;render()}
-var calHd=false,calLate=0;
-function calTurn(d){if(CT){if(CT.hold)return;calGo(d>0?1:0,1);return}var k=calShift(S.cur,d);if(k<mk(new Date())||k>limK())return;
+function calSync(y){if(CT){calLate=1;return}calLate=0;if(cur!==1||!calOn())return;var a=document.activeElement;if(a&&/INPUT|SELECT/.test(a.tagName))return;anim=false;render()}
+var calLate=0;
+function calTurn(d){if(CT){calGo(d>0?1:0);return}var k=calShift(S.cur,d);if(k<mk(new Date())||k>limK())return;
  if(calm()){calSel=0;calGoM(k);render();return}
- if(calBegin(d)){calDraw();calGo(d>0?1:0,1)}}
-(function(){var g=null;
- document.addEventListener("touchstart",function(e){calMv=0;var w=e.target.closest&&e.target.closest("#cals");if(!w||e.touches.length>1||document.querySelector(".sheet:not(.fx-out)"))return;var t=e.touches[0],r=w.getBoundingClientRect(),q=e.target;
-  /* Écoute sur l’élément touché : il quitte la page quand la grille est redessinée, et ses événements ne remonteraient plus */
-  if(!q._cal){q._cal=1;q.addEventListener("touchmove",move,{passive:false});q.addEventListener("touchend",end,{passive:true});q.addEventListener("touchcancel",end,{passive:true})}
-  calHd=true;g={x:t.clientX,y:t.clientY,H:w.clientHeight,W:r.width,lock:0,low:t.clientY>r.bottom-18,rx:(t.clientX-r.left)/r.width-.5,h:[]};
-  if(CT){cancelAnimationFrame(CT.r);CT.hold=1;CT.v=0;CT.fr=0;CT.tg=CT.p;g.lock=1;g.p0=CT.p;calFol()}},{passive:true});
- function move(e){if(!g)return;var t=e.touches[0],dx=t.clientX-g.x,dy=t.clientY-g.y;
-  if(!g.lock){var hz=Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)*1.15,vt=g.low&&Math.abs(dy)>8;
-   if(!hz&&!vt){if(Math.abs(dy)>10){g=null;calHd=false}return}
-   var d=(hz?-dx:-dy)>0?1:-1,k=calShift(S.cur,d);
-   e.preventDefault();calMv=1;
-   if(calm()||(d<0&&(k<mk(new Date())))){g.lock=2;g.no=1;return}
-   if(d>0&&k>limK()){g.lock=2;g.no=1;return}
-   if(!calBegin(d,g.rx<-.22)){g=null;calHd=false;return}
-   CT.hold=1;g.lock=1;g.x=t.clientX;g.y=t.clientY;dx=dy=0;g.p0=CT.p=d>0?0:.93;CT.tg=CT.p;calFol()}
-  e.preventDefault();calMv=1;if(g.no||!CT)return;
-  /* Le geste compte dans les deux sens : vers la gauche ou vers le haut, la feuille se lève */
-  var n=performance.now();CT.tg=Math.max(0,Math.min(1,g.p0+(-dx-dy)/(g.H*1.08)));
-  g.h.push([n,CT.tg]);while(g.h.length>2&&n-g.h[0][0]>90)g.h.shift()}
- function end(e){var q=g;g=null;if(!q)return;calHd=false;setTimeout(function(){calMv=0},60);if(q.lock!==1||!CT){if(calLate)calSync();return}
-  var h=q.h,v=0,n=performance.now();if(h.length>1&&n-h[h.length-1][0]<70)v=(h[h.length-1][1]-h[0][1])/Math.max(16,h[h.length-1][0]-h[0][0])*1000;
-  if(e.type==="touchcancel")v=0;CT.v=Math.max(-2.600,Math.min(2.600,v));var pr=CT.tg+v*.14;calGo(pr>(CT.d>0?.34:.66)?1:0)}})();
+ if(calBegin(d)){calDraw();calGo(d>0?1:0)}}
