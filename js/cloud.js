@@ -1,10 +1,12 @@
 /* MonBudget — Cloud : sauvegarde en ligne (compte Berinserg, Firebase) et synchronisation dans Claude */
 var CREF=null,pend=null,CS="local";
 /* Configuration publique du projet Firebase (pas un secret : les règles outils/firestore.rules protègent les données) */
-var FBC={apiKey:"AIzaSyBDWj0Tq5ivGPzuqIY3wpDaPQx8xUssZCY",authDomain:"berinserg-fce22.firebaseapp.com",projectId:"berinserg-fce22",appId:"1:561489244708:web:135a6abf5edcad25715eb1"};
+var FBC={apiKey:"AIzaSyBW2LYDOegnoJIB4UXPGN45P0_keVZg1rk",authDomain:"berinserg.firebaseapp.com",projectId:"berinserg",appId:"1:897793678944:web:b6b5d9a8a3d74d0761ed05"};
 /* CM : lien entre ce téléphone et le compte. uid, mail, rev (version en ligne connue), h (empreinte du dernier état envoyé), dirty (changements à envoyer), at (dernière synchro), ver (e-mail confirmé), out (à reconnecter) */
 var CMK="budget-cloud",BKK="budget-v1-avant-cloud",CM=null;
 try{var _c=JSON.parse(localStorage.getItem(CMK)||"null");if(_c&&_c.uid)CM=_c}catch(e){}
+/* Comptes du premier projet Firebase (fce22, 23 déc. 2026) : on oublie le lien, le budget du téléphone ne bouge pas, et l'invitation revient avec l'e-mail déjà rempli */
+var CMO="";if(CM&&CM.p!==FBC.projectId){CMO=CM.mail||"";CM=null;try{localStorage.removeItem(CMK);localStorage.removeItem("budget-compte-plus-tard")}catch(e){}}
 function cmS(){try{if(CM)localStorage.setItem(CMK,JSON.stringify(CM));else localStorage.removeItem(CMK)}catch(e){}}
 function cmWhen(t){var d=new Date(t),n=new Date(),h=d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});return(d.toDateString()===n.toDateString()?"aujourd’hui":"le "+d.toLocaleDateString("fr-FR",{day:"numeric",month:"long"}))+" à "+h}
 function csText(){

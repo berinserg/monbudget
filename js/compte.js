@@ -1,7 +1,7 @@
 /* MonBudget — Compte Berinserg : invitation, création, connexion, choix entre deux versions, suppression */
 /* ACV : écran affiché. Plein écran (AFS) : inv, new (e-mail), np (mot de passe), ok, in, reset, sent. Fenêtre en bas : conf, del */
 var AFS={inv:1,new:2,np:3,ok:4,in:0,reset:0,sent:0},ACH=[];
-var ACV=null,ACM="",ACB=false,LATK="budget-compte-plus-tard",ATK="budget-compte-essais";
+var ACV=null,ACM=CMO,ACB=false,LATK="budget-compte-plus-tard",ATK="budget-compte-essais";
 function accFs(){return document.querySelector(".acf:not(.fx-out)")}
 function accOpen(v,back){var f=v in AFS&&accFs(),o=ACV;ACV=v;nfOpen=false;
  if(f){if(v==="ok"||v==="sent"||o==="sent")ACH=[];else if(!back&&o!==v)ACH.push(o);accSwapV(f,back)}else{ACH=[];render()}
@@ -48,7 +48,7 @@ async function accSend(ev){ev.preventDefault();if(ACB)return false;var v=ACV,m=(
  try{await fbReady();
   if(v==="reset"){await BFB.reset(m);accBusy(false);if(ACV)accOpen("sent");return false}
   var u=v==="np"?await BFB.create(m,p):await BFB.login(m,p);atOk();
-  if(CM&&CM.uid===u.uid)delete CM.out;else CM={uid:u.uid,mail:u.email,rev:v==="np"?0:-1,h:"",dirty:1};if(u.emailVerified)CM.ver=1;ACF=null;cmS();
+  if(CM&&CM.uid===u.uid)delete CM.out;else CM={uid:u.uid,p:FBC.projectId,mail:u.email,rev:v==="np"?0:-1,h:"",dirty:1};if(u.emailVerified)CM.ver=1;ACF=null;cmS();
   if(v==="np")BFB.verify().catch(function(){});
   var ok=await cloudSync();accBusy(false);
   if(ACF)return false;
