@@ -48,7 +48,7 @@ App de budget mensuel Berinserg, publiée sur GitHub Pages : https://berinserg.g
 | nouveautes.js | Numéro de version (`MB_V`) et notes de mise à jour (`MB_NEWS`) |
 | rappel.js | Rappel du soir |
 | assistant.js | Assistant de démarrage (3 questions) |
-| guide.js | Visite guidée et démos |
+| guide.js | Visite guidée (`tourSet` : 4 étapes au premier lancement, guide complet dans l’Aide) et démos |
 | sauvegarde.js | Copie et restauration des données, rappel de sauvegarde |
 | telechargements.js | Téléchargements de fichiers (.ics, export) |
 | cloud.js | Sauvegarde en ligne du compte Berinserg (Firebase), synchronisation dans Claude |
@@ -80,3 +80,4 @@ App de budget mensuel Berinserg, publiée sur GitHub Pages : https://berinserg.g
 - Protection des données : si `BAD` est rempli (sauvegarde illisible, copie mise de côté sous `budget-v1-secours`), rien ne doit écrire `budget-v1` ni le cloud. `SVF` signale un enregistrement échoué (bandeau sur l’Accueil).
 - Service worker : à chaque version, mettre le même numéro dans `CV` de `sw.js` ; tout nouveau fichier js doit aussi être ajouté à la liste `F` de `sw.js`.
 - Version : numéro X.Y.Z dans `nouveautes.js`, notification seulement pour les vraies mises à jour.
+- Tailles de texte : 11, 12, 13, 15, 17, 20, 24, 28, 36 et 52 px seulement (16 px pour les champs, sinon l'iPhone zoome ; 10 px pour les pastilles de nombre et les mini-cartes). Zones d'appui : 44 px minimum.
