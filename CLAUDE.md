@@ -58,6 +58,7 @@ App de budget mensuel Berinserg, publiée sur GitHub Pages : https://berinserg.g
 
 - Données en ligne : `users/{uid}/apps/monbudget` = `d` (le budget en texte), `ts`, `rev` (+1 à chaque écriture). Règles : `outils/firestore.rules`.
 - On n’écrit en ligne que si `rev` n’a pas bougé. Deux versions différentes : la personne choisit, l’autre va dans `budget-v1-avant-cloud`.
+- Création et connexion : plein écran (`accF`, `accV`, liste `AFS`), un écran remplace l’autre sans `render()` (`accSwapV`) ; choix de version et suppression restent des fenêtres (`accH`).
 - `budget-cloud` (localStorage) relie ce téléphone au compte. Jamais de mot de passe enregistré par l’app.
 - Un réglage propre au téléphone, ou qui change tout seul, doit être ignoré dans `cHash`.
 
