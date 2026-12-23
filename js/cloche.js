@@ -10,7 +10,8 @@ function nfList(){var L=[],n=new Date(),R=SET().read||{},ms=n.getHours()*60+n.ge
  if(nfSet("nfSal",true)&&realItems()){realItems().forEach(function(i){if(i.type==="income"&&ik(i)==="reg"&&(i.freq||"m")==="m"&&i.day>0&&n.getDate()>=i.day){var k="sal:"+i.id+":"+mk(n);L.push({k:k,t:"sal",id:i.id,r:R[k]===1,d:R[k]===2,title:n.getDate()===i.day?"Revenu attendu aujourd’hui : "+i.name:i.name+" attendu le "+i.day,text:"Vérifie que le montant de ce mois est exact. Il peut changer (heures, primes, retenues…).",amount:i.amount})}})}
  if(nfSet("nfSoir",true)&&!streak().today){var t=nfTime().split(":");if(ms>=+t[0]*60+ +t[1]){var k2="soir:"+nfDay();L.push({k:k2,t:"soir",r:R[k2]===1,d:R[k2]===2,title:"Rappel quotidien des dépenses",text:"Prends une minute pour noter ce que tu as dépensé aujourd’hui."})}}
  {var pk0=pkey(mk(n)),k5="bil:"+pk0;if(bilData(pk0))L.push({k:k5,t:"bil",r:R[k5]===1,d:R[k5]===2,title:"Ton bilan de "+mfull(pk0).split(" ")[0]+" est prêt",text:"Reste final, dépenses, objectifs : ton mois écoulé en un coup d’œil."})}
- var bd=bkDays();if(bd>=30){var k4="bk:"+Math.floor(bd/30);L.push({k:k4,t:"bk",r:R[k4]===1,d:R[k4]===2,title:"Pense à copier ta sauvegarde",text:(SET().bkAt?"Ta dernière copie date de plus de 30 jours.":"Tu n’as encore jamais copié ta sauvegarde.")+" Garde-la dans Notes : si les données de Safari sont effacées, tes chiffres ne sont pas perdus."})}
+ if(CM&&CM.out){var k6="acc:"+CM.uid;L.push({k:k6,t:"acc",r:R[k6]===1,d:R[k6]===2,title:"Reconnecte-toi à ton compte",text:"La sauvegarde en ligne est en pause. Ton budget reste sur ce téléphone."})}
+ var bd=bkDays();if(bd>=30&&!(CM&&!CM.out)){var k4="bk:"+Math.floor(bd/30);L.push({k:k4,t:"bk",r:R[k4]===1,d:R[k4]===2,title:"Pense à copier ta sauvegarde",text:(SET().bkAt?"Ta dernière copie date de plus de 30 jours.":"Tu n’as encore jamais copié ta sauvegarde.")+" Garde-la dans Notes : si les données de Safari sont effacées, tes chiffres ne sont pas perdus."})}
  if(vlt(SET().seenV,MB_NEWS[0].v)||vlt(MB_V,SET().seenV)){var nw=MB_NEWS[0],k3="news:"+nw.v;L.push({k:k3,t:"news",r:R[k3]===1,d:R[k3]===2,title:"Nouveau dans MonBudget "+nw.v,text:nw.s||(nw.t+" : "+nw.items.length+(nw.items.length>1?" changements.":" changement."))})}
  return L.filter(function(x){return !x.d}).sort(function(a,b){return (a.r?1:0)-(b.r?1:0)})}
 function nfUnread(){return nfList().filter(function(x){return !x.r}).length}
@@ -31,6 +32,7 @@ function nfH(){if(!nfOpen||tour>=0)return"";var L=nfList(),un=L.filter(function(
  else b=L.map(function(x){var a;
   if(x.t==="news")a='<div class="nfa"><button onclick="newsGo(\''+x.k+'\')">Découvrir</button></div>';
   else if(x.t==="bil")a='<div class="nfa"><button onclick="bilGo(\''+x.k+'\')">Voir mon bilan</button></div>';
+  else if(x.t==="acc")a='<div class="nfa"><button onclick="ACM=CM?CM.mail:\'\';accOpen(\'in\')">Me reconnecter</button></div>';
   else if(x.t==="bk")a='<div class="nfa"><button onclick="bkGo(\''+x.k+'\')">Sauvegarder</button></div>';
   else if(x.t==="sal")a=x.r?'<div class="mut" style="margin-top:6px">Montant confirmé.</div>':'<div class="nfa"><input id="nf-'+x.id+'" type="number" step="0.01" inputmode="decimal" value="'+x.amount+'"><button onclick="nfSal(\''+x.id+'\',\''+x.k+'\')">Confirmer</button></div>';
   else a=x.r?'':'<div class="nfa"><button onclick="nfAdd(\''+x.k+'\')">Ajouter une dépense</button></div>';

@@ -40,7 +40,8 @@ function lexH(){var L=[["Reste libre","Ce que tu peux encore dépenser ce mois-c
 function rgBody(k){return rgOld(k).replace(/^<button class="back".*?<\/button><h2 class="rgt">.*?<\/h2>/,"")}
 function rgSecH(k,t){return '<h3 class="rgh" id="rgs-'+k+'">'+t+'</h3>'}
 function reglages(){
+ if(rg==="c")return accPage();
  if(rg==="p")return rgPage("Mon profil",rgSecH("nom","Prénom")+rgBody("nom")+rgSecH("app","Apparence")+rgBody("app"));
  if(rg==="a")return rgPage("Mon app",rgSecH("fn","Fonctions")+rgBody("fn")+rgSecH("home","Cartes de l’Accueil")+rgBody("home")+rgSecH("alert","Alertes")+rgBody("alert")+rgSecH("notif","Notifications")+rgBody("notif")+rgSecH("mois","Nouveau mois")+rgBody("mois")+rgSecH("cat","Catégories")+rgBody("cat"));
  if(rg==="d")return rgPage("Mes données et aide",rgSecH("data","Données")+rgBody("data")+rgSecH("aide","Aide")+rgBody("aide"));
- return '<div class="card" style="padding-top:6px;padding-bottom:6px">'+mrow("p","Mon profil",SET().name?"Prénom : "+esc(SET().name)+" · thème":"Prénom, thème clair ou sombre")+mrow("a","Mon app","Fonctions, cartes, alertes, notifications, catégories")+mrow("d","Mes données et aide","Sauvegarde, export, guide de démarrage")+'</div>'+about()}
+ return '<div class="card" style="padding-top:6px;padding-bottom:6px">'+accRow()+mrow("p","Mon profil",SET().name?"Prénom : "+esc(SET().name)+" · thème":"Prénom, thème clair ou sombre")+mrow("a","Mon app","Fonctions, cartes, alertes, notifications, catégories")+mrow("d","Mes données et aide","Sauvegarde, export, guide de démarrage")+'</div>'+about()}

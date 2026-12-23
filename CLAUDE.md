@@ -45,11 +45,20 @@ App de budget mensuel Berinserg, publiée sur GitHub Pages : https://berinserg.g
 | guide.js | Visite guidée et démos |
 | sauvegarde.js | Copie et restauration des données, rappel de sauvegarde |
 | telechargements.js | Téléchargements de fichiers (.ics, export) |
-| cloud.js | Synchronisation cloud (seulement dans Claude) |
+| cloud.js | Sauvegarde en ligne du compte Berinserg (Firebase), synchronisation dans Claude |
+| compte.js | Compte Berinserg : invitation, création, connexion, choix entre deux versions, suppression |
+| firebase.js | Module Firebase fabriqué (ne pas modifier à la main, voir `outils/LISEZMOI.md`), chargé seulement si besoin |
 | reglages.js | Pages des Réglages, options, thème, export CSV |
 | migrations.js | Mises à niveau des données enregistrées, exécutées au chargement |
 | demarrage.js | Démarrage de l'app |
 | ouverture.js | Animation d'ouverture (logo B qui rejoint l'en-tête) |
+
+## Compte Berinserg
+
+- Données en ligne : `users/{uid}/apps/monbudget` = `d` (le budget en texte), `ts`, `rev` (+1 à chaque écriture). Règles : `outils/firestore.rules`.
+- On n’écrit en ligne que si `rev` n’a pas bougé. Deux versions différentes : la personne choisit, l’autre va dans `budget-v1-avant-cloud`.
+- `budget-cloud` (localStorage) relie ce téléphone au compte. Jamais de mot de passe enregistré par l’app.
+- Un réglage propre au téléphone, ou qui change tout seul, doit être ignoré dans `cHash`.
 
 ## Règles
 
