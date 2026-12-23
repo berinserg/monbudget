@@ -62,6 +62,8 @@ App de budget mensuel Berinserg, publiée sur GitHub Pages : https://berinserg.g
 - `budget-cloud` (localStorage) relie ce téléphone au compte. Jamais de mot de passe enregistré par l’app.
 - Un réglage propre au téléphone, ou qui change tout seul, doit être ignoré dans `cHash`.
 
+- `assets/curio.png` : icône de Curio montrée à la création du compte (identique à celle du dépôt curio).
+
 ## Règles
 
 - Scripts classiques partagés en global (pas de modules) : toute fonction est visible partout.
