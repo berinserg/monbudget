@@ -846,8 +846,8 @@ body .tour:not(.remc) .add button#tn{background:var(--btn)!important;box-shadow:
 .lgu button.x{color:var(--tx);min-height:44px}
 /* Calendrier des charges */
 .ct{text-align:center;margin:16px 0 12px}.ct .big{margin:0 0 2px;font-size:36px}
-.cals{position:relative;height:348px;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;z-index:1}
-.calp{position:absolute;left:0;right:0;top:0;height:100%;border-radius:22px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);padding:6px 8px 20px;display:flex;flex-direction:column}
+.cals{position:relative;height:352px;margin:20px 0 18px;isolation:isolate;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;z-index:1}
+.calp{position:absolute;left:0;right:0;top:0;height:100%;border-radius:22px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);padding:12px 8px 12px;display:flex;flex-direction:column}
 .ch{display:flex;align-items:center;height:44px;flex:none;padding-left:8px;font-size:17px}
 .ch>b{flex:1;font-weight:700}.ch span{color:var(--mut);font-weight:500}
 .ch button{width:44px;height:44px;padding:0;border:0;background:transparent;color:var(--tx);display:flex;align-items:center;justify-content:center}
@@ -867,21 +867,34 @@ body .tour:not(.remc) .add button#tn{background:var(--btn)!important;box-shadow:
 .cp{position:absolute;left:calc(50% + 6px);top:calc(50% - 25px);min-width:20px;height:16px;border-radius:9px;display:flex;align-items:center;justify-content:center;background:var(--tx);color:var(--card);font-size:9.500px;font-weight:700;letter-spacing:0}
 .cd.fly .cb,.cd.fly .cp{opacity:0}.cd.fly{z-index:3}
 .cd.ev.sel .cs{transform:scale(1.14)}.cd.ev.sel .cb{background:var(--pri);color:var(--onpri)}
-/* Coin relevé : invite à tirer la feuille */
-.cear{position:absolute;right:0;bottom:0;width:20px;height:20px;border-radius:9px 0 22px 0;background:linear-gradient(135deg,var(--card) 8%,var(--bar) 62%,var(--line));box-shadow:-2px -2px 5px rgba(20,18,51,.1)}
-.cgr{position:absolute;left:0;right:0;bottom:0;height:28px;touch-action:none;z-index:2}
+.ch button{border-radius:50%;transition:background .25s}.ch button:active:not(:disabled){background:var(--fill)}
+/* Anneaux et feuilles du dessous */
+.crg{position:absolute;left:26px;right:26px;top:-9px;height:20px;display:flex;justify-content:space-between;pointer-events:none;z-index:5}
+.crg i{width:5px;height:20px;border-radius:3px;background:linear-gradient(90deg,#77777f,#f7f7f9 38%,#b4b4bc 62%,#6c6c74);box-shadow:0 1px 1.500px rgba(20,18,51,.28)}
+.cals::before,.cals::after{content:"";position:absolute;height:40px;border-radius:0 0 22px 22px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);z-index:-1}
+.cals::before{left:5px;right:5px;bottom:-4px}.cals::after{left:11px;right:11px;bottom:-8px;z-index:-2;opacity:.75}
+/* Feuille qui tourne (--fs : ombre du verso, claire en mode nuit pour garder le volume) */
+:root{--fs:#141233;--fo:.15}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fs:#c9c6ee;--fo:.5}}
+:root[data-theme="dark"]{--fs:#c9c6ee;--fo:.5}
+.cgr{position:absolute;left:0;right:0;bottom:0;height:18px;touch-action:none;z-index:2}
 .calm{display:block;width:100%;min-height:46px;border:0;border-top:1px solid var(--line);background:transparent;color:var(--mut);font-size:14px;font-weight:600}
-.calf{position:absolute;inset:0;perspective:1500px;perspective-origin:50% 35%;transform-origin:50% 0;pointer-events:none;z-index:4;will-change:transform,opacity}
-.cb-s{position:absolute;left:0;right:0;transform-origin:50% 0;transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
-.cf,.ck{position:absolute;inset:-.700px 0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.cf u{position:absolute;inset:0}
-.cf .calp{margin-top:.700px}
-.ck{transform:rotateX(180deg);background-color:color-mix(in srgb,var(--card) 93%,#a9a6c8)}
-.ck.z{border-radius:22px 22px 0 0}.ck.a{border-radius:0 0 22px 22px}
-.cb-s:first-child>.cf{border-radius:22px 22px 0 0}
+.calf{position:absolute;inset:0;perspective:2000px;perspective-origin:50% 20%;pointer-events:none;z-index:4}
+.calf.ov{z-index:6}
+.calf.bh{z-index:2;clip-path:inset(-400px -60px calc(100% - 1px) -60px)}
+.calr{position:absolute;inset:0;transform-origin:50% 0;transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
+.cb-s{position:absolute;left:0;right:0;transform-origin:50% 0;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;will-change:transform}
+.cf,.ck{position:absolute;inset:-1px -30px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.cf .calp,.ckp{position:absolute;right:auto;overflow:hidden}
+.ck{transform:rotateX(180deg)}
+.ckp{border-radius:22px;background:color-mix(in srgb,var(--card) 95%,#a9a6c8);box-shadow:inset 0 0 0 1px var(--line)}
+.calf u{position:absolute;left:-40px;right:-40px}
+.calf u i{position:absolute;inset:0;opacity:0;background:linear-gradient(#141233,transparent);will-change:opacity}
+.calf u i+i{background:linear-gradient(transparent,#141233)}
+.calf .ck u i{background:linear-gradient(var(--fs),transparent)}
+.calf .ck u i+i{background:linear-gradient(transparent,var(--fs))}
 .calsh{position:absolute;inset:0;border-radius:22px;overflow:hidden;pointer-events:none;opacity:0;z-index:2}
-.calsh i{position:absolute;inset:0 0 -26px;background:linear-gradient(transparent 50%,rgba(20,18,51,.2) 93%,transparent)}
-.cals:has(.calsh){clip-path:inset(-400px -60px 0 -60px)}
+.calsh i{position:absolute;inset:0 -20px -34px;background:linear-gradient(transparent 45%,rgba(10,9,30,var(--fo)) 90%,transparent)}
 .cl-t{display:flex;align-items:center;justify-content:space-between;min-height:44px;margin-top:10px;font-size:16px}
 .cl-x{border:0;background:transparent;color:var(--mut);font-size:14px;font-weight:600;min-height:44px;padding:0 0 0 16px}
 .cl-s{display:flex;justify-content:space-between;padding:12px 28px 4px 0;border-top:1px solid var(--line);font-size:15px}
