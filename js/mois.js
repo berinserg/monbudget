@@ -15,7 +15,7 @@ function go(k,nr){
  var now=mk(new Date());
  if(k>limK())return;
  snap();
- if(k>now){var f=ensure(k);S.cur=k;S.items=f.items;S.shop=f.shop;S.buys=f.buys;S.start=f.start;S.caps=f.caps||{};anim=true;save();if(!nr)render();return}
+ if(k>now){var f=ensure(k);S.cur=k;S.items=f.items;S.shop=f.shop;S.buys=f.buys;S.start=f.start;S.caps=f.caps||{};anim=true;QT=true;save();QT=false;if(!nr)render();return}
  var m0=S.m[k];if(m0&&m0.proj){if(m0.sig===sigOf(m0)&&m0.start===m0.gs){delete S.m[k]}else{if(m0.start===m0.gs&&carryOn()){var ppk=pkey(k),ps=S.m[ppk];if(ps)m0.start=endBal(ps,ppk)}delete m0.proj;delete m0.sig;delete m0.gs}}
  var m=S.m[k];
  if(!m){var prev=null;Object.keys(S.m).sort().forEach(function(x){if(x<k)prev=x});
@@ -23,5 +23,5 @@ function go(k,nr){
   else{var src=S.m[prev],d=mdiff(prev,k),items=[];
    src.items.forEach(function(i){var c=JSON.parse(JSON.stringify(i));c.id=uid();if(c.type==="income"){var kk=ik(c);if(kk==="pon"||(kk==="remb"&&c.st==="r"))return;if(kk==="remb"){items.push(c);return}}if(c.type==="income"||c.type==="var")c.amount=0;if(c.type==="klarna"&&!kStep(c,d))return;items.push(c)});
    m=S.m[k]={items:items,shop:src.shop||0,buys:[],start:(S.set&&S.set.carry===false)?0:endBal(src,prev),caps:Object.assign({},src.caps)}}}
- S.cur=k;S.items=m.items;S.shop=m.shop;S.buys=m.buys;S.start=m.start;S.caps=m.caps||{};anim=true;save();if(!nr)render()}
+ S.cur=k;S.items=m.items;S.shop=m.shop;S.buys=m.buys;S.start=m.start;S.caps=m.caps||{};anim=true;QT=true;save();QT=false;if(!nr)render()}
 function dedupePh(){var seen={},nz={},ch=false;S.items.forEach(function(i){if(i.amount>0)nz[i.type+"|"+i.name]=1});var out=S.items.filter(function(i){if(i.amount>0||i.day>0||(i.freq&&i.freq!=="m")||(i.kind&&i.kind!=="reg"))return true;var k=i.type+"|"+i.name;if(nz[k]||seen[k]){ch=true;return false}seen[k]=1;return true});if(ch){S.items=out;save()}return ch}

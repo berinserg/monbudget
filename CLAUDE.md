@@ -29,6 +29,7 @@ App de budget mensuel Berinserg, publiée sur GitHub Pages : https://berinserg.g
 | conseil.js | Conseil budgétaire, plafonds par catégorie |
 | objectifs.js | Projets d'épargne, plan, versements, paliers fêtés |
 | bilan.js | Onglet Bilan, bilan du mois écoulé, habitudes, tuiles |
+| prevision.js | Carte « Tes prochains mois » (Bilan), estimation des dépenses du quotidien (`dqGet`, réglage `set.dq`) retirée des montants futurs à l’affichage (`dqAdj`), jamais des données |
 | categories.js | Listes de catégories, catégories perso |
 | saisie.js | Ajout rapide, formulaires d'ajout, dépenses récentes |
 | edition.js | Modifier ou supprimer une dépense |

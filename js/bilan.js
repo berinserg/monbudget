@@ -11,22 +11,9 @@ function habitsCard(){var cu=catSp({items:S.items,buys:S.buys}),pm=S.m&&S.m[pkey
  if(top&&tot>0)o.push('Ton plus gros poste : <b>'+esc(top)+'</b> ('+Math.round(cu[top]/tot*100)+' % de tes dépenses)');
  var ab=0,na=0;S.items.forEach(function(i){if((i.type==="sub"||(i.type==="fixed"&&i.cat==="Abonnements"))&&i.amount>0){ab+=est(i);na++}});if(na)o.push(na>1?'Tes '+na+' abonnements coûtent <b>'+eur(ab*12)+'</b> par an':'Ton abonnement coûte <b>'+eur(ab*12)+'</b> par an');
  if(!o.length)return"";return '<div class="card"><h2>Tes habitudes</h2>'+o.map(function(x){return '<div class="hab">'+x+'</div>'}).join("")+'</div>'}
-function goPrev(k){go(k,1);tab(0)}
-function prevCard(){snap();var now=mk(new Date());if(S.cur!==now)return"";var a=now.split("-"),L=[],i,k,m,r;
- for(i=0;i<12;i++){k=mk(new Date(+a[0],+a[1]-1+i,1));m=i===0?S.m[k]:ensure(k);if(!m)continue;r=mleft(m,k);L.push({k:k,left:r.left,end:endBal(m,k),i:i})}
- var h='<div class="card"><h2>Prévisions</h2><div class="mut" style="margin:4px 0 6px">Tes 12 prochains mois par trimestre, d’après tes revenus et tes charges fixes. Touche un trimestre pour voir ses mois.</div>';
- if(!S.items.some(function(x){return x.amount>0})){return h+'<div class="mut">Ajoute tes revenus et tes charges dans Budget : les trimestres apparaîtront ici.</div><button class="ebtn" onclick="goB(\'income\')">Ajouter mes revenus</button></div>'}
- var q,j,G,tl,lab,cap=function(x){return x.charAt(0).toUpperCase()+x.slice(1)};
- for(q=0;q<L.length;q+=3){G=L.slice(q,q+3);if(!G.length)continue;tl=0;G.forEach(function(x){tl+=x.left});tl=Math.round(tl*100)/100;
-  lab=G.length>1?cap(mlabel(G[0].k))+' – '+cap(mlabel(G[G.length-1].k)):cap(mlabel(G[0].k));
-  var id='q'+(q/3),op=FO[id]===undefined?q===0:FO[id];
-  h+='<details class="qd"'+(op?' open':'')+' ontoggle="FO[\''+id+'\']=this.open"><summary><span class="n"><b>'+(q===0?'Ces 3 mois':'Trimestre '+(q/3+1))+'</b><br><span class="mut">'+lab+' · solde estimé : '+eur(G[G.length-1].end)+'</span></span><span style="text-align:right"><b class="'+(tl<0?'bad':q===0?'ok':'')+'">'+eur(tl)+'</b><br><span class="mut" style="font-size:12px;white-space:nowrap">reste libre</span></span><span class="vm"></span></summary>';
-  G.forEach(function(x){h+='<button class="mrow" onclick="goPrev(\''+x.k+'\')"><span class="n"><b'+(x.i===0?'':' style="text-transform:capitalize"')+'>'+(x.i===0?'Ce mois-ci':esc(mfull(x.k)))+'</b><br><span class="mut">Solde estimé : '+eur(x.end)+'</span></span><span style="text-align:right"><b class="'+(x.left<0?'bad':'')+'">'+eur(x.left)+'</b></span>'+CHV+'</button>'});
-  h+='</details>'}
- return h+'</div>'}
 function bilan(t){
  var ks=Object.keys(S.m).sort().filter(function(k){return k<=mk(new Date())}),yr=S.cur.slice(0,4),rs=ks.map(function(k){var r=mleft(S.m[k]);r.k=k;return r}),ys=rs.filter(function(r){return r.k.slice(0,4)===yr&&r.inc>0});
- var h=tilesH(t)+sect("Prévisions et détails")+prevCard()+moisCard(t)+habitsCard()+'<div class="card"><h2>Bilan '+yr+'</h2>';
+ var h=tilesH(t)+sect("Prévision et détails")+prevCard()+moisCard(t)+habitsCard()+'<div class="card"><h2>Bilan '+yr+'</h2>';
  if(ys.length){var tl=0,tp=0,te=0,tr=0,best=ys[0];ys.forEach(function(r){tl+=r.left;tp+=r.pr;te+=r.earn;tr+=r.remb;if(r.left>best.left)best=r});
   h+='<div class="row"><span class="n">Revenus moyens par mois</span><b>'+eur(te/ys.length)+'</b></div><div class="row"><span class="n">Remboursements reçus</span><b>'+eur(tr)+'</b></div><div class="row"><span class="n">Mis de côté (objectifs)</span><b>'+eur(tp)+'</b></div><div class="row"><span class="n">Reste libre cumulé</span><b>'+eur(tl)+'</b></div><div class="row"><span class="n">Moyenne par mois</span><b>'+eur(tl/ys.length)+'</b></div><div class="row"><span class="n">Meilleur mois</span><b>'+esc(mlabel(best.k))+' · '+eur(best.left)+'</b></div>'}else h+='<div class="mut">Les chiffres apparaîtront dès que tu auras saisi des revenus.</div>';
  h+='</div>'+rembTrack();
