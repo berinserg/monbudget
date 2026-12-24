@@ -5,7 +5,8 @@ App de budget mensuel Berinserg, publiée sur GitHub Pages : https://berinserg.g
 ## Fichiers
 
 - `index.html` : structure de la page (écran d'ouverture, en-tête, onglets) et ordre de chargement des scripts.
-- `style.css` : tout le style.
+- `style.css` : le style propre à l'app.
+- `commun.css` : ce que toutes les apps Berinserg partagent (surfaces, ombres, barre d'onglets, grands boutons, cloche, Nouveautés). Exactement le même fichier dans Curio et MonBudget : le recopier dans l'autre dépôt à chaque changement et publier les deux ensemble.
 - `assets/apple-touch-icon.png` : icône de l'app (identique au logo dans l'app).
 - `manifest.webmanifest` + `assets/icon-192.png`, `assets/icon-512.png` : installation sur l'écran d'accueil.
 - `assets/lancement/` : écrans de lancement iPhone, unis #141233 (évitent l'écran blanc avant l'ouverture).
