@@ -1,5 +1,5 @@
-/* MonBudget — Envoi des notifications. À ajouter au projet Google Apps Script des e-mails Berinserg, dans un fichier « MonBudget », suivi du contenu de js/heures.js.
-   Déclencheur : mbRappels, toutes les minutes. Ne lit que « rappels » (heures, jours, adresses des appareils), jamais un budget. */
+/* MonBudget — Envoi des notifications. À ajouter au projet Google Apps Script des e-mails Berinserg, dans un fichier « Rap », suivi du contenu de js/heures.js.
+   Déclencheur : mbRappels, toutes les 5 minutes (Google limite le temps total par jour, partagé avec Cap). Ne lit que « rappels » (heures, jours, adresses des appareils), jamais un budget. */
 var MB_BASE = "https://firestore.googleapis.com/v1/projects/berinserg/databases/(default)/documents";
 function mbLoc(ms, tz) { return Utilities.formatDate(new Date(ms), tz || "Europe/Paris", "yyyy-MM-dd HH:mm"); }
 function mbReq(url, methode, corps) {

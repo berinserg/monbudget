@@ -33,7 +33,7 @@ async function ntActive(){if(window.claude){toast("Possible dans la vraie app");
 function ntB(b){var e=document.getElementById("nt-b");if(e){e.disabled=b;e.textContent=b?"Activation…":"Activer"}}
 async function ntOff(){if(!NT.on)return;NT.on=0;NT.s="";ntS();try{await ntPousse(ntDev(""))}catch(e){}try{await BFB.noToken()}catch(e){}}
 function ntBasc(){if(ntOn()){ntOff();render();toast("Notifications coupées")}else ntActive()}
-async function ntEssai(){try{await ntPousse({p:Date.now(),essai:Date.now()});toast("Arrive d’ici 2 minutes")}catch(e){toast("Essai impossible, réessaie")}}
+async function ntEssai(){try{await ntPousse({p:Date.now(),essai:Date.now()});toast("Arrive d’ici 5 minutes")}catch(e){toast("Essai impossible, réessaie")}}
 /* L'adresse d'un appareil peut changer : renouvelée une fois par semaine */
 async function ntVeille(){if(!ntOn())return;try{if(Date.now()-(NT.at||0)>7*864e5){await fbReady();var k=await BFB.token(await navigator.serviceWorker.ready);await ntPousse(ntDev(k));NT.at=Date.now();ntS()}else ntMaj()}catch(e){}}
 function ntOuvre(g){if(g==="soir"&&tour<0&&!ACV)goDep()}
