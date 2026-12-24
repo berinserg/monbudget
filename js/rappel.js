@@ -18,7 +18,12 @@ function ntEtat(){var x={soir:nfSet("nfSoir",true)?nfTime():"",sal:[],tz:"Europe
  if(nfSet("nfSal",true))(realItems()||[]).forEach(function(i){var j=+i.day;if(i.type==="income"&&ik(i)==="reg"&&(i.freq||"m")==="m"&&j>=1&&j<=31&&x.sal.indexOf(j)<0)x.sal.push(j)});
  x.sal.sort(function(a,b){return a-b});if(streak().today)x.fait=nfDay();return x}
 /* Appelé à chaque enregistrement : n'envoie que si un rappel change */
-function ntMaj(){if(!ntOn()||seeding)return;var s=JSON.stringify(ntEtat());if(s===NT.s)return;clearTimeout(NTT);NTT=setTimeout(function(){ntPousse().catch(function(){})},1500)}
+function ntMaj(){if(!ntOn()||seeding)return;if(streak().today)ntRange();var s=JSON.stringify(ntEtat());if(s===NT.s)return;clearTimeout(NTT);NTT=setTimeout(ntVite,800)}
+function ntVite(){if(!NTT)return;clearTimeout(NTT);NTT=null;ntPousse().catch(function(){})}
+/* Journée notée : le rappel encore affiché sur le téléphone n'a plus lieu d'être */
+function ntRange(){try{navigator.serviceWorker.ready.then(function(r){return r.getNotifications({tag:"mb-soir"})}).then(function(l){l.forEach(function(n){n.close()})}).catch(function(){})}catch(e){}}
+/* App fermée juste après une dépense : on envoie tout de suite */
+document.addEventListener("visibilitychange",function(){if(document.hidden)ntVite();else ntMaj()});
 async function ntPousse(plus){var x=ntEtat(),s=JSON.stringify(x);x.p=ntSuite(x,Date.now(),ntLoc);Object.assign(x,plus||{});x.ts=Date.now();await fbReady();var u=BFB.user();if(!u||!CM||u.uid!==CM.uid)throw{code:"auth/no-user"};await BFB.rap(CM.uid,x);NT.s=s;ntS()}
 function ntDev(k){var d={};d[NT.id]={k:k,n:ntNom(),ts:Date.now()};return{dev:d}}
 async function ntActive(){if(window.claude){toast("Possible dans la vraie app");return}
