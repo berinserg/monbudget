@@ -16,9 +16,13 @@ function ntLoc(ms,tz){return new Date(ms).toLocaleString("sv",{timeZone:tz,year:
 function ntEtat(){var x={soir:nfSet("nfSoir",true)?nfTime():"",sal:[],tz:"Europe/Paris"},f="";
  try{x.tz=Intl.DateTimeFormat().resolvedOptions().timeZone||x.tz}catch(e){}
  if(nfSet("nfSal",true))(realItems()||[]).forEach(function(i){var j=+i.day;if(i.type==="income"&&ik(i)==="reg"&&(i.freq||"m")==="m"&&j>=1&&j<=31&&x.sal.indexOf(j)<0)x.sal.push(j)});
- x.sal.sort(function(a,b){return a-b});if(streak().today)x.fait=nfDay();return x}
+ x.sal.sort(function(a,b){return a-b});if(ntTous())x.fait="";else if(streak().today)x.fait=nfDay();return x}
+/* « Chaque soir » : le rappel part même si la journée est notée. Son texte change alors sur le téléphone (sw.js), rien de plus en ligne */
+function ntTous(){return nfSet("nfTous",false)}
+function tgTous(){SET().nfTous=!ntTous();save();render()}
+function ntNote(d){try{caches.open("budget-notifs").then(function(c){return c.put("jour-note",new Response(d))}).catch(function(){})}catch(e){}}
 /* Appelé à chaque enregistrement : n'envoie que si un rappel change */
-function ntMaj(){if(!ntOn()||seeding)return;if(streak().today)ntRange();var s=JSON.stringify(ntEtat());if(s===NT.s)return;clearTimeout(NTT);NTT=setTimeout(ntVite,800)}
+function ntMaj(){if(!ntOn()||seeding)return;var td=streak().today;ntNote(td?nfDay():"");if(td)ntRange();var s=JSON.stringify(ntEtat());if(s===NT.s)return;clearTimeout(NTT);NTT=setTimeout(ntVite,800)}
 function ntVite(){if(!NTT)return;clearTimeout(NTT);NTT=null;ntPousse().catch(function(){})}
 /* Journée notée : le rappel encore affiché sur le téléphone n'a plus lieu d'être */
 function ntRange(){try{navigator.serviceWorker.ready.then(function(r){return r.getNotifications({tag:"mb-soir"})}).then(function(l){l.forEach(function(n){n.close()})}).catch(function(){})}catch(e){}}
