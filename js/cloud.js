@@ -1,7 +1,7 @@
 /* MonBudget — Cloud : sauvegarde en ligne (compte Berinserg, Firebase) et synchronisation dans Claude */
 var CREF=null,pend=null,CS="local";
 /* Configuration publique du projet Firebase (pas un secret : les règles outils/firestore.rules protègent les données) */
-var FBC={apiKey:"AIzaSyBW2LYDOegnoJIB4UXPGN45P0_keVZg1rk",authDomain:"berinserg.firebaseapp.com",projectId:"berinserg",appId:"1:897793678944:web:b6b5d9a8a3d74d0761ed05"};
+var FBC={apiKey:"AIzaSyBW2LYDOegnoJIB4UXPGN45P0_keVZg1rk",authDomain:"berinserg.firebaseapp.com",projectId:"berinserg",messagingSenderId:"897793678944",appId:"1:897793678944:web:b6b5d9a8a3d74d0761ed05"};
 /* CM : lien entre ce téléphone et le compte. uid, mail, rev (version en ligne connue), h (empreinte du dernier état envoyé), dirty (changements à envoyer), at (dernière synchro), ver (e-mail confirmé), out (à reconnecter) */
 var CMK="budget-cloud",BKK="budget-v1-avant-cloud",CM=null;
 try{var _c=JSON.parse(localStorage.getItem(CMK)||"null");if(_c&&_c.uid)CM=_c}catch(e){}

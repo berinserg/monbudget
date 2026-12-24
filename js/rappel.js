@@ -12,7 +12,7 @@ function ntOn(){return !!(NT.on&&ntCpt()&&window.Notification&&Notification.perm
 /* Fenêtre au premier lancement de cette version, une seule fois par appareil */
 function ntVoir(){return !NT.vu&&!window.claude}
 function ntVu(){NT.vu=1;ntS();SET().rem=SET().rem||2}
-function ntLoc(ms,tz){return new Date(ms).toLocaleString("sv",{timeZone:tz,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false})}
+function ntLoc(ms,tz){return new Date(ms).toLocaleString("sv",{timeZone:tz,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).replace(", "," ")}
 function ntEtat(){var x={soir:nfSet("nfSoir",true)?nfTime():"",sal:[],tz:"Europe/Paris"},f="";
  try{x.tz=Intl.DateTimeFormat().resolvedOptions().timeZone||x.tz}catch(e){}
  if(nfSet("nfSal",true))(realItems()||[]).forEach(function(i){var j=+i.day;if(i.type==="income"&&ik(i)==="reg"&&(i.freq||"m")==="m"&&j>=1&&j<=31&&x.sal.indexOf(j)<0)x.sal.push(j)});
@@ -29,7 +29,7 @@ async function ntActive(){if(window.claude){toast("Possible dans la vraie app");
  ntB(true);
  try{await fbReady();var k=await BFB.token(await navigator.serviceWorker.ready);if(!NT.id)NT.id="a"+uid()+uid();await ntPousse(ntDev(k));NT.on=1;NT.at=Date.now();ntVu();save();
   if(SET().rem===1){remSt="cal";remAsk=true}else{remAsk=false;wzMaybe()}render();toast("Notifications activées")}
- catch(e){ntB(false);toast("Activation impossible, réessaie")}}
+ catch(e){ntB(false);var f=document.querySelector(".ntf");if(f)f.textContent="Code : "+String(e&&(e.code||e.name)||"inconnu");toast("Activation impossible, réessaie")}}
 function ntB(b){var e=document.getElementById("nt-b");if(e){e.disabled=b;e.textContent=b?"Activation…":"Activer"}}
 async function ntOff(){if(!NT.on)return;NT.on=0;NT.s="";ntS();try{await ntPousse(ntDev(""))}catch(e){}try{await BFB.noToken()}catch(e){}}
 function ntBasc(){if(ntOn()){ntOff();render();toast("Notifications coupées")}else ntActive()}
