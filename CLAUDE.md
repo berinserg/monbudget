@@ -77,6 +77,7 @@ App de budget mensuel Berinserg, publiée sur GitHub Pages : https://berinserg.g
 - En ligne : `rappels/{uid}` = `dev` (adresses des appareils), `soir`, `sal` (jours du mois), `fait` (dernier jour noté), `tz`, `p` (prochain envoi, en ms). Jamais un montant, un nom ou une charge.
 - `outils/rappels/envoi.gs` + `js/heures.js` : à coller dans le fichier « Rap » du projet Apps Script des e-mails, déclencheur `mbRappels` toutes les 5 minutes. Il ne lit que les rappels arrivés à l’heure (`p`), jamais `users/`. Changer `heures.js` = recoller aussi dans Google.
 - « Me rappeler chaque soir » (`set.nfTous`) : l’app envoie `fait` vide, donc le rappel part toujours ; `sw.js` adapte le texte si la journée est notée (cache `budget-notifs`).
+- Textes affichés : `NT` dans `sw.js`, qui remplace ceux d’envoi.gs (rien à recoller dans Google pour les changer). 30 signes au plus par ligne.
 - Sur iPhone, seulement depuis l’icône de l’écran d’accueil. `budget-notifs` (localStorage) est propre au téléphone.
 - Toute suppression de compte, dans n’importe quelle app, doit aussi effacer `rappels/{uid}`.
 - Avant des notifications dans Curio : lui créer sa propre app Web dans Firebase (`appId`), sinon deux apps ouvertes dans le même navigateur s’échangent leur adresse.

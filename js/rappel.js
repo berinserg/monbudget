@@ -53,7 +53,7 @@ function remLater(){ntVu();remAsk=false;remSt="";wzMaybe();save();render()}
 function remFin(){SET().rem=2;remAsk=false;remSt="";save();render()}
 function remCal(){remSt="cal";remAsk=true;render()}
 var BELL='<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0112 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 003.4 0"/></svg>';
-function remN(){return '<div class="ntx" aria-hidden="true"><img src="assets/monbudget.png" alt="" width="40" height="40"><div><b>Tes dépenses du jour ?</b><span>Note-le en une minute.</span></div><time>'+nfTime()+'</time></div>'}
+function remN(){return '<div class="ntx" aria-hidden="true"><img src="assets/monbudget.png" alt="" width="40" height="40"><div><b>Tes dépenses du jour ?</b><span>Note-les en une minute.</span></div><time>'+nfTime()+'</time></div>'}
 function remE(L){return '<ol class="nte">'+L.map(function(x){return '<li>'+x+'</li>'}).join("")+'</ol>'}
 function remB(a,b){return '<div class="add">'+(a?'<button style="flex:1;background:var(--fill);color:var(--tx)" onclick="'+a[1]+'">'+a[0]+'</button>':'')+'<button id="nt-b" style="flex:1.4" onclick="'+b[1]+'">'+b[0]+'</button></div>'}
 function remH(){if(!remAsk||tour>=0)return"";var h,old=SET().rem===1;
