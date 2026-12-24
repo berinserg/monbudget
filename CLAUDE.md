@@ -11,7 +11,6 @@ App de budget mensuel Berinserg, publiée sur GitHub Pages : https://berinserg.g
 - `manifest.webmanifest` + `assets/icon-192.png`, `assets/icon-512.png` : installation sur l'écran d'accueil.
 - `assets/lancement/` : écrans de lancement iPhone, unis #141233 (évitent l'écran blanc avant l'ouverture).
 - `sw.js` : hors ligne (réseau d'abord, copie locale si pas de réseau).
-- `rappel-monbudget.ics` : rappel calendrier téléchargeable.
 
 ## Code (`js/`), un fichier par fonctionnalité
 
@@ -48,11 +47,12 @@ App de budget mensuel Berinserg, publiée sur GitHub Pages : https://berinserg.g
 | rendu.js | Dessin de l'écran (`render`), onglets, icônes, carte « À propos » |
 | cloche.js | Centre de notifications (cloche) |
 | nouveautes.js | Numéro de version (`MB_V`) et notes de mise à jour (`MB_NEWS`) |
-| rappel.js | Rappel du soir |
+| heures.js | Heures des notifications (`ntSuite`, `ntCren`), partagé avec le script d’envoi |
+| rappel.js | Notifications même app fermée : inscription de l’appareil (`ntActive`), envoi des changements (`ntMaj`), fenêtre au premier lancement (`remH`) |
 | assistant.js | Assistant de démarrage (3 questions) |
 | guide.js | Visite guidée (`tourSet` : 4 étapes au premier lancement, guide complet dans l’Aide) et démos |
 | sauvegarde.js | Copie et restauration des données, rappel de sauvegarde |
-| telechargements.js | Téléchargements de fichiers (.ics, export) |
+| telechargements.js | Téléchargements de fichiers (export) |
 | cloud.js | Sauvegarde en ligne du compte Berinserg (Firebase), synchronisation dans Claude |
 | compte.js | Compte Berinserg : invitation, création, connexion, choix entre deux versions, suppression |
 | firebase.js | Module Firebase fabriqué (ne pas modifier à la main, voir `outils/LISEZMOI.md`), chargé seulement si besoin |
@@ -71,6 +71,14 @@ App de budget mensuel Berinserg, publiée sur GitHub Pages : https://berinserg.g
 
 - E-mails (confirmation, mot de passe oublié) : `accMail` dans `compte.js` appelle le script Google Apps Script (`MAILS`, source dans `outils/mails/`), et repasse par les e-mails Firebase si le script échoue. Le lien de confirmation ouvre https://berinserg.github.io/confirme/, celui du mot de passe https://berinserg.github.io/motdepasse/ (dépôt berinserg.github.io).
 - `assets/curio.png`, `assets/monbudget.png` : icônes montrées à la création du compte (réduites des `icon-512.png` de chaque dépôt).
+
+## Notifications
+
+- En ligne : `rappels/{uid}` = `dev` (adresses des appareils), `soir`, `sal` (jours du mois), `fait` (dernier jour noté), `tz`, `p` (prochain envoi, en ms). Jamais un montant, un nom ou une charge.
+- `outils/rappels/envoi.gs` + `js/heures.js` : à coller dans le fichier « MonBudget » du projet Apps Script des e-mails, déclencheur `mbRappels` chaque minute. Il ne lit que les rappels arrivés à l’heure (`p`), jamais `users/`. Changer `heures.js` = recoller aussi dans Google.
+- Sur iPhone, seulement depuis l’icône de l’écran d’accueil. `budget-notifs` (localStorage) est propre au téléphone.
+- Toute suppression de compte, dans n’importe quelle app, doit aussi effacer `rappels/{uid}`.
+- Avant des notifications dans Curio : lui créer sa propre app Web dans Firebase (`appId`), sinon deux apps ouvertes dans le même navigateur s’échangent leur adresse.
 
 ## Règles
 

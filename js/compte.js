@@ -12,7 +12,7 @@ function accSwapV(f,back){var o=f.querySelector(".acfi"),n=document.createElemen
 function accFoc(){var m=document.getElementById("ac-m"),p=document.getElementById("ac-p"),e=ACV==="np"?p:ACV==="in"&&m&&m.value?p:m;if(e&&ACV in AFS)e.focus({preventScroll:true})}
 function accGo(v){var e=document.getElementById("ac-m");if(e)ACM=e.value.trim();accOpen(v)}
 function accBack(){if(ACB||!ACH.length)return;var e=document.getElementById("ac-m");if(e)ACM=e.value.trim();accOpen(ACH.pop(),true)}
-function accClose(){ACV=null;ACH=[];render()}
+function accClose(){ACV=null;ACH=[];if(NTP){NTP=0;if(ntCpt()){remSt="";remAsk=true}}render()}
 /* Balayage vers la droite : l'écran suit le doigt puis revient au précédent */
 (function(){var g=null;
 document.addEventListener("touchstart",function(e){var f=accFs();g=null;if(!f||!ACH.length||ACB||e.touches.length>1||!f.contains(e.target))return;var t=e.touches[0];g={x:t.clientX,y:t.clientY,t:Date.now(),d:0,l:0,n:f.querySelector(".acfi")}},{passive:true});
@@ -53,7 +53,7 @@ async function accSend(ev){ev.preventDefault();if(ACB)return false;var v=ACV,m=(
   var ok=await cloudSync();accBusy(false);
   if(ACF)return false;
   if(v==="np"){accOpen("ok");return false}
-  if(tour>=0||nameAsk||remAsk||wz>=0){if(ok){tour=-1;nameAsk=remAsk=false;wz=-1;S.noTour=true;SET().rem=SET().rem||1;save()}}
+  if(tour>=0||nameAsk||remAsk||wz>=0){if(ok){tour=-1;nameAsk=remAsk=false;wz=-1;S.noTour=true;SET().rem=SET().rem||2;save()}}
   accClose();toast(ok?"Ton budget est à jour":"Connecté, copie en attente")}
  catch(e){accBusy(false);if(v==="in"&&/invalid-credential|wrong-password|user-not-found/.test(String(e&&e.code)))atFail();accMsg(accErr(e))}
  return false}
@@ -71,7 +71,7 @@ function accKeep(w){var f=ACF;if(!f||!CM)return;var o=w==="tel"?f.c:S;if(!cKeep(
  accClose();toast("C’est fait");cloudSync()}
 function bkOld(){try{var o=JSON.parse(localStorage.getItem(BKK)||"null");return o&&Array.isArray(o.items)?o:null}catch(e){return null}}
 function accSwap(){var o=bkOld();if(!o)return;if(!cKeep(S)){toast("Stockage plein, rien n’a changé");return}var r=CM?CM.rev:0;cAdopt(o,r);if(CM){CM.dirty=1;CM.h="";cmS();cloudSync()}toast("Versions échangées")}
-async function accOut(){if(ACB)return;ACB=true;toast("Déconnexion…");try{if(CM&&CM.dirty&&!ACF&&!CM.out)await cloudSync()}catch(e){}try{await fbReady();await BFB.logout()}catch(e){}ACB=false;CM=null;ACF=null;cmS();cst("local");try{localStorage.setItem(LATK,String(Date.now()))}catch(e){}render();toast("Déconnecté")}
+async function accOut(){if(ACB)return;ACB=true;toast("Déconnexion…");await ntOff();try{if(CM&&CM.dirty&&!ACF&&!CM.out)await cloudSync()}catch(e){}try{await fbReady();await BFB.logout()}catch(e){}ACB=false;CM=null;ACF=null;cmS();cst("local");try{localStorage.setItem(LATK,String(Date.now()))}catch(e){}render();toast("Déconnecté")}
 async function accVer(){try{await fbReady();var u=BFB.user();if(u){await BFB.reload();if(u.emailVerified){CM.ver=1;cmS();render();toast("E-mail confirmé");return}await accMail("verify");toast("E-mail envoyé")}else toast("Reconnecte-toi d’abord")}catch(e){toast(/too-many/.test(String(e&&e.code))?"Attends un peu avant de renvoyer":"Envoi impossible")}}
 /* Suppression : mot de passe, puis doigt maintenu 1,2 s ; relâcher annule */
 var HT=0;
@@ -80,7 +80,7 @@ function holdOff(b){clearTimeout(HT);b.classList.remove("hold")}
 async function accDel(){if(ACB)return;var p=(document.getElementById("ac-p")||{}).value||"",w=!!(document.getElementById("ac-w")||{}).checked;accMsg("");if(!p){accMsg("Entre ton mot de passe.");return}
  var a=atGet();if(a.u>Date.now()){accMsg("Trop d’essais. Réessaie dans "+Math.ceil((a.u-Date.now())/1000)+" secondes.");return}
  accBusy(true,"Suppression…");clearTimeout(pend);
- try{if(SYN)await SYN;await fbReady();if(!BFB.user()){accBusy(false);accMsg("Reconnecte-toi d’abord, puis recommence.");return}await BFB.erase(p);atOk()}
+ try{if(SYN)await SYN;await fbReady();if(!BFB.user()){accBusy(false);accMsg("Reconnecte-toi d’abord, puis recommence.");return}await BFB.erase(p);atOk();if(NT.on){NT.on=0;NT.s="";ntS();BFB.noToken().catch(function(){})}}
  catch(e){accBusy(false);if(/invalid-credential|wrong-password/.test(String(e&&e.code)))atFail();accMsg(accErr(e));return}
  ACB=false;CM=null;ACF=null;cmS();cst("local");
  if(w){try{Object.keys(localStorage).forEach(function(k){if(k.indexOf("budget-")===0)localStorage.removeItem(k)})}catch(e){}save=function(){};location.reload();return}

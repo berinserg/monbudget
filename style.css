@@ -952,3 +952,18 @@ body .tour:not(.remc) .add button#tn{background:var(--btn)!important;box-shadow:
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tag.in{color:var(--ok)}}
 /* Titres des cartes à déplier : tiennent sur une ligne à côté du montant */
 .sd>summary{letter-spacing:-.012em}
+/* Fenêtre des notifications */
+.ntw .tp{text-align:center;text-wrap:pretty}
+.ntw h2{text-wrap:balance;font-size:24px;line-height:1.15;letter-spacing:-.02em;margin:0 0 10px}
+.ntw .add{margin-top:18px}
+.ntn{display:inline-block;margin:0 0 14px;padding:4px 12px;border-radius:99px;background:var(--fill);color:var(--tx);font-size:13px;font-weight:700}
+.ntx{display:flex;align-items:center;gap:12px;text-align:left;margin:0 0 18px;padding:12px 14px;border-radius:20px;background:var(--fill)}
+.ntx img{width:40px;height:40px;border-radius:10px;flex:none}
+.ntx div{flex:1;min-width:0}
+.ntx b,.ntx span{display:block;font-size:15px;line-height:1.3}
+.ntx time{align-self:flex-start;font-size:12px;opacity:.6;font-variant-numeric:tabular-nums}
+.nte{list-style:none;counter-reset:e;margin:4px 0 18px;padding:0;text-align:left}
+.nte li{counter-increment:e;position:relative;padding:8px 0 8px 40px;font-size:15px;line-height:1.4}
+.nte li:before{content:counter(e);position:absolute;left:0;top:6px;width:26px;height:26px;border-radius:50%;background:var(--fill);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.ntf{font-size:13px;margin:12px 0 0}
+@media (max-height:600px){.ntf{display:none}.ntw h2{font-size:20px}.ntw .tp{margin:0 0 6px}.ntw .add{margin-top:12px}.ntn{margin-bottom:8px}.ntx{margin-bottom:12px}}

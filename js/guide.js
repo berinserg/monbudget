@@ -28,6 +28,6 @@ function tourH(){if(tour<0)return"";var last=tour===TS.length-1;return '<div cla
 function tourScroll(el){var j=Math.round(el.scrollLeft/(el.clientWidth||1));if(j===tour||j<0||j>=TS.length)return;tour=j;if(document.querySelectorAll)document.querySelectorAll(".dots i").forEach(function(x,k){x.className=k===j?"on":""});el.querySelectorAll(".slide").forEach(function(x,k){x.classList.toggle("vis",k===j)});var b=document.getElementById("tn");if(b)b.textContent=j===TS.length-1?"C’est parti":"Suivant"}
 function tourNext(){if(tour>=TS.length-1)return tourEnd();var s=document.getElementById("sl");if(s&&s.scrollBy)s.scrollBy({left:s.clientWidth,behavior:"smooth"});else{tour++;render()}}
 var remAsk=false;
-function tourEnd(){SET().seenV=MB_NEWS[0].v;var e=document.getElementById("nm-t");if(e){var v=nmClean(e.value);if(v||SET().name===undefined)SET().name=v}tour=-1;if(SET().name===undefined)nameAsk=true;else if(!SET().rem)remAsk=true;save();render();if(nameAsk)nameFocus()}
+function tourEnd(){SET().seenV=MB_NEWS[0].v;var e=document.getElementById("nm-t");if(e){var v=nmClean(e.value);if(v||SET().name===undefined)SET().name=v}tour=-1;if(SET().name===undefined)nameAsk=true;else if(ntVoir())remAsk=true;save();render();if(nameAsk)nameFocus()}
 function tourPref(v){S.noTour=!!v;try{localStorage.setItem("budget-notour",v?"1":"0")}catch(e){}save()}
 function noTourOn(){if(S.noTour)return true;try{return localStorage.getItem("budget-notour")==="1"}catch(e){return false}}

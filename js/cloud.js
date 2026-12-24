@@ -14,6 +14,7 @@ function csText(){
  return CS==="ok"?"Synchronisé avec ton cloud.":CS==="load"?"Synchronisation en cours…":CS==="err"?"Cloud indisponible pour le moment. Tes données restent sur cet appareil et seront envoyées dès que possible.":"Pas de compte. Tes données sont seulement sur cet appareil."}
 function cst(s){var p=CS;CS=s;var e=document.getElementById("cst");if(e)e.textContent=csText();csUpd();if(cur===4&&rg==="c"&&p!==s&&!ACV&&!document.querySelector(".sheet"))render();if(CREF&&s==="ok"&&p!=="ok")toast("Cloud connecté")}
 function cloudPush(){
+ ntMaj();
  if(CREF){clearTimeout(pend);pend=setTimeout(function(){CREF.set({d:JSON.stringify(S),ts:S.ts||Date.now()}).then(function(){cst("ok")}).catch(function(){cst("err")})},800);return}
  if(!CM||seeding||cHash(S)===CM.h)return;CM.dirty=1;cmS();cloudSoon(1500)}
 function cloudSoon(ms){clearTimeout(pend);pend=setTimeout(cloudSync,ms)}
@@ -53,7 +54,7 @@ async function cSync(){
   if(n>0){CM.rev=n;CM.h=h;CM.dirty=cHash(S)===h?0:1;CM.at=Date.now();cmS();return true}}
  return false}
 /* Remplace le budget de ce téléphone par celui reçu */
-function cAdopt(c,rev){BAD=null;S=c;S.buys=S.buys||[];S.noTour=true;SET().rem=SET().rem||1;if(SET().name===undefined)SET().name="";tour=-1;nameAsk=remAsk=false;wz=-1;var sd=seeding;seeding=true;go(mk(new Date()));seeding=sd;if(CM){CM.rev=rev;CM.h=cHash(S);CM.dirty=0;cmS()}}
+function cAdopt(c,rev){BAD=null;S=c;S.buys=S.buys||[];S.noTour=true;SET().rem=SET().rem||2;if(SET().name===undefined)SET().name="";tour=-1;nameAsk=remAsk=false;wz=-1;var sd=seeding;seeding=true;go(mk(new Date()));seeding=sd;if(CM){CM.rev=rev;CM.h=cHash(S);CM.dirty=0;cmS()}}
 function cKeep(o){try{localStorage.setItem(BKK,JSON.stringify(o));return true}catch(e){return false}}
 /* Ne remplace rien pendant que la personne écrit ou regarde une fenêtre (sauf la fenêtre du compte, qui l'a demandé) */
 function uiBusy(){if(ACV&&ACV!=="inv")return false;var a=document.activeElement;return !!(a&&/^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName))||!!document.querySelector(".sheet:not(.fx-out)")}
