@@ -429,7 +429,7 @@ input,select,textarea{background:rgba(255,255,255,.75)}
 #splash .sp-hs{position:absolute;inset:0;-webkit-mask-image:linear-gradient(transparent 12px,#000 200px);mask-image:linear-gradient(transparent 12px,#000 200px)}
 #splash .sp-top{position:fixed;top:0;left:0;right:0;height:calc(env(safe-area-inset-top,0px) + 12px);background-color:#141233;color:#141233}
 #splash .sp-top i{position:absolute;left:0;right:0;top:100%;height:150px;background:linear-gradient(currentColor,color-mix(in srgb,currentColor 74%,transparent) 28%,color-mix(in srgb,currentColor 34%,transparent) 60%,color-mix(in srgb,currentColor 9%,transparent) 84%,transparent)}
-#splash .sp-logo{position:fixed;left:50%;top:50%;width:64px;height:93px;margin:-46px 0 0 -32px;color:#fff;opacity:0;will-change:transform,opacity}
+#splash .sp-logo{position:fixed;left:50%;top:50%;width:80px;height:116px;margin:-58px 0 0 -40px;color:#fff;opacity:0;will-change:transform,opacity}
 .sp-on .brand .bl:not(.bell) svg{opacity:0!important}
 #splash .sp-sh{transform-box:view-box;transform-origin:102px 110px}
 /* Cases bien visibles en mode jour + guidage vers la case suivante */
@@ -967,3 +967,8 @@ body .tour:not(.remc) .add button#tn{background:var(--btn)!important;box-shadow:
 .nte li:before{content:counter(e);position:absolute;left:0;top:6px;width:26px;height:26px;border-radius:50%;background:var(--fill);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
 .ntf{font-size:13px;margin:12px 0 0}
 @media (max-height:600px){.ntf{display:none}.ntw h2{font-size:20px}.ntw .tp{margin:0 0 6px}.ntw .add{margin-top:12px}.ntn{margin-bottom:8px}.ntx{margin-bottom:12px}}
+
+/* Halos aux couleurs de MonBudget (celles de l'ouverture et des posts) : indigo, menthe et bleu */
+:root{--g1:#c5c4fb;--g2:#bfece1;--g3:#c3d8fa;--g4:#cbc3fa}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--g1:#302b7c;--g2:#14474a;--g3:#1c3a70;--g4:#352a78}}
+:root[data-theme="dark"]{--g1:#302b7c;--g2:#14474a;--g3:#1c3a70;--g4:#352a78}
