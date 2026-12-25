@@ -61,12 +61,6 @@ html body .sheet>.card.nfc{width:100%;max-width:560px;max-height:min(78dvh,640px
 .lex>summary .ic{color:var(--mut)}
 .sd>summary::after{width:7px;height:7px}
 
-/* Grain : léger, à l'ouverture seulement ; le fond des apps reste lisse */
-#splash .sp-hs::after{content:"";inset:0;pointer-events:none;background:url(assets/grain.png) 0 0/170px 170px}
-#splash .sp-hs::after{position:absolute;opacity:0;animation:grain 2.2s ease-in-out both}
-@keyframes grain{20%,60%{opacity:.17}}
-@media (prefers-reduced-motion:reduce){#splash .sp-hs::after{animation:none;opacity:.17}}
-
 /* Ouverture : B nacre en relief, posé exactement sur le logo plat */
 #splash .sp-logo>svg{display:block;width:100%;height:100%}
 #splash .sp-3d{position:absolute;inset:0;opacity:0;background:url(assets/b-nacre.webp) 0 0/100% 3600% no-repeat}
