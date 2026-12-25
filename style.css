@@ -418,8 +418,10 @@ input,select,textarea{background:rgba(255,255,255,.75)}
 @media (prefers-reduced-motion:reduce){.chk input[type=checkbox]:checked{animation:none}}
 
 /* Ouverture Berinserg : le B fait sa mise au point sur des halos, un reflet glisse sur ses arches, puis il s'envole dans le logo de l'en-tête (environ 2,2 s, à chaque ouverture) */
-#splash{position:fixed;inset:0;z-index:100;pointer-events:none;overflow:hidden}
-#splash .sp-bg{position:absolute;inset:0;background:#141233}
+/* Fond de nuit, puis fond de jour (.sp-jour, posé dans index.html) : --k fond, --m haut, --b logo plat, --o1 à --o3 halos */
+#splash{--k:#141233;--m:#453aa8;--b:#fff;--o1:.8;--o2:.65;--o3:.4;position:fixed;inset:0;z-index:100;pointer-events:none;overflow:hidden}
+.sp-jour #splash{--k:#f6f4fd;--m:#d0cafd;--b:#7d6ff2;--o1:.36;--o2:.26;--o3:.42}
+#splash .sp-bg{position:absolute;inset:0;background:var(--k)}
 #splash .sp-h{position:absolute;border-radius:50%;filter:blur(60px);opacity:0;will-change:transform,opacity}
 #splash .sp-h1{width:62vmax;height:62vmax;left:-24vmax;top:-20vmax;background:#6d5dfc}
 #splash .sp-h2{width:56vmax;height:56vmax;right:-26vmax;bottom:-18vmax;background:#8b5cf6}
@@ -427,9 +429,9 @@ input,select,textarea{background:rgba(255,255,255,.75)}
 /* Haut de l'ouverture : iOS peint la zone de l'heure avec la couleur de fond de .sp-top (jamais avec #splash, qui couvre tout l'écran :
    iOS garderait sa première couleur). Uni et opaque, plus de 10 px de haut ; le dégradé dessous évite toute coupure. */
 #splash .sp-hs{position:absolute;inset:0;-webkit-mask-image:linear-gradient(transparent 12px,#000 200px);mask-image:linear-gradient(transparent 12px,#000 200px)}
-#splash .sp-top{position:fixed;top:0;left:0;right:0;height:calc(env(safe-area-inset-top,0px) + 12px);background-color:#141233;color:#141233}
+#splash .sp-top{position:fixed;top:0;left:0;right:0;height:calc(env(safe-area-inset-top,0px) + 12px);background-color:var(--k);color:var(--k)}
 #splash .sp-top i{position:absolute;left:0;right:0;top:100%;height:150px;background:linear-gradient(currentColor,color-mix(in srgb,currentColor 74%,transparent) 28%,color-mix(in srgb,currentColor 34%,transparent) 60%,color-mix(in srgb,currentColor 9%,transparent) 84%,transparent)}
-#splash .sp-logo{position:fixed;left:50%;top:50%;width:80px;height:116px;margin:-58px 0 0 -40px;color:#fff;opacity:0;will-change:transform,opacity}
+#splash .sp-logo{position:fixed;left:50%;top:50%;width:80px;height:116px;margin:-58px 0 0 -40px;color:var(--b);opacity:0;will-change:transform,opacity}
 .sp-on .brand .bl:not(.bell) svg{opacity:0!important}
 #splash .sp-sh{transform-box:view-box;transform-origin:102px 110px}
 /* Cases bien visibles en mode jour + guidage vers la case suivante */

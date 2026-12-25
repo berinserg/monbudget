@@ -64,3 +64,4 @@ html body .sheet>.card.nfc{width:100%;max-width:560px;max-height:min(78dvh,640px
 /* Ouverture : B nacre en relief, posé exactement sur le logo plat */
 #splash .sp-logo>svg{display:block;width:100%;height:100%}
 #splash .sp-3d{position:absolute;inset:0;opacity:0;background:url(assets/b-nacre.webp) 0 0/100% 3600% no-repeat}
+.sp-jour #splash .sp-3d{background-image:url(assets/b-indigo.webp)}

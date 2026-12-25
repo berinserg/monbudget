@@ -9,8 +9,8 @@ App de budget mensuel Berinserg, publiée sur GitHub Pages : https://berinserg.g
 - `commun.css` : ce que toutes les apps Berinserg partagent (surfaces, ombres, barre d'onglets, grands boutons, cloche, Nouveautés). Exactement le même fichier dans Curio et MonBudget : le recopier dans l'autre dépôt à chaque changement et publier les deux ensemble.
 - `assets/apple-touch-icon.png` : icône de l'app (identique au logo dans l'app).
 - `manifest.webmanifest` + `assets/icon-192.png`, `assets/icon-512.png` : installation sur l'écran d'accueil.
-- `assets/lancement/` : écrans de lancement iPhone, unis #141233 (évitent l'écran blanc avant l'ouverture).
-- `assets/b-nacre.webp` : B en relief de l'ouverture, 36 vues superposées (`js/ouverture.js`, style dans `commun.css`).
+- `assets/lancement/` : écrans de lancement iPhone, unis #141233 (nuit) ou #f6f4fd (`jour-*`) (évitent l'écran blanc avant l'ouverture).
+- `assets/b-nacre.webp` : B en relief de l'ouverture, 36 vues superposées (`js/ouverture.js`, style dans `commun.css`). De jour : `assets/b-indigo.webp`, même image teintée. Le jour ou la nuit est décidé avant l'affichage par le petit script d'index.html (classe `sp-jour`), couleurs en variables sur `#splash` (style.css).
 - `sw.js` : hors ligne (réseau d'abord, copie locale si pas de réseau).
 
 ## Code (`js/`), un fichier par fonctionnalité
