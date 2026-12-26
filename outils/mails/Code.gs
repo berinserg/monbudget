@@ -2,7 +2,7 @@
    Aucune clé secrète ici : le script agit avec les droits du compte Google qui le déploie. */
 var PROJET = "berinserg";
 var CLE = "AIzaSyBW2LYDOegnoJIB4UXPGN45P0_keVZg1rk"; // clé publique, la même que dans MonBudget
-var SITE = "https://berinserg.github.io/";
+var SITE = "https://berinserg.fr/";
 var API = "https://identitytoolkit.googleapis.com/v1/";
 
 var TEXTES = {
