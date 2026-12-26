@@ -55,7 +55,10 @@ async function accSend(ev){ev.preventDefault();if(ACB)return false;var v=ACV,m=(
   if(v==="np"){accOpen("ok");return false}
   if(tour>=0||nameAsk||remAsk||wz>=0){if(ok){tour=-1;nameAsk=remAsk=false;wz=-1;S.noTour=true;SET().rem=SET().rem||2;save()}}
   accClose();toast(ok?"Ton budget est à jour":"Connecté, copie en attente")}
- catch(e){accBusy(false);if(v==="in"&&/invalid-credential|wrong-password|user-not-found/.test(String(e&&e.code)))atFail();accMsg(accErr(e))}
+ catch(e){accBusy(false);if(v==="in"&&/invalid-credential|wrong-password|user-not-found/.test(String(e&&e.code)))atFail();
+  /* Compte déjà ouvert depuis une autre app : on passe à la connexion, e-mail rempli */
+  if(v==="np"&&/email-already-in-use/.test(String(e&&e.code))){accOpen("in");accMsg("Tu as déjà un compte avec cet e-mail. Entre ton mot de passe.");return false}
+  accMsg(accErr(e))}
  return false}
 /* E-mails du compte : habillés Berinserg par le script (outils/mails), sinon ceux de Firebase en secours. MAILS vide = Firebase seul */
 var MAILS="https://script.google.com/macros/s/AKfycbzJNNJpzc7QAoW1_-9ACDZOAZGxCR7CyX-NotwcDG2adgHF-brbFT2Q_d58Fj6adrm_cA/exec";
@@ -95,13 +98,13 @@ function acVer(o,t,w){var s=cSum(o),l=[];if(s.ch)l.push(s.ch+" charge"+(s.ch>1?"
 function accDots(e){var n=e.value.length,d=document.querySelectorAll(".acd i"),t=document.getElementById("ac-n"),l=8-n;for(var i=0;i<d.length;i++)d[i].classList.toggle("on",i<n);
  if(t)t.textContent=!n?"8 caractères minimum":l>0?"Encore "+l+" caractère"+(l>1?"s":""):"C’est bon"}
 var ACB0='<svg viewBox="50 30 103 160" fill="currentColor" aria-hidden="true"><path d="M50 30H100A30 30 0 0 1 100 90H50Z"/><path d="M50 100H108A45 45 0 0 1 108 190H50Z"/></svg>';
-/* Les apps reliées par le compte. o : 0 invitation, 1 budget enregistré, 2 enregistrement en attente. Quand Curio aura le compte : retirer « Bientôt » et la classe so */
-function accApps(o){var a=function(src,n,c){return '<div class="apx '+c+'"><img src="assets/'+src+'.png" alt="" width="112" height="112"><span>'+n+'</span></div>'};
- return '<div class="aps'+(o===1?" ok":"")+'" aria-hidden="true">'+a("monbudget","MonBudget",o===2?"so":"mb")+'<i'+(o?' class="so"':"")+'></i>'+a("curio",o?"Bientôt":"Curio",o?"so":"")+'</div>'}
+/* Les apps reliées par le compte. o : 0 invitation, 1 budget enregistré, 2 enregistrement en attente */
+function accApps(o){var a=function(src,n,c){return '<div class="apx '+c+'"><img src="assets/'+src+'.png" alt="" width="112" height="112"><span>'+n+'</span></div>'},s=o===2?"so":"";
+ return '<div class="aps'+(o===1?" ok":"")+'" aria-hidden="true">'+a("monbudget","MonBudget",s||"mb")+'<i class="'+s+'"></i>'+a("curio","Curio",s)+'</div>'}
 /* Contenu de chaque écran */
 function accV(){var n=SET().name,er='<p class="ace2" id="ac-e" role="alert" hidden></p>',fo='<form onsubmit="return accSend(event),false" novalidate>',L='<div class="acfl">'+ACB0+'</div>',any=cSum(S),r=any.ch||any.dep||any.obj,
  b1=function(t){return '<button class="b1" id="ac-b">'+t+'</button>'},b3=function(t,c){return '<button type="button" class="b3" onclick="'+c+'">'+t+'</button>'},go=function(v){return "accGo('"+v+"')"};
- if(ACV==="inv")return accApps(0)+'<h2>Un seul compte pour toutes tes apps</h2><p>Il est gratuit, garde ton budget et te suit partout. Curio le rejoint bientôt.</p><div class="acb"><button class="b1" onclick="accOpen(\'new\')">Créer mon compte</button><div class="ac2">'+b3("Plus tard","accLater()")+b3("J’ai déjà un compte","accOpen('in')")+'</div></div>';
+ if(ACV==="inv")return accApps(0)+'<h2>Un seul compte pour toutes tes apps</h2><p>Il est gratuit, garde ton budget et te suit partout. Déjà un compte dans Curio ? C’est le même.</p><div class="acb"><button class="b1" onclick="accOpen(\'new\')">Créer mon compte</button><div class="ac2">'+b3("Plus tard","accLater()")+b3("J’ai déjà un compte","accOpen('in')")+'</div></div>';
  if(ACV==="new")return fo+L+'<h2>Ton e-mail</h2><p>C’est avec lui que tu retrouveras ton budget.</p>'+acMail()+er+'<div class="acb">'+b1("Continuer")+b3("J’ai déjà un compte",go("in"))+'</div></form>';
  if(ACV==="np")return fo+L+'<h2>Ton mot de passe</h2><p class="acm">Pour '+esc(ACM)+'</p><input type="email" autocomplete="username" value="'+esc(ACM)+'" id="ac-m" hidden>'+acPass("Mot de passe","new-password").replace("<input ",'<input oninput="accDots(this)" aria-describedby="ac-n" ')+'<div class="acd"><span aria-hidden="true">'+"<i></i>".repeat(8)+'</span><em id="ac-n" aria-live="polite">8 caractères minimum</em></div>'+er+'<div class="acb"><p class="acn">Ton budget sera copié chez Google Firebase, <span class="nw">à Paris</span>. <a href="https://berinserg.fr/#cf" target="_blank" rel="noopener">Confidentialité</a></p>'+b1("Créer mon compte")+'</div></form>';
  if(ACV==="in")return fo+L+'<h2>Content de te revoir</h2><p>Connecte-toi pour retrouver ton budget.</p>'+acMail()+acPass("Mot de passe","current-password")+er+'<div class="acb">'+b1("Me connecter")+'<div class="ac2">'+b3("Mot de passe oublié",go("reset"))+(CM?"":b3("Créer un compte",go("new")))+'</div></div></form>';
@@ -112,7 +115,7 @@ function accF(){var p=AFS[ACV]||0;return '<div class="sheet acf"><div class="acf
 function accH(){if(!ACV)return"";var h="",er='<p class="ace2" id="ac-e" role="alert" hidden></p>',n=SET().name,x='<div class="acx"><button class="x" onclick="accClose()" aria-label="Fermer">'+ic("x",18)+'</button></div>';
  if(ACV in AFS)return accF();
  if(ACV==="conf"&&ACF)h='<h2>Quel budget veux-tu garder ?</h2><p>Celui de ce téléphone et celui de ton compte sont différents. L’autre sera mis de côté sur ce téléphone, dans Réglages.</p>'+acVer(S,"Celui de ce téléphone","tel")+acVer(ACF.c,"Celui de mon compte","cpt")+'<div class="acb"><button class="b3" onclick="ACF=null;accClose();cst(\'err\')">Décider plus tard</button></div>';
- else if(ACV==="del")h=x+'<h2>Supprimer ton compte</h2><p>Ton compte Berinserg et tout ce qu’il garde en ligne sont effacés, sans retour possible.</p><input type="email" autocomplete="username" value="'+esc(CM?CM.mail:"")+'" hidden>'+acPass("Mot de passe","current-password")+'<label class="acc"><span>Effacer aussi le budget de ce téléphone</span><input type="checkbox" id="ac-w"></label>'+er+'<div class="acb"><button class="b1 bdel" id="ac-b" onpointerdown="holdOn(this,event)" onpointerup="holdOff(this)" onpointerleave="holdOff(this)" onpointercancel="holdOff(this)" onkeydown="if((event.key===\'Enter\'||event.key===\' \')&&!event.repeat)holdOn(this,event)" onkeyup="holdOff(this)" oncontextmenu="return false"><span>Maintiens pour supprimer</span></button><button class="b2" onclick="accClose()">Garder mon compte</button></div>';
+ else if(ACV==="del")h=x+'<h2>Supprimer ton compte</h2><p>Il est commun à toutes tes apps Berinserg. Le supprimer efface tout ce qu’il garde en ligne, dans MonBudget comme dans Curio, sans retour possible.</p><input type="email" autocomplete="username" value="'+esc(CM?CM.mail:"")+'" hidden>'+acPass("Mot de passe","current-password")+'<label class="acc"><span>Effacer aussi le budget de ce téléphone</span><input type="checkbox" id="ac-w"></label>'+er+'<div class="acb"><button class="b1 bdel" id="ac-b" onpointerdown="holdOn(this,event)" onpointerup="holdOff(this)" onpointerleave="holdOff(this)" onpointercancel="holdOff(this)" onkeydown="if((event.key===\'Enter\'||event.key===\' \')&&!event.repeat)holdOn(this,event)" onkeyup="holdOff(this)" oncontextmenu="return false"><span>Maintiens pour supprimer</span></button><button class="b2" onclick="accClose()">Garder mon compte</button></div>';
  else return"";
  return '<div class="sheet acs"><div class="card acw" role="dialog" aria-modal="true">'+h+'</div></div>'}
 /* Réglages : carte du compte (en haut de la liste) et page du compte */

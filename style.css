@@ -782,7 +782,7 @@ html body .acfi .acp input{padding-right:96px}
 .nw{white-space:nowrap}.acfi p.acn{text-wrap:balance;font-size:13px;margin:0 0 12px;text-align:center}.acfi p.acn a{color:#fff!important;text-decoration:underline}
 .aps{flex:none;display:flex;justify-content:center;margin:auto}
 .apx{width:112px}.apx img{display:block;width:112px;height:112px;border-radius:26px;box-shadow:0 0 0 1px rgba(255,255,255,.22),0 16px 36px rgba(5,3,25,.45)}
-.apx span{display:block;margin-top:12px;font-size:15px;font-weight:500;text-align:center;color:rgba(255,255,255,.9)}
+.apx span{position:relative;z-index:1;display:block;margin-top:12px;font-size:15px;font-weight:500;text-align:center;color:rgba(255,255,255,.9)}
 .aps>i{flex:none;width:36px;height:4px;margin-top:54px;background:rgba(190,195,240,.75)}
 .apx.so img{opacity:.45}.apx.so span{color:rgba(255,255,255,.7)}.aps>i.so{background:rgba(190,195,240,.28)}
 .aps.ok .mb img{box-shadow:0 0 0 3px #fff,0 16px 36px rgba(5,3,25,.45)}
