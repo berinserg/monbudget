@@ -14,8 +14,8 @@ function advRows(vivre){var fx=advFixed(vivre),rest=Math.max(0,vivre-fx),sw=.13;
 function setAdv(c,v){S.adv=S.adv||{};if(v===""||v==null)delete S.adv[c];else{var n=num(v);if(n<0)n=0;S.adv[c]=n;if(c==="Shopping")S.shop=n}save();render()}
 function resetAdv(){S.adv={};save();render()}
 function conseilBud(t){var d=consData(t);
- if(!(d.earn>0))return '<div class="card"><h2>Ton conseil du mois</h2><div class="mut" style="margin-top:6px">Ajoute tes revenus et tes charges fixes : je te dirai combien tu peux dépenser au maximum chaque mois.</div></div>';
- var h='<div class="card"><div class="head"><h2>Ton conseil du mois</h2></div><div class="mut" style="margin-top:4px">Calculé avec tes revenus, tes charges fixes et une épargne conseillée de 10 %</div>';
+ if(!(d.earn>0))return '<div class="card hero cons"><h2>Ton conseil du mois</h2><div class="mut" style="margin-top:6px">Ajoute tes revenus et tes charges fixes : je te dirai combien tu peux dépenser au maximum chaque mois.</div></div>';
+ var h='<div class="card hero cons"><div class="head"><h2>Ton conseil du mois</h2></div><div class="mut" style="margin-top:4px">Calculé avec tes revenus, tes charges fixes et une épargne conseillée de 10 %</div>';
  h+='<div class="row"><span class="n">Revenus</span><b>'+eur(d.earn)+'</b></div><div class="row"><span class="n">Charges fixes<br><span class="mut">'+d.pc+' % de tes revenus (repère : 50 % maximum)</span></span><b>− '+eur(d.fx-d.kp)+'</b></div>'+(d.kp>0?'<div class="row"><span class="n">Paiements en plusieurs fois</span><b>− '+eur(d.kp)+'</b></div>':'')+'<div class="row"><span class="n">Épargne conseillée'+(d.pj>Math.round(d.earn*.1)?'<br><span class="mut">(tes objectifs demandent plus)</span>':'')+'</span><b>− '+eur(d.sv)+'</b></div>';
  if(d.vivre<=0){return h+'<div class="advice neg">Tes charges fixes et ton épargne dépassent tes revenus de <b>'+eur(-d.vivre)+'</b>. Il faudrait alléger une charge ou réduire ton épargne.</div></div>'}
  var dim=new Date(new Date().getFullYear(),new Date().getMonth()+1,0).getDate(),w=Math.min(100,Math.round(d.used/d.vivre*100)),ov=d.used>d.vivre;

@@ -971,3 +971,20 @@ html body .nav.mn{align-items:flex-start;gap:8px;margin:0 0 12px 6px}
 .nav.mn>button:disabled{display:none}
 html body .nav.mn .pvb{margin:-8px 0 -10px;padding:0!important;white-space:nowrap;text-align:left}
 @media (max-width:374px){.nav.mn .mt>b{font-size:20px}.nav.mn .pvb{font-size:13px}}
+/* Budget et Objectifs : carte principale pleine, sans la lueur du portefeuille */
+html body .card.hero.cons,html body .card.hero.obj{padding:18px;background:var(--co-plein)}
+.cons .bar{height:8px;margin:10px 0 0}
+.obj .big{font-size:36px;margin:4px 0 6px}
+/* Objectifs : la cible laisse sa place au montant s'il est long */
+.ohd{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px}
+.ohd>div{flex:1 1 0;min-width:min-content;text-wrap:pretty}
+.ohd img{flex:0 1 104px;min-width:56px;width:104px;height:auto;margin:-2px -4px 0 0;filter:drop-shadow(0 10px 12px var(--co-omb-obj))}
+.obj .fold2{margin:4px 0 -10px}
+.pj .tag{padding:0;background:none}
+.pj .pjm{color:var(--mut)}.pjm b{color:var(--tx);font-weight:600}
+/* Montants à droite des sections : même graisse et mêmes chiffres que dans les lignes */
+.sd>summary .sr b{font-weight:600;letter-spacing:0}
+.pj .det .grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
+.pj .det .grid input{width:100%;box-sizing:border-box}
+/* Dernière ligne d'une carte : pas de vide en trop dessous */
+.card>.row:last-child,.card>.hab:last-child{padding-bottom:2px}

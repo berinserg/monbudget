@@ -12,14 +12,15 @@ App de budget mensuel Berinserg, publiée sur GitHub Pages : https://berinserg.g
 - `assets/lancement/` : écrans de lancement iPhone, unis #141233 (nuit) ou #f6f4fd (`jour-*`) (évitent l'écran blanc avant l'ouverture).
 - `assets/b-nacre.webp` : B en relief de l'ouverture, 36 vues superposées (`js/ouverture.js`, style dans `commun.css`). De jour : `assets/b-indigo.webp`, même image teintée. Le jour ou la nuit est décidé avant l'affichage par le petit script d'index.html (classe `sp-jour`), couleurs en variables sur `#splash` (style.css).
 - `assets/fond-jour.webp`, `fond-nuit.webp` (et `-mac` dès 900 px) : fond de l'app et de l'ouverture, la même image au même endroit. Le haut est uni sur 40 px, de la couleur de la zone de l'heure (`--co-haut`, `--m` dans `#splash`) : si l'une change, changer l'autre.
-- `assets/portefeuille.webp` : objet 3D de l'accueil (un seul par écran).
+- `assets/portefeuille.webp` (Accueil), `assets/cible.webp` (Objectifs) : objets 3D, un seul par écran.
 - `sw.js` : hors ligne (réseau d'abord, copie locale si pas de réseau).
 
 ## Refonte 2027 (branche `refonte`, sortie le 12 janvier 2027)
 
 - Visuelle : ni le fonctionnement ni les données ne changent. Modèles : artefact « Modèles 3D Berinserg », dossier `refonte/`.
 - Séance 1 faite (27 déc. 2026) : bases communes, ouverture, Accueil. Mois en titre à gauche, flèches à droite (choix de Loris, prime sur les maquettes), aussi dans Budget.
-- Reste : Budget, Objectifs (cible), Bilan, puis Réglages, cloche, fenêtres, compte et tutoriel d'après leurs maquettes.
+- Séance 2 faite (27 déc. 2026) : Budget (`.hero.cons`), Objectifs (`.hero.obj`, `assets/cible.webp`), Bilan.
+- Reste : Réglages, cloche, fenêtres, compte et tutoriel d'après leurs maquettes.
 - À la sortie : numéro dans `nouveautes.js` et `CV` de `sw.js`, `commun.css` recopié dans Curio, contact@berinserg.fr.
 
 ## Code (`js/`), un fichier par fonctionnalité

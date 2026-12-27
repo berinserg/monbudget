@@ -26,7 +26,7 @@ function bilan(t){
   h+='<div class="card"><h2>Dépenses de '+esc(mfull(S.cur))+'</h2><div style="text-align:center;margin:10px 0">'+svg+'</svg></div>'+lg+'</div>'}
  var pts=rs.slice(-12);
  if(pts.length>1){var mx=1,mn=0;pts.forEach(function(r){mx=Math.max(mx,r.left);mn=Math.min(mn,r.left)});var W=300,H=90,xy=pts.map(function(r,j){return(j*W/(pts.length-1)).toFixed(1)+","+(H-(r.left-mn)/(mx-mn||1)*H).toFixed(1)}).join(" ");
-  h+='<div class="card"><h2>Évolution du reste libre</h2><svg viewBox="-6 -6 312 102" width="100%" style="margin-top:10px"><polyline points="'+xy+'" fill="none" stroke="var(--pri)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="head"><span class="mut">'+mlabel(pts[0].k)+'</span><span class="mut">'+mlabel(pts[pts.length-1].k)+'</span></div></div>'}
+  h+='<div class="card"><h2>Évolution du reste libre</h2><svg viewBox="-6 -6 312 102" width="100%" style="margin-top:10px"><defs><linearGradient id="evg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--co-accent)" stop-opacity=".32"/><stop offset="1" stop-color="var(--co-accent)" stop-opacity="0"/></linearGradient></defs><polygon points="0,'+H+' '+xy+' '+W+','+H+'" fill="url(#evg)"/><polyline points="'+xy+'" fill="none" stroke="var(--pri)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="head"><span class="mut">'+mlabel(pts[0].k)+'</span><span class="mut">'+mlabel(pts[pts.length-1].k)+'</span></div></div>'}
  return h}
 /* M2 : bilan du mois écoulé, ouvert depuis la cloche */
 var bilOn=null;
