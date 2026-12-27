@@ -40,6 +40,28 @@ service cloud.firestore {
       allow get, delete: if lui();
       allow create, update: if lui() && bon();
     }
+    // Rappels de Curio : même principe, jamais une leçon ni un score.
+    match /rappels/{id} {
+      function luiC() {
+        return request.auth != null && id == request.auth.uid + '_curio';
+      }
+      function bonC() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['dev', 'h', 'soir', 'sem', 'deb', 'fait', 'tz', 'p', 'essai', 'ts'])
+          && d.keys().hasAll(['dev', 'h', 'soir', 'sem', 'deb', 'fait', 'tz', 'p', 'ts'])
+          && d.dev is map && d.dev.size() <= 20
+          && d.h is string && d.h.size() <= 5
+          && d.soir is string && d.soir.size() <= 5
+          && d.sem is string && d.sem.size() <= 10
+          && d.deb is string && d.deb.size() <= 10
+          && d.fait is string && d.fait.size() <= 10
+          && d.tz is string && d.tz.size() <= 64
+          && d.get('essai', 0) is number
+          && d.p is number && d.ts is number;
+      }
+      allow get, delete: if luiC();
+      allow create, update: if luiC() && bonC();
+    }
     // Tout le reste est fermé.
     match /{document=**} {
       allow read, write: if false;
