@@ -10,3 +10,6 @@ document.addEventListener("touchmove",function(ev){if(ev.touches&&ev.touches.len
 function sect(x){return '<div class="sect">'+x+'</div>'}
 /* Choix entre 2 ou 3 valeurs (marge de sécurité dans Objectifs) */
 function seg(cu,fn,list){return '<div class="seg" role="group">'+list.map(function(x){return '<button class="'+(x[0]===cu?"on":"")+'" onclick="'+fn+'(\''+x[0]+'\')">'+x[1]+'</button>'}).join("")+'</div>'}
+/* Champ à remplir : contour rouge (retiré dès la saisie), message court, curseur dans le premier champ */
+function need(ids,m){var L=ids.map(function(id){return document.getElementById(id)}).filter(Boolean);L.forEach(function(e){e.classList.add("err");e.setAttribute("aria-invalid","true")});toast(m);if(L[0])L[0].focus()}
+document.addEventListener("input",function(ev){var e=ev.target;if(e.classList&&e.classList.contains("err")){e.classList.remove("err");e.removeAttribute("aria-invalid")}});

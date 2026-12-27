@@ -4,7 +4,7 @@ var ed=null;
 function edFind(){if(!ed)return null;var l=ed.k==="b"?S.buys:S.items,r=null;l.forEach(function(i){if(i.id===ed.id)r=i});return r}
 function edOpen(k,id){ed={k:k,id:id};render();setTimeout(function(){var e=document.getElementById("ed-a");if(e&&e.select){try{e.focus({preventScroll:true})}catch(x){e.focus()}e.select()}},200)}
 function edClose(){ed=null;render()}
-function edSave(){var it=edFind();if(!it)return edClose();var a=num(document.getElementById("ed-a").value),n=document.getElementById("ed-n").value.trim(),c=document.getElementById("ed-c").value;if(!(a>0)){toast("Indique un montant");return}
+function edSave(){var it=edFind();if(!it)return edClose();var a=num(document.getElementById("ed-a").value),n=document.getElementById("ed-n").value.trim(),c=document.getElementById("ed-c").value;if(!(a>0))return need(["ed-a"],"Indique un montant");
  var cur=ed.k==="b"?"__shop":(it.cat||"");
  if(c===cur){it.amount=a;it.name=n||it.name}
  else{var d=it.day||1;if(ed.k==="b")S.buys=S.buys.filter(function(b){return b.id!==it.id});else S.items=S.items.filter(function(i){return i.id!==it.id});
