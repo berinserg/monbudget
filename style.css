@@ -761,8 +761,8 @@ html body .sheet.acf{--ah:calc(env(safe-area-inset-top,0px) + 12px);padding:0;z-
 .acfi form{flex:1 0 auto;display:flex;flex-direction:column;margin:0}
 .acfi.asn{animation:fxTr .3s var(--fx-e) both}.acfi.asb{animation:fxTl .3s var(--fx-e) both}
 .acfl{height:44px;margin-bottom:20px}.acfl svg{height:44px;width:auto;display:block}
-.acfi h2{font-size:28px;font-weight:700;letter-spacing:-.03em;line-height:1.1;margin:0;text-wrap:balance;text-align:left;color:#fff}
-.acfi p{font-size:17px;line-height:1.45;color:rgba(255,255,255,.74);margin:12px 0 0;text-wrap:pretty}
+.acfi h2{font-size:30px;font-weight:700;letter-spacing:-.03em;line-height:1.1;margin:0;text-wrap:balance;text-align:left;color:#fff}
+.acfi p{font-size:16px;line-height:1.45;color:rgba(255,255,255,.74);margin:12px 0 0;text-wrap:pretty}
 .acfi label{display:block;font-size:15px;font-weight:500;color:rgba(255,255,255,.74);margin:24px 0 8px}
 .acfi .acp{margin:0}.acfi label+.acp{margin-top:0}
 html body .acfi input:not([hidden]){display:block;width:100%;box-sizing:border-box;min-height:56px;padding:0 18px;border-radius:18px;border:1.5px solid rgba(255,255,255,.22);background:rgba(255,255,255,.1);color:#fff;caret-color:#fff;font:inherit;font-size:17px;font-weight:500;text-align:left;outline:0;box-shadow:none;transition:border-color .2s,background .2s}
@@ -777,8 +777,8 @@ html body .acfi .acp input{padding-right:96px}
 .acfi p.ace2{color:#ffb9b3;font-size:15px}
 .acfi .acb{margin-top:auto;padding-top:24px;gap:4px}
 .acfi .acb .b1{background:#fff;color:#16133a;min-height:56px}
-.acfi .acb .b3{color:rgba(255,255,255,.8);font-size:17px}
-.ac2{display:flex;gap:8px}.ac2 .b3{flex:1 1 auto;width:auto;margin:0!important;white-space:nowrap;padding:0 4px}
+.acfi .acb .b3{color:rgba(255,255,255,.8)}
+.ac2{display:flex;gap:8px}.ac2 .b3{flex:1 1 0;width:auto;margin:0!important;white-space:nowrap;padding:0 4px}
 .nw{white-space:nowrap}.acfi p.acn{text-wrap:balance;font-size:13px;margin:0 0 12px;text-align:center}.acfi p.acn a{color:#fff!important;text-decoration:underline}
 .aps{flex:none;display:flex;justify-content:center;margin:auto}
 .apx{width:112px}.apx img{display:block;width:112px;height:112px;border-radius:26px;box-shadow:0 0 0 1px rgba(255,255,255,.22),0 16px 36px rgba(5,3,25,.45)}
@@ -788,11 +788,11 @@ html body .acfi .acp input{padding-right:96px}
 .aps.ok .mb img{box-shadow:0 0 0 3px #fff,0 16px 36px rgba(5,3,25,.45)}
 .play .aps.ok .mb img{animation:acOn .7s var(--fx-e) .3s both}
 @keyframes acOn{from{opacity:.45;box-shadow:0 0 0 0 rgba(255,255,255,0),0 16px 36px rgba(5,3,25,.45)}60%{opacity:1;transform:scale(1.06)}to{opacity:1;transform:none}}
-.aps+h2{margin-top:28px}.aps~.acb{margin-top:0}.aps~h2,.aps~p{text-align:center}
+.aps+h2{margin-top:28px}.aps~.acb{margin-top:0}.aps~h2,.aps~p{text-align:center}.aps~p.aci{max-width:256px;text-wrap:balance;margin-left:auto;margin-right:auto}
 @media (max-height:760px){.aps{zoom:.9}.acfi{padding-top:16px}.acfi h2{font-size:28px}}
 @media (max-height:600px){.aps{zoom:.8}.aps+h2{margin-top:16px}.acfi .acb{padding-top:12px}}
 .kbo .acfl{display:none}
-@media (max-width:350px){.acfi h2{font-size:24px}.acfi .acb .ac2 .b3{font-size:15px;letter-spacing:-.01em}}
+@media (max-width:350px){.acfi h2{font-size:24px}.ac2{gap:0}.acfi .acb .ac2 .b3{font-size:14px;letter-spacing:-.01em}}
 @media (prefers-reduced-motion:reduce){.acfi,.play .aps *{animation:none!important}.acfp i{transition:none}}
 /* Visite de départ : halos, une couleur par étape (--c, voir TC dans guide.js), points qui s'allongent */
 .sheet.mid .tour:not(.remc){background:radial-gradient(62% 28% at 0% 25%,var(--g1),transparent 72%),radial-gradient(60% 30% at 100% 80%,var(--g4),transparent 72%),var(--bg)!important}
