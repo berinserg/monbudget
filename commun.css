@@ -117,7 +117,8 @@ html body .sheet>.card.nfc{width:100%;max-width:560px;max-height:min(78dvh,640px
 .av{background:var(--btn);color:var(--onpri)}
 [data-csp="1"] .csp{padding:6px 14px;border-radius:99px;background:var(--co-choisi);color:var(--tx);font-size:13px;font-weight:600}
 .pg .acl{margin:0}.pg .acl b{font-weight:500}
-.pg .sdl{padding:0;font-size:15px;font-weight:600;white-space:nowrap}
+/* Pastille pleine : le rouge reste lisible sur toutes les parties du fond */
+.pg .sdl{display:block;width:max-content;min-height:44px;margin-left:auto;margin-right:auto;padding:0 18px;border-radius:99px;background:var(--co-plein);font-size:15px;font-weight:600;white-space:nowrap}
 
 .thb.on .thm{box-shadow:0 0 0 3px var(--co-accent)}
 .thm.light{background:linear-gradient(170deg,#d0cafd,#c3ddf5 60%,#dccdfa)}.thm.light i:first-child{background:#1c1845}
