@@ -56,7 +56,7 @@ function alertsH(t){var cs={},l=[];S.items.forEach(function(i){if(i.type!=="inco
  if(S.cur===mk(new Date())){var nw=new Date(),dm=new Date(nw.getFullYear(),nw.getMonth()+1,0).getDate(),dy=nw.getDate(),cd=t?consData(t):null,rw=cd&&cd.vivre>0?cd.rows:(sh>0?[{c:"Shopping",a:sh}]:[]);
   rw.forEach(function(r){var cp=r.a,cs2=catSpent(r.c),vs=varSpent(r.c),fx=cs2-vs;if(cp>0&&vs>0&&cs2<cp*thr()){var dd=Math.ceil((cp-fx)*dy/vs);if(dy>=3&&dd>=dy&&dd<=dm-3)l.push({o:0,c:r.c+" : à ce rythme, plafond atteint vers le "+dd,s:cs2,p:cp,pace:1})}})}
  var lo=(S.set&&S.set.low)||0;if(lo>0&&S.cur===mk(new Date())){var bn=bal().now;if(bn<lo)l.push({o:1,c:"Solde sous "+eur(lo),s:bn,low:1})}
- if(S.cur===mk(new Date())&&t&&t.left<0)l.push({o:1,c:"Budget du mois dépassé : évite les dépenses non essentielles",s:-t.left,stop:1});
+ if(S.cur===mk(new Date())&&t&&t.left<0)l.push({o:1,c:"Budget du mois dépassé\u00a0: évite les dépenses non essentielles",s:-t.left,stop:1});
  if(!l.length)return"";l.sort(function(a,b){return b.o-a.o});
  var h='<div class="card"><h2>Alertes de budget</h2>';
  l.forEach(function(x){h+='<div class="row"><span class="n"><span class="tag '+(x.o?"bad":"rem")+'">'+(x.stop?"Stop":x.pace?"Rythme":x.low?"Bas":x.o?"Dépassé":"Proche")+'</span>'+esc(x.c)+'</span><span class="mut">'+(x.stop?'− '+eur(x.s):x.low?eur(x.s):eur(x.s)+' / '+eur(x.p))+'</span></div>'});return h+'</div>'}

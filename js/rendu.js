@@ -2,8 +2,8 @@
 function render(){
  try{dedupePh()}catch(e){}
  var t=totals(),h="";
- applyTheme();document.body.classList.toggle("pg",cur===4&&!!rg);var tb=document.getElementById("tb");if(!tb._b){tb.innerHTML=TABS.map(function(n,j){return '<button onclick="tab('+j+')" aria-label="'+n+'">'+ic(TI[j],22)+'<span class="tl">'+n+'</span></button>'}).join("");tb._b=1}
- if(tb.children)for(var q=0;q<tb.children.length;q++)tb.children[q].classList.toggle("on",q===cur);
+ applyTheme();document.body.classList.toggle("pg",cur===4&&!!rg);var tb=document.getElementById("tb");if(!tb._b){tb.innerHTML='<i class="tpill" aria-hidden="true"></i>'+TABS.map(function(n,j){return '<button onclick="tab('+j+')" aria-label="'+n+'">'+ic(TI[j],22)+'<span class="tl">'+n+'</span></button>'}).join("");tb._b=1}
+ if(tb.querySelectorAll)tb.querySelectorAll("button").forEach(function(b,q){b.classList.toggle("on",q===cur)});if(tb.style)tb.style.setProperty("--ti",cur);
  var ey=document.getElementById("eye");if(ey)ey.innerHTML=hideOn()?EYE1:EYE0;
  if(cur===0)h+=svfH()+hello();if(cur<2)h+=frise();
  h+=cur===0?home(t):cur===1?budget(t):cur===2?projets(t):cur===3?bilan(t):reglages();

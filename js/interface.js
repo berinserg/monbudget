@@ -13,3 +13,8 @@ function seg(cu,fn,list){return '<div class="seg" role="group">'+list.map(functi
 /* Champ à remplir : contour rouge (retiré dès la saisie), message court, curseur dans le premier champ */
 function need(ids,m){var L=ids.map(function(id){return document.getElementById(id)}).filter(Boolean);L.forEach(function(e){e.classList.add("err");e.setAttribute("aria-invalid","true")});toast(m);if(L[0])L[0].focus()}
 document.addEventListener("input",function(ev){var e=ev.target;if(e.classList&&e.classList.contains("err")){e.classList.remove("err");e.removeAttribute("aria-invalid")}});
+/* Interrupteurs : l'écran est redessiné après l'appui, on rejoue donc le glissé écrasé du bouton */
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".sw");if(!b)return;var was=b.classList.contains("on"),nm=b.getAttribute("aria-label");
+ setTimeout(function(){document.querySelectorAll(".sw").forEach(function(n){if(n.getAttribute("aria-label")===nm&&n.classList.contains("on")!==was)n.classList.add("sq")})},0)},true);
+/* Action réussie : une petite pulsation sur l'élément concerné, une fois l'écran redessiné */
+function winP(sel){var n=document.querySelector&&document.querySelector(sel);if(n&&n.classList)n.classList.add("win")}

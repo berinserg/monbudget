@@ -19,7 +19,7 @@ function planData(t){
   var st=nd<=0?"nodate":al>=nd-.005?"ok":al>0?"adj":"no",g={p:p,rest:r,months:m,need:nd,alloc:al,state:st,mm:al>0?Math.ceil(r/al):null};by[p.id]=g;return g});
  return{avail:avail,mr:mr,cap:cap,goals:goals,by:by,res:AR.res,rl:AR.l}}
 function applyGoal(id){var P=planData(totals()),g=P.by[id];if(!g)return;g.p.monthly=Math.round(g.alloc*100)/100;save();render()}
-function applyPlan(){var P=planData(totals());P.goals.forEach(function(g){g.p.monthly=Math.round(g.alloc*100)/100});save();render();toast("Plan appliqué")}
+function applyPlan(){var P=planData(totals());P.goals.forEach(function(g){g.p.monthly=Math.round(g.alloc*100)/100});save();render();winP(".hero.obj");toast("Plan appliqué")}
 function setMrg(v){SET().mrg=+v;save();render()}
 function planCard(t,P){
  var diff=P.goals.some(function(g){return Math.abs(g.alloc-(g.p.monthly||0))>.5});

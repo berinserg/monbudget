@@ -937,3 +937,19 @@ html body .card.hero.cons,html body .card.hero.obj{padding:18px;background:var(-
 .pj .det .grid input{width:100%;box-sizing:border-box}
 /* Dernière ligne d'une carte : pas de vide en trop dessous */
 .card>.row:last-child,.card>.hab:last-child{padding-bottom:2px}
+
+/* Petits gestes communs (Curio 1.4.0), à la façon de MonBudget */
+/* Pastille qui glisse d'un onglet à l'autre : 5 parts égales, comme les boutons */
+.tabs .tpill{--u:calc((100% - 24px)/5);position:absolute;top:4px;bottom:4px;left:calc(4px + var(--ti,0)*(var(--u) + 4px));width:var(--u);border-radius:22px;background:var(--co-choix);pointer-events:none;transition:left .32s var(--ios)}
+.tabs button::before{display:none}
+/* Interrupteur : s'écrase sous le doigt et pendant le glissé */
+.sw:active::after{width:33px}.sw.on:active::after{transform:translateX(14px)}
+.sw.sq.on::after{animation:sqOn .34s var(--ios)}.sw.sq:not(.on)::after{animation:sqOff .34s var(--ios)}
+@keyframes sqOn{0%{transform:translateX(0);width:27px}45%{transform:translateX(6px);width:36px}100%{transform:translateX(20px);width:27px}}
+@keyframes sqOff{0%{transform:translateX(20px);width:27px}45%{transform:translateX(5px);width:36px}100%{transform:translateX(0);width:27px}}
+/* Action réussie : le bouton respire, la ligne notée s'éclaire en menthe puis s'éteint */
+.add button.win,.hero.win{animation:winP .42s var(--ios)}
+@keyframes winP{40%{transform:scale(1.02);box-shadow:0 0 0 5px color-mix(in srgb,var(--co-jauge) 28%,transparent)}}
+.swr.win{border-radius:14px;animation:winL 1.3s ease-out}
+@keyframes winL{0%,35%{background-color:color-mix(in srgb,var(--co-jauge) 24%,transparent)}100%{background-color:transparent}}
+@media (prefers-reduced-motion:reduce){.sw.sq::after,.win{animation:none!important}.tabs .tpill{transition:none}}

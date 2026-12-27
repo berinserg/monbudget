@@ -21,6 +21,7 @@ App de budget mensuel Berinserg, publiée sur GitHub Pages : https://berinserg.g
 - Séance 1 faite (27 déc. 2026) : bases communes, ouverture, Accueil. Mois en titre à gauche, flèches à droite (choix de Loris, prime sur les maquettes), aussi dans Budget.
 - Séance 2 faite (27 déc. 2026) : Budget (`.hero.cons`), Objectifs (`.hero.obj`, `assets/cible.webp`), Bilan.
 - Séance 3 faite (27 déc. 2026) : Réglages (`body.pg` = page d'un réglage, sans en-tête ni onglets), cloche, fenêtres (`.nfh` titre et croix, `.fld` champ), compte et visite. Tout leur style est à la fin de `commun.css`, prêt pour Curio.
+- Petits gestes de Curio repris (27 déc. 2026, fin de `style.css`) : pastille `.tpill` des onglets (`--ti`), interrupteur écrasé (`.sq`), action réussie (`winP(sélecteur)` : la ligne notée s’éclaire). Pas d’icône qui change dans l’app, donc pas de fondu.
 - Reste : relecture d'ensemble sur iPhone, compte obligatoire du 19 janvier.
 - À la sortie : numéro dans `nouveautes.js` et `CV` de `sw.js`, `commun.css` recopié dans Curio, contact@berinserg.fr.
 
