@@ -6,12 +6,21 @@ App de budget mensuel Berinserg, publiée sur GitHub Pages : https://berinserg.g
 
 - `index.html` : structure de la page (écran d'ouverture, en-tête, onglets) et ordre de chargement des scripts.
 - `style.css` : le style propre à l'app.
-- `commun.css` : ce que toutes les apps Berinserg partagent (surfaces, ombres, barre d'onglets, grands boutons, cloche, Nouveautés). Exactement le même fichier dans Curio et MonBudget : le recopier dans l'autre dépôt à chaque changement et publier les deux ensemble.
+- `commun.css` : les bases communes à toutes les apps Berinserg (refonte 2027) : couleurs jour et nuit, fond, voile du haut, barre d'onglets, 3 niveaux de cartes et de boutons, champs, cloche, Nouveautés. L'app fournit `--fond` (style.css). Exactement le même fichier dans Curio et MonBudget : le recopier dans l'autre dépôt à chaque changement et publier les deux ensemble.
 - `assets/apple-touch-icon.png` : icône de l'app (identique au logo dans l'app).
 - `manifest.webmanifest` + `assets/icon-192.png`, `assets/icon-512.png` : installation sur l'écran d'accueil.
 - `assets/lancement/` : écrans de lancement iPhone, unis #141233 (nuit) ou #f6f4fd (`jour-*`) (évitent l'écran blanc avant l'ouverture).
 - `assets/b-nacre.webp` : B en relief de l'ouverture, 36 vues superposées (`js/ouverture.js`, style dans `commun.css`). De jour : `assets/b-indigo.webp`, même image teintée. Le jour ou la nuit est décidé avant l'affichage par le petit script d'index.html (classe `sp-jour`), couleurs en variables sur `#splash` (style.css).
+- `assets/fond-jour.webp`, `fond-nuit.webp` (et `-mac` dès 900 px) : fond de l'app et de l'ouverture, la même image au même endroit. Le haut est uni sur 40 px, de la couleur de la zone de l'heure (`--co-haut`, `--m` dans `#splash`) : si l'une change, changer l'autre.
+- `assets/portefeuille.webp` : objet 3D de l'accueil (un seul par écran).
 - `sw.js` : hors ligne (réseau d'abord, copie locale si pas de réseau).
+
+## Refonte 2027 (branche `refonte`, sortie le 12 janvier 2027)
+
+- Visuelle : ni le fonctionnement ni les données ne changent. Modèles : artefact « Modèles 3D Berinserg », dossier `refonte/`.
+- Séance 1 faite (27 déc. 2026) : bases communes, ouverture, Accueil.
+- Reste : Budget, Objectifs (cible), Bilan, puis Réglages, cloche, fenêtres, compte et tutoriel d'après leurs maquettes.
+- À la sortie : numéro dans `nouveautes.js` et `CV` de `sw.js`, `commun.css` recopié dans Curio, contact@berinserg.fr.
 
 ## Code (`js/`), un fichier par fonctionnalité
 

@@ -16,6 +16,8 @@ function helpFns(){return '<div class="card" style="padding-top:6px;padding-bott
 function goTop(){window.scrollTo({top:0,behavior:"smooth"})}
 /* Le détail du solde est rangé dans la carte du mois : on ouvre les deux */
 function openSolde(){["mois-c","solde-c"].forEach(function(i){var d=document.getElementById(i);if(d&&d.tagName==="DETAILS")d.open=true});FO.mois=FO.solde=true}
+/* « Détail » de la carte principale : ouvre la carte du mois, en bas de l'accueil */
+function goMois(){var d=document.getElementById("mois-c");if(!d)return;d.open=true;FO.mois=true;d.scrollIntoView({behavior:"smooth",block:"start"});d.classList.remove("pulse");void d.offsetWidth;d.classList.add("pulse");setTimeout(function(){d.classList.remove("pulse")},2400)}
 function goSolde(){openSolde();hlGo("solde-c");setTimeout(nxSolde,350)}
 function hideStart(){SET().noStart=true;save();render()}
 function startCard(){if(SET().noStart||S.cur!==mk(new Date()))return"";
@@ -27,21 +29,27 @@ function home(t){
  var fu=S.cur>mk(new Date()),out=Math.round((t.dep+t.spent)*100)/100,pct=t.inc>0?Math.min(100,Math.round(out/t.inc*100)):0,fx=sum("fixed")+sum("sub"),kp=sum("klarna"),b=bal();
  var AJ=fu?dqAdj(S.cur):null;if(AJ&&AJ.g){t=Object.assign({},t,{left:Math.round((t.left-AJ.own)*100)/100});b=Object.assign({},b,{now:Math.round((b.now-AJ.cum)*100)/100})}
  var bd=balDate(),sl=bd.cu?"Solde actuel":fu?"Solde estimé":"Solde fin de mois";
- var h='<div class="card hero"><div class="two"><div><div class="mut">'+(fu?'Reste libre prévu':'Reste libre ce mois-ci')+'</div><div class="big '+(t.left>=0?"ok":"bad")+'"'+(fu?'>'+eur0(t.left):' data-cnt="left" data-v="'+t.left+'">'+eur(t.left))+'</div><div class="mut cap">'+(fu?(AJ.g?'Une fois tout payé, quotidien déduit':'Avant tes dépenses du quotidien'):'Ce que tu peux encore dépenser')+'</div></div><div class="solde-s" onclick="goSolde()" role="button" tabindex="0" aria-label="Voir le détail du solde"><div class="mut">'+sl+'</div><div class="big"'+(fu?'>'+eur0(b.now):' data-cnt="now" data-v="'+b.now+'">'+eur(b.now))+'</div><div class="mut cap">'+(bd.cu?'Sur ton compte aujourd’hui':fu?'Estimé fin de mois':'Fin de mois')+'</div></div></div><div class="bar"><i style="width:'+pct+'%"></i></div>'+(fromOn(S.cur)?'':'<div class="mut">'+eur(out)+(fu?' de charges et dépenses prévues sur ':' de charges et dépenses sur ')+eur(t.inc)+(fu?' d’entrées prévues</div>':' d’entrées ce mois-ci</div>'))+conseil(t)+'</div>'+sect("Au quotidien")+quickBody()+startCard()+recentCard()+alertH()+(cardOn("alert")?alertsH(t):"")+sect("En détail");
+ var pj=parJour(t),av=conseil(t),tx=fu?(AJ.g?'Une fois tout payé, quotidien déduit':'Avant tes dépenses du quotidien'):pj>0?'<b class="hpv">'+eur(pj)+'</b>par jour jusqu’au '+dim(S.cur):av.m;
+ var h='<div class="card hero"><div class="mut">'+(fu?'Reste libre prévu':'Reste libre ce mois-ci')+'</div><div class="big '+(t.left>=0?"ok":"bad")+'"'+(fu?'>'+eur0(t.left):' data-cnt="left" data-v="'+t.left+'">'+eur(t.left))+'</div>'+
+  '<button class="hsol" onclick="goSolde()">'+sl+' <b'+(fu?'>'+eur0(b.now):' data-cnt="now" data-v="'+b.now+'">'+eur(b.now))+'</b></button>'+
+  '<div class="hmid"><img src="assets/portefeuille.webp" width="400" height="334" alt="">'+(tx?'<div class="hpj">'+tx+'</div>':'')+'</div>'+
+  '<div class="bar'+(t.left<0?' neg':'')+'"><i style="width:'+pct+'%"></i></div><div class="hdt">'+(fromOn(S.cur)||!(t.inc>0)?'':'<span>'+eurR(out)+(fu?' prévus sur ':' dépensés sur ')+eurR(t.inc)+'</span>')+'<button class="ter" onclick="goMois()">Détail ›</button></div>'+av.b+'</div>'+sect("Au quotidien")+quickBody()+startCard()+recentCard()+alertH()+(cardOn("alert")?alertsH(t):"")+sect("En détail");
  var PE=cardOn("proj")?projEnd(b):null,ttl=fu?'Prévu pour '+esc(mfull(S.cur)):'Ce mois-ci',rows=incRows(t)+(AJ&&AJ.own>0?'<div class="row"><span class="n">Dépenses du quotidien, estimation</span><b>− '+eur(AJ.own)+'</b></div>':'')+'<div class="row"><span class="n">Charges fixes</span><b>− '+eur(fx)+'</b></div>'+(kp>0?'<div class="row"><span class="n">Paiements en plusieurs fois</span><b>− '+eur(kp)+'</b></div>':'')+'<div class="row"><span class="n">Dépenses variables</span><b>− '+eur(sum("var"))+'</b></div><div class="row"><span class="n">Épargne prévue</span><b>− '+eur(t.proj)+'</b></div><div class="row"><span class="n">Shopping</span><b>− '+eur(t.spent)+'</b></div>'+(cardOn("proj")?projPart(b,t):"");
  h+=dfold("mois","mois-c",'<b style="font-size:17px">'+ttl+'</b><br><span class="mut" style="font-size:13px">'+(PE?'Solde estimé fin de mois':'Reste libre')+'</span>','<b class="'+((PE?PE.end:t.left)<0?'bad':'')+'">'+eur(PE?PE.end:t.left)+'</b>','<div style="margin-top:6px"></div>'+rows+soldeCard(b)+mouvCard(b),FO.mois===true);
  return h+(cardOn("ech")?upcoming():"")}
 function upcoming(){if(S.cur!==mk(new Date()))return"";var td=new Date().getDate(),l=evs(S.items,S.buys,S.cur).filter(function(x){return x.d>td}).slice(0,8);if(!l.length)return"";
  var h='<div class="card"><h2>Prochaines échéances</h2><div class="mut" style="margin-top:4px">Prélèvements, mensualités et entrées prévus d’ici la fin du mois</div>';
  var tl=l.length;if(!FO.ech)l=l.slice(0,2);l.forEach(function(x){h+='<div class="row"><span class="n"><span class="tag '+x.t+'">'+lbl(x.t)+'</span>'+esc(x.n)+' <span class="mut">· le '+x.d+'</span></span><b class="'+(x.a<0?"":"ok")+'">'+(x.a<0?"− ":"+ ")+eur(Math.abs(x.a))+'</b></div>'});return h+(tl>2?'<button class="x" style="margin-top:10px" onclick="FO.ech=!FO.ech;render()">'+(FO.ech?'Réduire':'Voir tout ('+tl+')')+'</button>':'')+'</div>'}
-function conseil(t){var n=new Date();if(S.cur!==mk(n))return"";var dim=new Date(n.getFullYear(),n.getMonth()+1,0).getDate(),dl=dim-n.getDate()+1,m;
- if(t.left<-.005)m='Tu dépasses ton budget de <b>'+eur(-t.left)+'</b>. Évite les dépenses non essentielles jusqu’à la fin du mois.';
- else if(!(t.inc>0))m='Ajoute ton salaire et tes charges fixes : je te dirai combien tu peux dépenser ce mois-ci.<button class="ebtn" onclick="goB(\'income\')">Ajouter mon salaire</button>';
- else if(t.left<.005)m='Ton budget du mois est à zéro : il n’y a plus de marge pour dépenser.';
- else if(dl===1)m='Dernier jour du mois : tu peux encore dépenser <b>'+eur(t.left)+'</b>.';
- else m='Tu peux dépenser environ <b>'+eur(t.left/dl)+'</b> par jour jusqu’au '+dim+', d’après ton reste libre.';
- var bn=bal().now,wm='';if(t.left>.005&&bn<t.left-.5&&!fromOn(S.cur)){wm=bn<=.005?'<div class="advice neg" style="margin-top:8px">Ton compte est à <b>'+eur(bn)+'</b> aujourd’hui : une partie de ton reste libre vient d’entrées pas encore reçues. Attends-les avant de dépenser.</div>':'<div class="advice neg" style="margin-top:8px">Ton compte n’a que <b>'+eur(bn)+'</b> aujourd’hui : une partie de ton reste libre vient d’entrées pas encore reçues. En attendant, vise plutôt <b>'+eur(bn/dl)+'</b> par jour.</div>'}
- return '<div class="advice'+(t.left<-.005?' neg':'')+'">'+m+'</div>'+wm}
+/* Montant par jour jusqu'à la fin du mois, affiché à côté du portefeuille. 0 : une phrase le remplace (conseil) */
+function parJour(t){var n=new Date();if(S.cur!==mk(n)||!(t.inc>0)||t.left<.005)return 0;var dl=dim(S.cur)-n.getDate()+1;return dl>1?t.left/dl:0}
+/* m : phrase à côté du portefeuille ; b : ce qui vient sous la carte (bouton, avertissement) */
+function conseil(t){var n=new Date();if(S.cur!==mk(n))return{m:"",b:""};var dl=dim(S.cur)-n.getDate()+1,m='',b='';
+ if(t.left<-.005)m='Budget dépassé. Évite les dépenses non essentielles jusqu’à la fin du mois.';
+ else if(!(t.inc>0)){m='Ajoute ton salaire et tes charges fixes : je te dirai combien tu peux dépenser.';b='<button class="pbtn hajt" onclick="goB(\'income\')">Ajouter mon salaire</button>'}
+ else if(t.left<.005)m='Ton budget du mois est à zéro : il n’y a plus de marge pour dépenser.';
+ else if(dl===1)m='Dernier jour du mois : c’est ce que tu peux encore dépenser.';
+ var bn=bal().now;if(t.left>.005&&bn<t.left-.5&&!fromOn(S.cur))b+=bn<=.005?'<div class="advice neg">Ton compte est à <b>'+eur(bn)+'</b> aujourd’hui : une partie de ton reste libre vient d’entrées pas encore reçues. Attends-les avant de dépenser.</div>':'<div class="advice neg">Ton compte n’a que <b>'+eur(bn)+'</b> aujourd’hui : une partie de ton reste libre vient d’entrées pas encore reçues. En attendant, vise plutôt <b>'+eur(bn/dl)+'</b> par jour.</div>';
+ return{m:m,b:b}}
 function alertsH(t){var cs={},l=[];S.items.forEach(function(i){if(i.type!=="income"){var c=i.cat||"Autre";cs[c]=(cs[c]||0)+est(i)}});
  Object.keys(cs).forEach(function(c){var cp=advGet(c)||0;if(cp>0){if(cs[c]>cp)l.push({o:1,c:c,s:cs[c],p:cp});else if(cs[c]>=cp*thr())l.push({o:0,c:c,s:cs[c],p:cp})}});
  var sh=advGet("Shopping")||0,sp=spent();if(sh>0){if(sp>sh)l.push({o:1,c:"Shopping",s:sp,p:sh});else if(sp>=sh*thr())l.push({o:0,c:"Shopping",s:sp,p:sh})}

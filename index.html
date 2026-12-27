@@ -19,7 +19,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="MonBudget">
-<meta name="theme-color" content="#f5f3ee">
+<meta name="theme-color" content="#d0cafd" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#453aa8" media="(prefers-color-scheme:dark)">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="apple-touch-startup-image" media="(device-width:375px) and (device-height:667px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait) and (prefers-color-scheme:light)" href="assets/lancement/jour-750x1334.png">
 <link rel="apple-touch-startup-image" media="(device-width:375px) and (device-height:667px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait) and (prefers-color-scheme:dark)" href="assets/lancement/750x1334.png">
@@ -46,11 +47,11 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="style.css">
 <!-- Ouverture de jour ou de nuit : thème choisi dans l'app, sinon celui du téléphone. Avant le premier affichage. -->
-<script>(function(){var R=document.documentElement,t;try{t=(JSON.parse(localStorage.getItem("budget-v1")).set||{}).theme}catch(e){}if(t!=="light"&&t!=="dark")t=R.getAttribute("data-theme")||(window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");if(t==="light")R.classList.add("sp-jour");document.write('<link rel="preload" as="image" type="image/webp" href="assets/b-'+(t==="light"?"indigo":"nacre")+'.webp">')})()</script>
+<script>(function(){var R=document.documentElement,t;try{t=(JSON.parse(localStorage.getItem("budget-v1")).set||{}).theme}catch(e){}if(t!=="light"&&t!=="dark")t=R.getAttribute("data-theme")||(window.matchMedia&&matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");if(t==="light")R.classList.add("sp-jour");document.write('<link rel="preload" as="image" type="image/webp" href="assets/b-'+(t==="light"?"indigo":"nacre")+'.webp"><link rel="preload" as="image" type="image/webp" href="assets/fond-'+(t==="light"?"jour":"nuit")+(window.matchMedia&&matchMedia("(min-width:900px)").matches?"-mac":"")+'.webp">')})()</script>
 <link rel="stylesheet" href="commun.css">
 </head>
 <body>
-<div id="splash" aria-hidden="true"><div class="sp-bg"></div><div class="sp-hs"><i class="sp-h sp-h1"></i><i class="sp-h sp-h2"></i><i class="sp-h sp-h3"></i></div><div class="sp-top"><i></i></div><div class="sp-logo"><svg viewBox="44 26 116 168"><defs><clipPath id="spc"><path d="M50 30H100A30 30 0 0 1 100 90H50Z"/><path d="M50 100H108A45 45 0 0 1 108 190H50Z"/></clipPath><linearGradient id="sps" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#c4b5fd" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path fill="currentColor" d="M50 30H100A30 30 0 0 1 100 90H50Z"/><path fill="currentColor" d="M50 100H108A45 45 0 0 1 108 190H50Z"/><g clip-path="url(#spc)"><rect class="sp-sh" x="-10" y="0" width="50" height="220" fill="url(#sps)" transform="rotate(18 102 110)"/></g></svg><i class="sp-3d"></i></div></div></div>
+<div id="splash" aria-hidden="true"><div class="sp-bg"><i></i></div><div class="sp-top"></div><div class="sp-logo"><svg viewBox="44 26 116 168"><defs><clipPath id="spc"><path d="M50 30H100A30 30 0 0 1 100 90H50Z"/><path d="M50 100H108A45 45 0 0 1 108 190H50Z"/></clipPath><linearGradient id="sps" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#c4b5fd" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path fill="currentColor" d="M50 30H100A30 30 0 0 1 100 90H50Z"/><path fill="currentColor" d="M50 100H108A45 45 0 0 1 108 190H50Z"/><g clip-path="url(#spc)"><rect class="sp-sh" x="-10" y="0" width="50" height="220" fill="url(#sps)" transform="rotate(18 102 110)"/></g></svg><i class="sp-3d"></i></div></div></div>
 <div class="veil" aria-hidden="true"></div>
 <header class="brand"><div class="bl" aria-hidden="true" onclick="goHome()"><svg class="mono" width="16" height="23" viewBox="44 26 116 168" aria-hidden="true"><path fill="currentColor" d="M50 30H100A30 30 0 0 1 100 90H50Z"/><path fill="currentColor" d="M50 100H108A45 45 0 0 1 108 190H50Z"/></svg></div><div class="bc" onclick="goHome()"><div class="bn">MonBudget</div></div><button class="bell" id="bell" onclick="nfToggle()" aria-label="Notifications"></button></header>
 <nav class="tabs" id="tb"></nav>

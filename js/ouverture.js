@@ -9,22 +9,17 @@ function start(ok){if(go||done)return;go=true;run(ok)}
 if(im.decode)im.decode().then(function(){start(true)},function(){start(false)});else start(false);
 setTimeout(function(){start(false)},300);
 function run(d3){
-try{var q=function(s){return e.querySelector(s)},bg=q(".sp-bg"),lg=q(".sp-logo"),sh=q(".sp-sh"),hs=e.querySelectorAll(".sp-h");
-if(!lg.animate){setTimeout(end,900);return}
-var tp=q(".sp-top"),vl=document.querySelector(".veil"),cs=getComputedStyle(e),v=function(n){return cs.getPropertyValue(n).trim()},K=v("--k"),M=v("--m"),O=[+v("--o1"),+v("--o2"),+v("--o3")],V=getComputedStyle(vl||R).backgroundColor,k=function(c,o){return{backgroundColor:c,color:c,offset:o}};
-var F="forwards",T=2200,io="cubic-bezier(.65,0,.35,1)";
-if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){lg.style.opacity=1;hs[0].style.opacity=O[0];
- tp.animate([k(K,0),k(K,.5),k(V,1)],{duration:900,fill:F});
+try{var q=function(s){return e.querySelector(s)},bg=q(".sp-bg"),fd=bg.firstChild,lg=q(".sp-logo"),sh=q(".sp-sh");
+if(!lg.animate){fd.style.opacity=1;setTimeout(end,900);return}
+var tp=q(".sp-top"),cs=getComputedStyle(e),v=function(n){return cs.getPropertyValue(n).trim()},K=v("--k"),M=v("--m");
+var F="forwards",T=2200,io="cubic-bezier(.65,0,.35,1)",ez="cubic-bezier(.2,.8,.2,1)";
+if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){lg.style.opacity=1;fd.style.opacity=1;tp.style.backgroundColor=M;
  e.animate([{opacity:1},{opacity:1,offset:.5},{opacity:0}],{duration:900,fill:F}).onfinish=end;return}
-hs[0].animate([{opacity:0,transform:"scale(.7)"},{opacity:O[0],transform:"translate(8vmax,6vmax) scale(1)",offset:.4},{opacity:O[0],transform:"translate(13vmax,10vmax) scale(1.25)",offset:.6},{opacity:0,transform:"translate(18vmax,12vmax) scale(1.6)"}],{duration:T,fill:F,easing:"ease-in-out"});
-hs[1].animate([{opacity:0,transform:"scale(.7)"},{opacity:O[1],transform:"translate(-8vmax,-6vmax) scale(1)",offset:.4},{opacity:O[1],transform:"translate(-12vmax,-12vmax) scale(1.2)",offset:.6},{opacity:0,transform:"translate(-16vmax,-16vmax) scale(1.5)"}],{duration:T,fill:F,easing:"ease-in-out"});
-hs[2].animate([{opacity:0,transform:"scale(.5)"},{opacity:O[2],transform:"scale(1)",offset:.45},{opacity:O[2],offset:.6},{opacity:0,transform:"scale(1.8)"}],{duration:T,fill:F,easing:"ease-in-out"});
-bg.animate([{opacity:1},{opacity:1,offset:.6},{opacity:0}],{duration:T,fill:F,easing:"cubic-bezier(.4,0,.2,1)"});
-/* même mélange que le fond et le dégradé qui s'effacent en dessous : la zone de l'heure et la page gardent la même couleur */
-var mx=function(a,x,y){return"color-mix(in srgb,"+x+" "+a*100+"%,"+y+")"};
-tp.animate([k(K,0),k(M,.4)].concat([1,.8,.6,.4,.2,0].map(function(a){return k(mx(a,M,mx(a,K,V)),1-.4*a)})),{duration:T,fill:F,easing:"cubic-bezier(.4,0,.2,1)"});
-tp.firstChild.animate([{opacity:1,color:K},{color:M,offset:.4},{opacity:1,offset:.6},{opacity:0,color:M}],{duration:T,fill:F,easing:"cubic-bezier(.4,0,.2,1)"});
-var bl=(lg.querySelector("svg")).cloneNode(true),ez="cubic-bezier(.2,.8,.2,1)";bl.querySelectorAll("defs,g").forEach(function(n){n.remove()});bl.setAttribute("class","sp-logo");bl.style.filter="blur(8px)";e.insertBefore(bl,lg);
+/* Le fond de l'app monte en fondu, sans bouger ; la zone de l'heure suit la même courbe. Puis l'écran s'efface : le même fond est déjà dessous. */
+var mt={duration:700,fill:F,easing:"ease-out"};
+fd.animate([{opacity:0},{opacity:1}],mt);tp.animate([{backgroundColor:K},{backgroundColor:M}],mt);
+[bg,tp].forEach(function(x){x.animate([{opacity:1},{opacity:1,offset:.6},{opacity:0}],{duration:T,fill:F,easing:"cubic-bezier(.4,0,.2,1)"})});
+var bl=(lg.querySelector("svg")).cloneNode(true);bl.querySelectorAll("defs,g").forEach(function(n){n.remove()});bl.setAttribute("class","sp-logo");bl.style.filter="blur(8px)";e.insertBefore(bl,lg);
 bl.animate([{opacity:0,transform:"scale(.9)"},{opacity:.9,transform:"scale(.97)",offset:.35},{opacity:0,transform:"scale(1)"}],{duration:530,fill:"both",easing:ez}).onfinish=function(){bl.remove()};
 lg.animate([{opacity:0,transform:"scale(.9)"},{opacity:0,transform:"scale(.94)",offset:.15},{opacity:1,transform:"scale(1)"}],{duration:530,fill:"both",easing:ez});
 var sv=lg.querySelector("svg"),n3=lg.querySelector(".sp-3d"),N=36,W=1500;
