@@ -18,7 +18,7 @@ App de budget mensuel Berinserg, publiée sur GitHub Pages : https://berinserg.g
 ## Refonte 2027 (branche `refonte`, sortie le 12 janvier 2027)
 
 - Visuelle : ni le fonctionnement ni les données ne changent. Modèles : artefact « Modèles 3D Berinserg », dossier `refonte/`.
-- Séance 1 faite (27 déc. 2026) : bases communes, ouverture, Accueil.
+- Séance 1 faite (27 déc. 2026) : bases communes, ouverture, Accueil. Mois en titre à gauche, flèches à droite (choix de Loris, prime sur les maquettes), aussi dans Budget.
 - Reste : Budget, Objectifs (cible), Bilan, puis Réglages, cloche, fenêtres, compte et tutoriel d'après leurs maquettes.
 - À la sortie : numéro dans `nouveautes.js` et `CV` de `sw.js`, `commun.css` recopié dans Curio, contact@berinserg.fr.
 

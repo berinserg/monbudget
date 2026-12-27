@@ -464,8 +464,6 @@ body .tour:not(.remc) .add button#tn{flex:0 1 270px!important;min-height:50px;bo
 .sect{font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);margin:22px 6px 8px}
 .sect+.card,.sect+details.card{margin-top:0}
 /* L3 : accueil à gauche, en grand */
-.hello{text-align:left;font-size:24px;font-weight:800;letter-spacing:-.03em;color:var(--tx);margin:16px 6px 8px}
-.hello b{font-weight:800}
 /* L4 : bouton des états vides */
 .ebtn{display:block;width:100%;margin-top:12px;min-height:46px;border-radius:14px;font-weight:600}
 .advice .ebtn{margin-top:10px}
@@ -962,3 +960,14 @@ html body .card.hero{padding:20px 18px 12px;background:radial-gradient(60% 46% a
 html body #quick-c{background:var(--co-action)}
 #quick-c .qbig{padding:16px 14px}
 #mois-c{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 88px)}
+/* Accueil et Budget : le mois est le titre, à gauche ; les flèches côte à côte à droite, près du pouce. Pas de flèche quand elle ne mène nulle part */
+.hello{margin:16px 6px 0;font-size:15px;font-weight:500;line-height:20px;text-align:left;color:var(--mut)}
+.hello b{font-weight:500;color:inherit}
+/* Calé en haut : le mois et les flèches ne bougent pas d'un mois à l'autre */
+html body .nav.mn{align-items:flex-start;gap:8px;margin:0 0 12px 6px}
+.nav.mn .mt{order:-1;flex:1;min-width:0;align-items:flex-start;gap:0;text-align:left}
+.nav.mn .mt>b{margin-top:7px;white-space:nowrap;font-size:24px;font-weight:700;line-height:30px;letter-spacing:-.03em}
+.nav.mn>button{flex:none;background:var(--co-rond)}
+.nav.mn>button:disabled{display:none}
+html body .nav.mn .pvb{margin:-8px 0 -10px;padding:0!important;white-space:nowrap;text-align:left}
+@media (max-width:374px){.nav.mn .mt>b{font-size:20px}.nav.mn .pvb{font-size:13px}}
