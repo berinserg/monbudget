@@ -7,7 +7,7 @@ function fromOn1(){S.from={k:S.cur,d:new Date().getDate()};save();render();toast
 function fromOff(){S.from=null;save();render()}
 var MX=null;
 function mvTap(id){MX=MX===id?null:id;render()}
-function updBuy(id,v){S.buys.forEach(function(b){if(b.id===id)b.amount=num(v)});save();render()}
+function updBuy(id,v){if(mtVide(v))return;S.buys.forEach(function(b){if(b.id===id)b.amount=num(v)});save();render()}
 function mouvCard(b){var l=b.list.filter(function(x){return x.a!==0}).slice().reverse();if(!l.length)return"";
  var h='<details class="sd inf"'+(FO.mv?' open':'')+' ontoggle="FO.mv=this.open"><summary><span class="sl">'+(S.cur>mk(new Date())?'Mouvements prévus':'Historique du mois')+'<br><span class="mut" style="font-size:13px;font-weight:400">'+l.length+(l.length>1?' lignes':' ligne')+'</span></span><span class="sr"><span class="vm"></span></span></summary><div class="mut" style="margin-top:6px">Touche une ligne pour corriger son montant ou la supprimer.</div>';
  l.forEach(function(x){var q="'"+x.id+"'",o=MX===x.id;

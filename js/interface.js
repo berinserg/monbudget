@@ -17,4 +17,6 @@ document.addEventListener("input",function(ev){var e=ev.target;if(e.classList&&e
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".sw");if(!b)return;var was=b.classList.contains("on"),nm=b.getAttribute("aria-label");
  setTimeout(function(){document.querySelectorAll(".sw").forEach(function(n){if(n.getAttribute("aria-label")===nm&&n.classList.contains("on")!==was)n.classList.add("sq")})},0)},true);
 /* Action réussie : une petite pulsation sur l'élément concerné, une fois l'écran redessiné */
-function winP(sel){var n=document.querySelector&&document.querySelector(sel);if(n&&n.classList)n.classList.add("win")}
+function winP(sel){var n=document.querySelector&&document.querySelector(sel);if(!n||!n.classList)return;var go=function(){n.classList.add("win")};
+ /* Hors de l'écran : elle attend qu'on la voie */
+ if(!window.IntersectionObserver)return go();var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){o.disconnect();go()}},{threshold:.6});o.observe(n)}

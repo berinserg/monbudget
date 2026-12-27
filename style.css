@@ -953,3 +953,8 @@ html body .card.hero.cons,html body .card.hero.obj{padding:18px;background:var(-
 .swr.win{border-radius:14px;animation:winL 1.3s ease-out}
 @keyframes winL{0%,35%{background-color:color-mix(in srgb,var(--co-jauge) 24%,transparent)}100%{background-color:transparent}}
 @media (prefers-reduced-motion:reduce){.sw.sq::after,.win{animation:none!important}.tabs .tpill{transition:none}}
+/* Ajouter une dépense : le bouton à côté du montant, visible dès l'ouverture */
+.add.qma{display:flex;gap:10px;margin:10px 0;align-items:stretch}
+.qma .qbig{flex:1 1 0;min-width:0;width:0;margin:0}
+#quick-c .qma button{flex:none;min-width:0;padding:0 20px;min-height:56px}
+@media (max-width:350px){#quick-c .qma .qbig{font-size:28px}#quick-c .qma button{padding:0 14px}}
