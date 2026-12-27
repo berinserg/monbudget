@@ -1,5 +1,5 @@
-/* MonBudget — Envoi des notifications. À ajouter au projet Google Apps Script des e-mails Berinserg, dans un fichier « Rap », suivi du contenu de js/heures.js.
-   Déclencheur : mbRappels, toutes les 5 minutes (Google limite le temps total par jour, partagé avec Cap). Ne lit que « rappels » (heures, jours, adresses des appareils), jamais un budget. */
+/* MonBudget et Curio — Envoi des notifications (rappels/{uid} pour MonBudget, rappels/{uid}_curio pour Curio). À ajouter au projet Google Apps Script des e-mails Berinserg, dans un fichier « Rap », suivi du contenu de js/heures.js.
+   Déclencheur : mbRappels, toutes les 5 minutes (Google limite le temps total par jour, partagé avec Cap). Ne lit que « rappels » (heures, jours, adresses des appareils), jamais un budget ni une progression. */
 var MB_BASE = "https://firestore.googleapis.com/v1/projects/berinserg/databases/(default)/documents";
 function mbLoc(ms, tz) { return Utilities.formatDate(new Date(ms), tz || "Europe/Paris", "yyyy-MM-dd HH:mm"); }
 function mbReq(url, methode, corps) {
@@ -26,6 +26,7 @@ function mbRappels() {
     L.forEach(function (l, i) {
       if (R[i].getResponseCode() !== 200) return;
       var M = ntCren(l.x, Math.max(l.x.p, now - 3600000), now, 2, mbLoc).map(function (c) {
+        if (/_curio$/.test(l.n)) return c.g === "sem" ? { g: "sem", t: "Ta nouvelle semaine est prête", b: "Six leçons à découvrir." } : { g: "soir", t: "Ta séance est prête", b: "Quelques minutes suffisent." };
         return c.g === "sal" ? { g: "sal", t: "Jour de revenu", b: "Vérifie que le montant de ce mois est le bon." } : { g: "soir", t: "Tes dépenses du jour ?", b: "Note-le en une minute." };
       });
       if (l.x.essai >= l.x.p && now - l.x.essai < 600000) M.push({ g: "essai", t: "C’est bon, ça marche", b: "Tes rappels arriveront ici." });
