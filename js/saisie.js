@@ -9,10 +9,6 @@ function addB(){var n=document.getElementById("bn").value.trim(),a=num(document.
 function delB(id){var ix=-1,it=null;S.buys.forEach(function(b,j){if(b.id===id){ix=j;it=b}});S.buys=S.buys.filter(function(b){return b.id!==id});save();render();if(it)toastU("Dépense supprimée",function(){S.buys.splice(Math.min(ix,S.buys.length),0,it);save();render()})}
 function updN(id,v){v=v.trim();if(!v)return render();S.items.forEach(function(i){if(i.id===id)i.name=v});save()}
 var qc="Courses alimentaires",qv="",qnv="",QL=[],tour=-1;
-function fab(){
- if(!qa)return '<button class="fab" onclick="qa=true;render();setTimeout(function(){var e=document.getElementById(\'qm\');if(e)e.focus()},80)" aria-label="Ajouter une dépense rapide">'+ic("plus",26)+'</button>';
- QL=qlist();
- return '<div class="sheet"><div class="card" style="width:100%"><div class="head"><h2>Dépense rapide</h2><button class="x" onclick="qa=false;render()" aria-label="Fermer">'+ic("x",16)+'</button></div><input id="qm" class="qbig" type="number" step="0.01" inputmode="decimal" placeholder="0,00 €" value="'+esc(qv)+'"><div class="chips">'+QL.map(function(c,j){return '<button class="qc'+(c===qc?" on":"")+'" onclick="qsel('+j+')">'+(c==="__shop"?"Shopping":esc(c))+'</button>'}).join("")+'</div><input id="qn" placeholder="Note (facultatif)" style="width:100%;margin-top:10px" value="'+esc(qnv)+'"><div class="add"><button style="flex:1 1 100%" onclick="qadd()">Ajouter la dépense</button></div></div></div>'}
 var FO={};
 function fold(id,label,inner){return '<details class="fold"'+(FO[id]?' open':'')+' ontoggle="FO[\''+id+'\']=this.open"><summary>'+ic("plus",16)+'<span>'+label+'</span></summary>'+inner+'</details>'}
 function kForm(){var o=['Klarna','PayPal','Alma','Autre'].map(function(x){return '<option>'+x+'</option>'}).join(""),f=function(l,inner){return '<div style="flex:1 1 100%"><label class="kl">'+l+'</label>'+inner+'</div>'};

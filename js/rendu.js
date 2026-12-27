@@ -2,7 +2,7 @@
 function render(){
  try{dedupePh()}catch(e){}
  var t=totals(),h="";
- applyTheme();var tb=document.getElementById("tb");if(!tb._b){tb.innerHTML=TABS.map(function(n,j){return '<button onclick="tab('+j+')" aria-label="'+n+'">'+ic(TI[j],22)+'<span class="tl">'+n+'</span></button>'}).join("");tb._b=1}
+ applyTheme();document.body.classList.toggle("pg",cur===4&&!!rg);var tb=document.getElementById("tb");if(!tb._b){tb.innerHTML=TABS.map(function(n,j){return '<button onclick="tab('+j+')" aria-label="'+n+'">'+ic(TI[j],22)+'<span class="tl">'+n+'</span></button>'}).join("");tb._b=1}
  if(tb.children)for(var q=0;q<tb.children.length;q++)tb.children[q].classList.toggle("on",q===cur);
  var ey=document.getElementById("eye");if(ey)ey.innerHTML=hideOn()?EYE1:EYE0;
  if(cur===0)h+=svfH()+hello();if(cur<2)h+=frise();

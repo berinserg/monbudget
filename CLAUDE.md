@@ -20,7 +20,8 @@ App de budget mensuel Berinserg, publiée sur GitHub Pages : https://berinserg.g
 - Visuelle : ni le fonctionnement ni les données ne changent. Modèles : artefact « Modèles 3D Berinserg », dossier `refonte/`.
 - Séance 1 faite (27 déc. 2026) : bases communes, ouverture, Accueil. Mois en titre à gauche, flèches à droite (choix de Loris, prime sur les maquettes), aussi dans Budget.
 - Séance 2 faite (27 déc. 2026) : Budget (`.hero.cons`), Objectifs (`.hero.obj`, `assets/cible.webp`), Bilan.
-- Reste : Réglages, cloche, fenêtres, compte et tutoriel d'après leurs maquettes.
+- Séance 3 faite (27 déc. 2026) : Réglages (`body.pg` = page d'un réglage, sans en-tête ni onglets), cloche, fenêtres (`.nfh` titre et croix, `.fld` champ), compte et visite. Tout leur style est à la fin de `commun.css`, prêt pour Curio.
+- Reste : relecture d'ensemble sur iPhone, compte obligatoire du 19 janvier.
 - À la sortie : numéro dans `nouveautes.js` et `CV` de `sw.js`, `commun.css` recopié dans Curio, contact@berinserg.fr.
 
 ## Code (`js/`), un fichier par fonctionnalité
@@ -81,7 +82,7 @@ App de budget mensuel Berinserg, publiée sur GitHub Pages : https://berinserg.g
 - Un réglage propre au téléphone, ou qui change tout seul, doit être ignoré dans `cHash`.
 
 - E-mails (confirmation, mot de passe oublié) : `accMail` dans `compte.js` appelle le script Google Apps Script (`MAILS`, source dans `outils/mails/`), et repasse par les e-mails Firebase si le script échoue. Le lien de confirmation ouvre https://berinserg.fr/confirme/, celui du mot de passe https://berinserg.fr/motdepasse/ (dépôt berinserg/site).
-- `assets/curio.png`, `assets/monbudget.png` : icônes montrées à la création du compte (réduites des `icon-512.png` de chaque dépôt).
+- Icônes des apps en verre plat : `appTile` dans `compte.js` (aussi dans la visite). B en relief immobile : `.b3d`, `assets/b-nacre-fixe.webp` la nuit, `b-indigo-fixe.webp` le jour (dernière vue de `b-nacre.webp`).
 
 ## Notifications
 
