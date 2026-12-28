@@ -37,9 +37,15 @@ function accErr(e){var c=String(e&&e.code||"");
  if(/network|unavailable|timeout/.test(c)||navigator.onLine===false)return "Pas de connexion. Réessaie quand tu as du réseau.";
  return "Ça n’a pas marché. Réessaie dans un instant."}
 function accMsg(t){var e=document.getElementById("ac-e");if(e){e.textContent=t||"";e.hidden=!t}}
+/* E-mail : vérifié dès qu'on quitte le champ. Le message part dès que l'adresse est bonne ; un champ vide ne dit rien */
+var MLR=/^[^\s@,;:<>()"]+@[^\s@.,;:<>()"]+(\.[^\s@.,;:<>()"]+)*\.[a-z]{2,}$/i;
+function mlOk(m){return MLR.test(m)&&!/\.\.|^\.|\.@/.test(m)}
+function mlErr(b){var e=document.getElementById("ac-me"),i=document.getElementById("ac-m");if(!e||!i)return;e.textContent=b?"Cette adresse semble mal écrite. Vérifie-la.":"";e.hidden=!b;if(b)i.setAttribute("aria-invalid","true");else i.removeAttribute("aria-invalid")}
+function mlOut(i){setTimeout(function(){if(!i.isConnected||document.activeElement===i)return;var m=i.value.trim();if(m!==i.value)i.value=m;mlErr(!!m&&!mlOk(m))},120)}
+function mlIn(i){if(i.getAttribute("aria-invalid")&&(!i.value.trim()||mlOk(i.value.trim())))mlErr(false)}
 function accBusy(b,t){ACB=b;var e=document.getElementById("ac-b");if(e){e.disabled=b;if(b){e.setAttribute("data-t",e.textContent);e.textContent=t}else if(e.getAttribute("data-t"))e.textContent=e.getAttribute("data-t")}}
 async function accSend(ev){ev.preventDefault();if(ACB)return false;var v=ACV,m=(document.getElementById("ac-m")||{}).value,p=(document.getElementById("ac-p")||{}).value||"";m=(m||"").trim();ACM=m;accMsg("");
- if(!/^\S+@\S+\.\S+$/.test(m)){accMsg("Vérifie ton adresse e-mail.");return false}
+ if(!mlOk(m)){if(m)mlErr(true);else accMsg("Entre ton adresse e-mail.");var i=document.getElementById("ac-m");if(i)i.focus();return false}
  if(v==="new"){accOpen("np");return false}
  if(v==="np"&&p.length<8){accMsg("Choisis un mot de passe d’au moins 8 caractères.");return false}
  if(v==="in"&&!p){accMsg("Entre ton mot de passe.");return false}
@@ -89,7 +95,7 @@ async function accDel(){if(ACB)return;var p=(document.getElementById("ac-p")||{}
  if(w){try{Object.keys(localStorage).forEach(function(k){if(k.indexOf("budget-")===0)localStorage.removeItem(k)})}catch(e){}save=function(){};location.reload();return}
  try{localStorage.setItem(LATK,String(Date.now()))}catch(e){}accClose();toast("Compte supprimé")}
 /* Fenêtres */
-function acMail(){return '<label for="ac-m">E-mail</label><input id="ac-m" type="email" autocomplete="username" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" value="'+esc(ACM)+'">'}
+function acMail(){return '<label for="ac-m">E-mail</label><input id="ac-m" type="email" autocomplete="username" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" aria-describedby="ac-me" onblur="mlOut(this)" oninput="mlIn(this)" value="'+esc(ACM)+'"><p class="ace2" id="ac-me" role="alert" hidden></p>'}
 function acPass(l,ac){return '<label for="ac-p">'+l+'</label><div class="acp"><input id="ac-p" type="password" autocomplete="'+ac+'" autocapitalize="none" enterkeyhint="go"><button type="button" class="ace" onclick="accEye(this)">Voir</button></div>'}
 function acRows(s){return [["Charges et abonnements",s.ch],["Dépenses notées",s.dep],["Objectifs d’épargne",s.obj]].filter(function(x){return x[1]>0}).map(function(x){return '<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join("")}
 function acVer(o,t,w){var s=cSum(o),l=[];if(s.ch)l.push(s.ch+" charge"+(s.ch>1?"s":""));if(s.dep)l.push(s.dep+" dépense"+(s.dep>1?"s":""));if(s.obj)l.push(s.obj+" objectif"+(s.obj>1?"s":""));
@@ -116,7 +122,7 @@ function accV(){var n=SET().name,er='<p class="ace2" id="ac-e" role="alert" hidd
 function accF(){var p=AFS[ACV]||0;return '<div class="sheet acf"><div class="acfs"></div><div class="acfw" role="dialog" aria-modal="true" aria-label="Compte Berinserg"><div class="acft'+(p?"":" nb")+'"><button class="acfk" onclick="accBack()" aria-label="Retour"'+(ACH.length?"":" hidden")+'>'+ic("left",22)+'</button><div class="acfp" aria-hidden="true"><i style="transform:translateX('+(p*100/3-100)+'%)"></i></div><button class="acfx" onclick="accClose()" aria-label="Fermer"'+(ACV==="inv"||ACV==="ok"?" hidden":"")+'>'+ic("x",20)+'</button></div><div class="acfi">'+accV()+'</div></div></div>'}
 function accH(){if(!ACV)return"";var h="",er='<p class="ace2" id="ac-e" role="alert" hidden></p>',n=SET().name;
  if(ACV in AFS)return accF();
- if(ACV==="conf"&&ACF)h='<h2>Quel budget veux-tu garder ?</h2><p>Celui de ce téléphone et celui de ton compte sont différents. L’autre sera mis de côté sur ce téléphone, dans Réglages.</p>'+acVer(S,"Celui de ce téléphone","tel")+acVer(ACF.c,"Celui de mon compte","cpt")+'<div class="acb"><button class="b3" onclick="ACF=null;accClose();cst(\'err\')">Décider plus tard</button></div>';
+ if(ACV==="conf"&&ACF)h='<h2>Quel budget veux-tu garder ?</h2><p>Celui de ce téléphone et celui de ton compte sont différents. L’autre sera mis de côté sur ce téléphone, dans Réglages, Compte Berinserg.</p>'+acVer(S,"Celui de ce téléphone","tel")+acVer(ACF.c,"Celui de mon compte","cpt")+'<div class="acb"><button class="b3" onclick="ACF=null;accClose();cst(\'err\')">Décider plus tard</button></div>';
  else if(ACV==="del")h='<div class="nfh"><h2>Supprimer ton compte</h2><button class="nfx" onclick="accClose()" aria-label="Fermer">'+ic("x",18)+'</button></div><p>Ton compte Berinserg et tout ce qu’il garde en ligne, dans MonBudget comme dans Curio, sont effacés, sans retour possible.</p><input type="email" autocomplete="username" value="'+esc(CM?CM.mail:"")+'" hidden>'+acPass("Mot de passe","current-password")+'<label class="acc"><span>Effacer aussi le budget de ce téléphone</span><input type="checkbox" id="ac-w"></label>'+er+'<div class="acb"><button class="b1 bdel" id="ac-b" onpointerdown="holdOn(this,event)" onpointerup="holdOff(this)" onpointerleave="holdOff(this)" onpointercancel="holdOff(this)" onkeydown="if((event.key===\'Enter\'||event.key===\' \')&&!event.repeat)holdOn(this,event)" onkeyup="holdOff(this)" oncontextmenu="return false"><span>Maintenir pour supprimer</span></button><button class="b3" onclick="accClose()">Annuler</button></div>';
  else return"";
  return '<div class="sheet acs"><div class="card acw" role="dialog" aria-modal="true">'+h+'</div></div>'}
@@ -139,4 +145,4 @@ function accPage(){var o=bkOld(),h="";
   (r?sgrp("À l’abri en ligne",'<div class="acl">'+r+'</div>'):'')}
  if(o)h+=sgrp("",sact("Reprendre la version mise de côté","accSwap()"),(o.ts?"Modifiée "+cmWhen(o.ts)+". ":"")+"La version actuelle prend sa place.");
  if(CM)h+=sgrp("",sact("Se déconnecter","accOut()"),"Ton budget reste sur ce téléphone.")+'<button class="sdl" onclick="accOpen(\'del\')">Supprimer mon compte et mes données</button>';
- return rgPage("",h)}
+ return rgPage("Compte Berinserg",h)}

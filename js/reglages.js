@@ -4,7 +4,7 @@ function SET(){S.set=S.set||{};return S.set}
 function hideOn(){return false}
 function cardOn(k){var c=(S.set&&S.set.cards)||{};return c[k]!==false}
 function thr(){var v=S.set&&S.set.thr;return(v>=50&&v<=95?v:80)/100}
-function applyTheme(){var r=document.documentElement;if(!r||!r.setAttribute)return;var t=(S.set&&S.set.theme)||"auto";if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);if(r.classList)r.classList.toggle("hide",hideOn())}
+function applyTheme(){var r=document.documentElement;if(!r||!r.setAttribute)return;var t=(S.set&&S.set.theme)||"auto";if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);if(window.hautC)hautC(t);if(r.classList)r.classList.toggle("hide",hideOn())}
 function tgHide(){SET().hide=!hideOn();save();render()}
 function setTheme(v){SET().theme=v;save();render()}
 function tgCard(k){var s=SET();s.cards=s.cards||{};s.cards[k]=!cardOn(k);save();render()}
