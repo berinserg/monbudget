@@ -22,7 +22,8 @@ App de budget mensuel Berinserg, publiée sur GitHub Pages : https://berinserg.g
 - Séance 2 faite (27 déc. 2026) : Budget (`.hero.cons`), Objectifs (`.hero.obj`, `assets/cible.webp`), Bilan.
 - Séance 3 faite (27 déc. 2026) : Réglages (`body.pg` = page d'un réglage, sans en-tête ni onglets), cloche, fenêtres (`.nfh` titre et croix, `.fld` champ), compte et visite. Tout leur style est à la fin de `commun.css`, prêt pour Curio.
 - Petits gestes de Curio repris (27 déc. 2026, fin de `style.css`) : pastille `.tpill` des onglets (`--ti`), interrupteur écrasé (`.sq`), action réussie (`winP(sélecteur)` : la ligne notée s’éclaire dès qu’elle est à l’écran). Pas d’icône qui change dans l’app, donc pas de fondu.
-- Reste : relecture d'ensemble sur iPhone, compte obligatoire du 19 janvier.
+- Vérifié par Loris sur iPhone le 28 déc. 2026 (compte, connexion et mot de passe oublié compris), sur https://essai.berinserg.fr/ : dépôt berinserg/essai, copie des deux branches `refonte`, données du téléphone séparées mais vrais comptes. À retirer après la sortie.
+- Reste : compte obligatoire du 19 janvier.
 - Finitions faites (28 déc. 2026), communes aux deux apps (`commun.css`) : 5 tailles de texte ; texte posé sur le fond en `--co-sur` ; la nuit, halo calmé (`--co-calme`) dans les Réglages, le compte et la présentation, liseré `--co-lis` sur les cartes et les champs ; fenêtres aux mêmes marges, celles avec un champ en bas, les questions au milieu ; `hautC` (index.html) donne à la zone de l'heure la couleur du thème choisi dans l'app.
 - E-mail du compte : vérifié en quittant le champ (`mlOk`, `mlErr`, `mlOut`, `mlIn` dans `compte.js`, identiques dans les deux apps).
 - À la sortie : numéro dans `nouveautes.js` et `CV` de `sw.js`, `commun.css` recopié dans Curio, contact@berinserg.fr.
