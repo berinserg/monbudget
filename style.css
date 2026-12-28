@@ -618,7 +618,8 @@ html body .veil::before{-webkit-backdrop-filter:blur(12px)!important;backdrop-fi
 .seu{display:flex;align-items:center;gap:8px;color:var(--mut)}.seu input.d{width:96px!important}
 .card.sg .sin{flex:1;width:100%;min-width:0;min-height:48px;padding:0;border:0!important;background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;font-size:17px;font-weight:500;text-align:left}
 .sdel,.sadd{flex:none;display:grid;place-items:center;width:44px;height:44px;margin-right:-12px;padding:0;border:0;background:none;color:var(--mut)}
-.sadd{width:36px;height:36px;margin-right:0;border-radius:50%;background:var(--btn);color:var(--onpri)}
+.sadd{position:relative;width:36px;height:36px;margin-right:0;border-radius:50%;background:var(--btn);color:var(--onpri)}
+.sadd::after{content:"";position:absolute;inset:-4px}
 .srow.sc{justify-content:center;text-align:center}.srow.sc .sn{flex:none}
 .sdl{display:block;margin:20px auto 0;min-height:44px;padding:0 20px;border:0;background:none;color:var(--bad);font:inherit;font-size:17px;font-weight:500}
 .stx{margin:12px 0;font-size:17px;line-height:1.4;color:var(--mut)}
