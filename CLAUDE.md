@@ -25,6 +25,7 @@ App de budget mensuel Berinserg, publiée sur GitHub Pages : https://berinserg.g
 - Vérifié par Loris sur iPhone le 28 déc. 2026 (compte, connexion et mot de passe oublié compris), sur https://essai.berinserg.fr/ : dépôt berinserg/essai, copie des deux branches `refonte`, données du téléphone séparées mais vrais comptes. À retirer après la sortie.
 - Reste : compte obligatoire du 19 janvier.
 - Finitions faites (28 déc. 2026), communes aux deux apps (`commun.css`) : 5 tailles de texte ; texte posé sur le fond en `--co-sur` ; la nuit, halo calmé (`--co-calme`) dans les Réglages, le compte et la présentation, liseré `--co-lis` sur les cartes et les champs ; fenêtres aux mêmes marges, celles avec un champ en bas, les questions au milieu ; `hautC` (index.html) donne à la zone de l'heure la couleur du thème choisi dans l'app.
+- Cartes en verre transparent (31 déc. 2026, choix de Loris) : toutes les cartes laissent voir le fond, bord en `--ve-bord` (ombre intérieure, sans `backdrop-filter`, pour rester fluide). Carte principale (`.hero`) : objet 3D entier, avec la même image floutée derrière le texte (`.hglow`). Restent pleins : boutons, champs, fenêtres. Textes à lire (leçons, exercices) : `--co-lire`, plus voilé.
 - E-mail du compte : vérifié en quittant le champ (`mlOk`, `mlErr`, `mlOut`, `mlIn` dans `compte.js`, identiques dans les deux apps).
 - À la sortie : numéro dans `nouveautes.js` et `CV` de `sw.js`, `commun.css` recopié dans Curio, contact@berinserg.fr.
 

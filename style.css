@@ -890,21 +890,25 @@ body .tour:not(.remc) .add button#tn{background:var(--btn)!important;box-shadow:
 @media (min-width:900px){:root{--fond:url(assets/fond-jour-mac.webp)}:root[data-theme="dark"]{--fond:url(assets/fond-nuit-mac.webp)}}
 @media (min-width:900px) and (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fond:url(assets/fond-nuit-mac.webp)}}
 /* Accueil, carte principale : reste libre, solde en petit, portefeuille et montant par jour, le reste derrière « Détail » */
-html body .card.hero{padding:20px 18px 12px;background:radial-gradient(60% 46% at 14% 52%,rgba(94,234,212,.2),transparent 80%) border-box,var(--co-plein)}
+html body .card.hero{padding:18px 18px 12px}
+.hero .hglow{top:44px;width:148px;height:124px}
 .hero .big{margin:2px 0 0;font-size:52px;letter-spacing:-.04em;line-height:1.1;white-space:nowrap}
 .hero .hsol{position:relative;display:block;margin:4px 0 0;padding:0;border:0;background:none;color:var(--mut);font:inherit;font-size:15px;line-height:20px;text-align:left}
 .hero .hsol::before,.hero .ter::before{content:"";position:absolute;inset:-12px -10px}
 .hero .hsol b{color:var(--tx);font-weight:600;font-variant-numeric:tabular-nums}
-.hmid{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:16px 0 18px}
-.hmid img{flex:none;display:block;width:98px;height:auto;filter:drop-shadow(0 10px 12px var(--co-omb-obj))}
-.hpj{min-width:0;text-align:right;font-size:15px;line-height:1.35;color:var(--mut);text-wrap:balance}
+.hob{display:block;width:148px;height:auto;margin:0 auto 14px;filter:drop-shadow(0 14px 14px var(--co-omb-obj));transition:transform .5s cubic-bezier(.2,1.3,.4,1)}
+.hero:active .hob{transform:translateY(-6px)}
+@media (prefers-reduced-motion:reduce){.hero:active .hob{transform:none}}
+.hln{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;margin:4px 0 16px}
+.hln .hsol{margin:0}
+.hpj{min-width:0;margin-left:auto;text-align:right;font-size:13px;line-height:1.35;color:var(--mut);text-wrap:balance}
 .hpj b{color:var(--tx);font-weight:600}
-.hpj .hpv{display:block;font-size:24px;line-height:1.2;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.hpj .hpv{display:block;font-size:20px;line-height:1.2;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .hero .bar{height:10px;margin:0}
 .hdt{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;font-size:15px;color:var(--mut);font-variant-numeric:tabular-nums}
 .hdt .ter{margin-left:auto}
 .hero .advice{margin:4px 0 8px}
-@media (max-width:374px){.hero .big{font-size:36px}.hmid{gap:14px}.hmid img{width:80px}.hpj,.hdt{font-size:13px}.hpj .hpv{font-size:20px}}
+@media (max-width:374px){.hero .big{font-size:36px}.hob{width:120px}.hdt{font-size:13px}}
 .hero .hajt{margin:4px 0 8px}
 /* Ajout rapide : la carte où l'on agit, un peu plus pleine que les autres */
 html body #quick-c{background:var(--co-action)}
@@ -921,8 +925,9 @@ html body .nav.mn{align-items:flex-start;gap:8px;margin:0 0 12px 6px}
 .nav.mn>button:disabled{display:none}
 html body .nav.mn .pvb{margin:-8px 0 -10px;padding:0!important;white-space:nowrap;text-align:left}
 @media (max-width:374px){.nav.mn .mt>b{font-size:20px}.nav.mn .pvb{font-size:13px}}
-/* Budget et Objectifs : carte principale pleine, sans la lueur du portefeuille */
-html body .card.hero.cons,html body .card.hero.obj{padding:18px;background:var(--co-plein)}
+/* Budget et Objectifs */
+.hpj.hpht{flex:1 0 100%;margin:0;text-align:left;font-size:15px}
+html body .card.hero.cons,html body .card.hero.obj{padding:18px}
 .cons .bar{height:8px;margin:10px 0 0}
 .obj .big{font-size:36px;margin:4px 0 6px}
 /* Objectifs : la cible laisse sa place au montant s'il est long */

@@ -30,9 +30,9 @@ function home(t){
  var AJ=fu?dqAdj(S.cur):null;if(AJ&&AJ.g){t=Object.assign({},t,{left:Math.round((t.left-AJ.own)*100)/100});b=Object.assign({},b,{now:Math.round((b.now-AJ.cum)*100)/100})}
  var bd=balDate(),sl=bd.cu?"Solde actuel":fu?"Solde estimé":"Solde fin de mois";
  var pj=parJour(t),av=conseil(t),tx=fu?(AJ.g?'Une fois tout payé, quotidien déduit':'Avant tes dépenses du quotidien'):pj>0?'<b class="hpv">'+eur(pj)+'</b>par jour jusqu’au '+dim(S.cur):av.m;
- var h='<div class="card hero"><div class="mut">'+(fu?'Reste libre prévu':'Reste libre ce mois-ci')+'</div><div class="big '+(t.left>=0?"ok":"bad")+'"'+(fu?'>'+eur0(t.left):' data-cnt="left" data-v="'+t.left+'">'+eur(t.left))+'</div>'+
-  '<button class="hsol" onclick="goSolde()">'+sl+' <b'+(fu?'>'+eur0(b.now):' data-cnt="now" data-v="'+b.now+'">'+eur(b.now))+'</b></button>'+
-  '<div class="hmid"><img src="assets/portefeuille.webp" width="400" height="334" alt="">'+(tx?'<div class="hpj">'+tx+'</div>':'')+'</div>'+
+ var h='<div class="card hero"><img class="hglow" src="assets/portefeuille.webp" alt=""><img class="hob" src="assets/portefeuille.webp" width="400" height="334" alt=""><div class="mut">'+(fu?'Reste libre prévu':'Reste libre ce mois-ci')+'</div><div class="big '+(t.left>=0?"ok":"bad")+'"'+(fu?'>'+eur0(t.left):' data-cnt="left" data-v="'+t.left+'">'+eur(t.left))+'</div>'+
+  '<div class="hln"><button class="hsol" onclick="goSolde()">'+sl+' <b'+(fu?'>'+eur0(b.now):' data-cnt="now" data-v="'+b.now+'">'+eur(b.now))+'</b></button>'+
+  (tx?'<div class="hpj'+(!fu&&pj>0?'':' hpht')+'">'+tx+'</div>':'')+'</div>'+
   '<div class="bar'+(t.left<0?' neg':'')+'"><i style="width:'+pct+'%"></i></div><div class="hdt">'+(fromOn(S.cur)||!(t.inc>0)?'':'<span>'+eurR(out)+(fu?' prévus sur ':' dépensés sur ')+eurR(t.inc)+'</span>')+'<button class="ter" onclick="goMois()">Détail ›</button></div>'+av.b+'</div>'+sect("Au quotidien")+quickBody()+startCard()+recentCard()+alertH()+(cardOn("alert")?alertsH(t):"")+sect("En détail");
  var PE=cardOn("proj")?projEnd(b):null,ttl=fu?'Prévu pour '+esc(mfull(S.cur)):'Ce mois-ci',rows=incRows(t)+(AJ&&AJ.own>0?'<div class="row"><span class="n">Dépenses du quotidien, estimation</span><b>− '+eur(AJ.own)+'</b></div>':'')+'<div class="row"><span class="n">Charges fixes</span><b>− '+eur(fx)+'</b></div>'+(kp>0?'<div class="row"><span class="n">Paiements en plusieurs fois</span><b>− '+eur(kp)+'</b></div>':'')+'<div class="row"><span class="n">Dépenses variables</span><b>− '+eur(sum("var"))+'</b></div><div class="row"><span class="n">Épargne prévue</span><b>− '+eur(t.proj)+'</b></div><div class="row"><span class="n">Shopping</span><b>− '+eur(t.spent)+'</b></div>'+(cardOn("proj")?projPart(b,t):"");
  h+=dfold("mois","mois-c",'<b style="font-size:17px">'+ttl+'</b><br><span class="mut" style="font-size:13px">'+(PE?'Solde estimé fin de mois':'Reste libre')+'</span>','<b class="'+((PE?PE.end:t.left)<0?'bad':'')+'">'+eur(PE?PE.end:t.left)+'</b>','<div style="margin-top:6px"></div>'+rows+soldeCard(b)+mouvCard(b),FO.mois===true);
@@ -40,9 +40,9 @@ function home(t){
 function upcoming(){if(S.cur!==mk(new Date()))return"";var td=new Date().getDate(),l=evs(S.items,S.buys,S.cur).filter(function(x){return x.d>td}).slice(0,8);if(!l.length)return"";
  var h='<div class="card"><h2>Prochaines échéances</h2><div class="mut" style="margin-top:4px">Prélèvements, mensualités et entrées prévus d’ici la fin du mois</div>';
  var tl=l.length;if(!FO.ech)l=l.slice(0,2);l.forEach(function(x){h+='<div class="row"><span class="n"><span class="tag '+x.t+'">'+lbl(x.t)+'</span>'+esc(x.n)+' <span class="mut">· le '+x.d+'</span></span><b class="'+(x.a<0?"":"ok")+'">'+(x.a<0?"− ":"+ ")+eur(Math.abs(x.a))+'</b></div>'});return h+(tl>2?'<button class="x" style="margin-top:10px" onclick="FO.ech=!FO.ech;render()">'+(FO.ech?'Réduire':'Voir tout ('+tl+')')+'</button>':'')+'</div>'}
-/* Montant par jour jusqu'à la fin du mois, affiché à côté du portefeuille. 0 : une phrase le remplace (conseil) */
+/* Montant par jour jusqu'à la fin du mois, affiché en face du solde. 0 : une phrase le remplace (conseil) */
 function parJour(t){var n=new Date();if(S.cur!==mk(n)||!(t.inc>0)||t.left<.005)return 0;var dl=dim(S.cur)-n.getDate()+1;return dl>1?t.left/dl:0}
-/* m : phrase à côté du portefeuille ; b : ce qui vient sous la carte (bouton, avertissement) */
+/* m : phrase sous le solde ; b : ce qui vient sous la carte (bouton, avertissement) */
 function conseil(t){var n=new Date();if(S.cur!==mk(n))return{m:"",b:""};var dl=dim(S.cur)-n.getDate()+1,m='',b='';
  if(t.left<-.005)m='Budget dépassé. Évite les dépenses non essentielles jusqu’à la fin du mois.';
  else if(!(t.inc>0)){m='Ajoute ton salaire et tes charges fixes : je te dirai combien tu peux dépenser.';b='<button class="pbtn hajt" onclick="goB(\'income\')">Ajouter mon salaire</button>'}
