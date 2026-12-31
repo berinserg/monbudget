@@ -17,17 +17,15 @@ App de budget mensuel Berinserg, publiée sur GitHub Pages : https://berinserg.g
 
 ## Refonte 2027 (branche `refonte`, sortie le 12 janvier 2027)
 
-- Visuelle : ni le fonctionnement ni les données ne changent. Modèles : artefact « Modèles 3D Berinserg », dossier `refonte/`.
-- Séance 1 faite (27 déc. 2026) : bases communes, ouverture, Accueil. Mois en titre à gauche, flèches à droite (choix de Loris, prime sur les maquettes), aussi dans Budget.
-- Séance 2 faite (27 déc. 2026) : Budget (`.hero.cons`), Objectifs (`.hero.obj`, `assets/cible.webp`), Bilan.
-- Séance 3 faite (27 déc. 2026) : Réglages (`body.pg` = page d'un réglage, sans en-tête ni onglets), cloche, fenêtres (`.nfh` titre et croix, `.fld` champ), compte et visite. Tout leur style est à la fin de `commun.css`, prêt pour Curio.
-- Petits gestes de Curio repris (27 déc. 2026, fin de `style.css`) : pastille `.tpill` des onglets (`--ti`), interrupteur écrasé (`.sq`), action réussie (`winP(sélecteur)` : la ligne notée s’éclaire dès qu’elle est à l’écran). Pas d’icône qui change dans l’app, donc pas de fondu.
-- Vérifié par Loris sur iPhone le 28 déc. 2026 (compte, connexion et mot de passe oublié compris), sur https://essai.berinserg.fr/ : dépôt berinserg/essai, copie des deux branches `refonte`, données du téléphone séparées mais vrais comptes. À retirer après la sortie.
-- Reste : compte obligatoire du 19 janvier.
-- Finitions faites (28 déc. 2026), communes aux deux apps (`commun.css`) : 5 tailles de texte ; texte posé sur le fond en `--co-sur` ; la nuit, halo calmé (`--co-calme`) dans les Réglages, le compte et la présentation, liseré `--co-lis` sur les cartes et les champs ; fenêtres aux mêmes marges, celles avec un champ en bas, les questions au milieu ; `hautC` (index.html) donne à la zone de l'heure la couleur du thème choisi dans l'app.
-- Cartes en verre transparent (31 déc. 2026, choix de Loris) : toutes les cartes laissent voir le fond, bord en `--ve-bord` (ombre intérieure, sans `backdrop-filter`, pour rester fluide). Carte principale (`.hero`) : objet 3D entier, avec la même image floutée derrière le texte (`.hglow`). Restent pleins : boutons, champs, fenêtres. Textes à lire (leçons, exercices) : `--co-lire`, plus voilé.
+- Visuelle : ni le fonctionnement ni les données ne changent. Modèles : artefact « Modèles 3D Berinserg », dossier `refonte/`. Design terminé et vérifié par Loris sur iPhone (https://essai.berinserg.fr/, dépôt berinserg/essai : copie des branches `refonte`, données du téléphone séparées mais vrais comptes ; à retirer après la sortie).
+- Reste avant la sortie : préavis et compte obligatoire du 19 janvier, contact@berinserg.fr à la place de berinserg.app@gmail.com (`compte.js`, `sauvegarde.js`), adresse berinserg.fr/monbudget (`canonical`, partage, adresse en tête de ce fichier), numéro dans `nouveautes.js` et `CV` de `sw.js`.
+- Fond : les halos de l'ouverture, immobiles. Cartes en verre transparent partout, bord en `--ve-bord` (ombre intérieure, sans `backdrop-filter`, pour rester fluide). Carte principale (`.hero`) : objet 3D entier, avec la même image floutée derrière le texte (`.hglow`). Restent pleins : boutons, champs, fenêtres. Textes à lire : `--co-lire`, plus voilé.
+- Texte posé sur le fond en `--co-sur`. La nuit, halo calmé (`--co-calme`) dans les Réglages, le compte et la présentation, liseré `--co-lis` sur les cartes et les champs. `hautC` (index.html) donne à la zone de l'heure la couleur du thème choisi dans l'app.
+- Fenêtres : `.nfh` (titre et croix), mêmes marges partout ; celles avec un champ en bas, les questions au milieu.
 - E-mail du compte : vérifié en quittant le champ (`mlOk`, `mlErr`, `mlOut`, `mlIn` dans `compte.js`, identiques dans les deux apps).
-- À la sortie : numéro dans `nouveautes.js` et `CV` de `sw.js`, `commun.css` recopié dans Curio, contact@berinserg.fr.
+- Mois en titre à gauche, flèches à droite, dans Accueil et Budget. Budget : `.hero.cons` ; Objectifs : `.hero.obj`.
+- Réglages : `body.pg` = page d'un réglage, sans en-tête ni onglets.
+- Petits gestes : pastille `.tpill` des onglets (`--ti`), interrupteur écrasé (`.sq`), action réussie `winP(sélecteur)`.
 
 ## Code (`js/`), un fichier par fonctionnalité
 
@@ -53,7 +51,7 @@ App de budget mensuel Berinserg, publiée sur GitHub Pages : https://berinserg.g
 | edition.js | Modifier ou supprimer une dépense |
 | solde.js | Carte du solde, mouvements, projection de fin de mois |
 | accueil.js | Cartes de l'onglet Accueil, raccourcis, alertes |
-| serie.js | Série de saisie (avec joker) |
+| serie.js | Journées notées (`streak().today` sert au rappel du soir). La série de jours n'est pas affichée : Loris n'en veut pas |
 | prenom.js | Demande du prénom, salutation |
 | interface.js | Toasts, annulation, palette, petits éléments communs |
 | guidage.js | Met en avant la case suivante à remplir |
